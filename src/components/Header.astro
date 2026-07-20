@@ -1,0 +1,81 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header class="site-header">
+	<nav>
+		<a class="site-brand logo" href="/">{SITE_TITLE}</a>
+		<div class="links">
+			<HeaderLink href="/data-engineering/">Data Engineering</HeaderLink>
+			<HeaderLink href="/perspectives/">Perspectives</HeaderLink>
+			<HeaderLink href="/about/">About</HeaderLink>
+			<HeaderLink href="/contact/">Contact</HeaderLink>
+		</div>
+	</nav>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		backdrop-filter: blur(10px);
+		background: rgba(247, 244, 239, 0.85);
+		border-bottom: 1px solid rgba(221, 213, 200, 0.8);
+	}
+
+	nav {
+		width: min(100% - 2rem, 52rem);
+		margin: 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.85rem 0;
+	}
+
+	.logo {
+		font-size: 1.2rem;
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.logo:hover {
+		color: var(--accent);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.15rem 0.35rem;
+	}
+
+	.links :global(a) {
+		padding: 0.35rem 0.55rem;
+		color: var(--ink-muted);
+		text-decoration: none;
+		font-size: 0.92rem;
+		font-weight: 500;
+		border-radius: 6px;
+	}
+
+	.links :global(a:hover),
+	.links :global(a.active) {
+		color: var(--accent);
+		background: var(--accent-soft);
+	}
+
+	@media (max-width: 640px) {
+		nav {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+		}
+
+		.links {
+			justify-content: flex-start;
+		}
+	}
+</style>

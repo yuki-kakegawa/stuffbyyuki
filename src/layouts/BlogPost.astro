@@ -1,0 +1,95 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import Giscus from '../components/Giscus.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = {
+	post: CollectionEntry<'posts'>;
+};
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, category, heroImage } = post.data;
+const categoryLabel = category === 'perspectives' ? 'Perspectives' : 'Data Engineering';
+---
+
+<BaseLayout title={title} description={description} image={heroImage}>
+	<article class="post">
+		<header class="post-header">
+			<p class="meta">
+				<a href={`/${category}/`}>{categoryLabel}</a>
+				<span aria-hidden="true">·</span>
+				<FormattedDate date={pubDate} />
+				{
+					updatedDate && (
+						<>
+							<span aria-hidden="true">·</span>
+							<span>
+								Updated <FormattedDate date={updatedDate} />
+							</span>
+						</>
+					)
+				}
+			</p>
+			<h1>{title}</h1>
+			{heroImage && <img class="hero" src={heroImage} alt="" loading="eager" />}
+		</header>
+		<div class="prose">
+			<slot />
+		</div>
+		<p class="hire">
+			Need help with data tooling or analytics? <a href="/contact/">Get in touch for freelance work</a>.
+		</p>
+		<SubscribeForm />
+		<Giscus />
+	</article>
+</BaseLayout>
+
+<style>
+	.post-header {
+		margin-bottom: 2rem;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		align-items: center;
+		color: var(--ink-muted);
+		font-size: 0.95rem;
+		margin: 0 0 0.8rem;
+	}
+
+	.meta a {
+		color: var(--accent);
+		text-decoration: none;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		font-size: 0.8rem;
+	}
+
+	h1 {
+		margin-bottom: 1.2rem;
+	}
+
+	.hero {
+		width: 100%;
+		border-radius: 12px;
+		box-shadow: var(--shadow);
+		margin: 0.5rem 0 0;
+	}
+
+	.hire {
+		margin: 2.5rem 0 0;
+		padding: 1rem 1.15rem;
+		background: var(--accent-soft);
+		border-radius: 12px;
+		font-size: 1rem;
+	}
+
+	.hire a {
+		font-weight: 600;
+	}
+</style>

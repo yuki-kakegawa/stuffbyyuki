@@ -1,0 +1,71 @@
+---
+import { BUTTONDOWN_USERNAME } from '../consts';
+
+const username = BUTTONDOWN_USERNAME;
+---
+
+<section class="subscribe" aria-label="Subscribe">
+	<h2>Get new posts by email</h2>
+	<p>Occasional notes on data tools and perspectives. No spam.</p>
+	{
+		username ? (
+			<form
+				class="form"
+				action={`https://buttondown.com/api/emails/embed-subscribe/${username}`}
+				method="post"
+				target="_blank"
+			>
+				<label class="sr-only" for="bd-email">Email</label>
+				<input id="bd-email" type="email" name="email" required placeholder="you@example.com" />
+				<button class="btn btn-primary" type="submit">Subscribe</button>
+			</form>
+		) : (
+			<p class="hint">
+				Newsletter signup will appear here after you set{' '}
+				<code>PUBLIC_BUTTONDOWN_USERNAME</code> in <code>.env</code>. Meanwhile,{' '}
+				<a href="/rss.xml">subscribe via RSS</a>.
+			</p>
+		)
+	}
+</section>
+
+<style>
+	.subscribe {
+		margin: 2.5rem 0;
+		padding: 1.4rem 1.5rem;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 14px;
+		box-shadow: var(--shadow);
+	}
+
+	h2 {
+		font-size: 1.25rem;
+		margin: 0 0 0.35rem;
+	}
+
+	p {
+		margin: 0 0 1rem;
+		color: var(--ink-muted);
+		font-size: 0.98rem;
+	}
+
+	.form {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+
+	input {
+		flex: 1 1 14rem;
+		padding: 0.7rem 0.9rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font: inherit;
+		background: var(--paper);
+	}
+
+	.hint {
+		margin: 0;
+	}
+</style>

@@ -1,0 +1,269 @@
+:root {
+	--accent: #0f6e56;
+	--accent-hover: #0b5542;
+	--accent-soft: #d8f3e7;
+	--ink: #1a1f1c;
+	--ink-muted: #5c6b63;
+	--paper: #f7f4ef;
+	--paper-deep: #efe9df;
+	--surface: #ffffff;
+	--border: #ddd5c8;
+	--code-bg: #f0ebe3;
+	--shadow: 0 1px 2px rgba(26, 31, 28, 0.06), 0 12px 32px rgba(26, 31, 28, 0.06);
+	--measure: 42rem;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: var(--font-body), system-ui, sans-serif;
+	font-size: 1.125rem;
+	line-height: 1.7;
+	color: var(--ink);
+	background:
+		radial-gradient(1200px 500px at 10% -10%, rgba(15, 110, 86, 0.08), transparent 60%),
+		radial-gradient(900px 400px at 100% 0%, rgba(196, 149, 90, 0.12), transparent 50%),
+		linear-gradient(180deg, var(--paper) 0%, #fbfaf7 40%, var(--paper-deep) 100%);
+	background-attachment: fixed;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	min-height: 100vh;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+a {
+	color: var(--accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+a:hover {
+	color: var(--accent-hover);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-display), Georgia, serif;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var(--ink);
+	margin: 0 0 0.6rem;
+}
+
+h1 {
+	font-size: clamp(2.2rem, 5vw, 3.4rem);
+	letter-spacing: -0.02em;
+}
+
+h2 {
+	font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+	font-size: 1.35rem;
+}
+
+p {
+	margin: 0 0 1.1em;
+}
+
+main {
+	width: min(100% - 2rem, 52rem);
+	margin: 0 auto;
+	padding: 2.5rem 0 4rem;
+}
+
+.site-brand {
+	font-family: var(--font-display), Georgia, serif;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+code,
+pre {
+	font-family: var(--font-mono), ui-monospace, monospace;
+	font-size: 0.9em;
+}
+
+code {
+	background: var(--code-bg);
+	padding: 0.15em 0.4em;
+	border-radius: 4px;
+}
+
+pre {
+	background: #1e2421;
+	color: #f4f1ea;
+	padding: 1.25rem 1.4rem;
+	border-radius: 10px;
+	overflow-x: auto;
+	box-shadow: var(--shadow);
+	margin: 0 0 1.5rem;
+}
+
+pre code {
+	all: unset;
+	font-family: inherit;
+	font-size: 0.88em;
+	line-height: 1.55;
+}
+
+blockquote {
+	margin: 0 0 1.5rem;
+	padding: 0.2rem 0 0.2rem 1.2rem;
+	border-left: 3px solid var(--accent);
+	color: var(--ink-muted);
+	font-style: italic;
+}
+
+hr {
+	border: none;
+	border-top: 1px solid var(--border);
+	margin: 2rem 0;
+}
+
+.prose img {
+	border-radius: 8px;
+	display: block;
+	margin: 1.5rem auto;
+	box-shadow: var(--shadow);
+}
+
+.prose p {
+	margin-bottom: 1.25em;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+	margin-top: 2rem;
+	margin-bottom: 0.75rem;
+}
+
+.prose h2 {
+	font-size: 1.65rem;
+}
+
+.prose h3 {
+	font-size: 1.3rem;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.3rem;
+	margin: 0 0 1.25rem;
+}
+
+.prose li {
+	margin-bottom: 0.4rem;
+}
+
+.prose li > p {
+	margin-bottom: 0.35em;
+}
+
+.prose pre {
+	margin: 0 0 1.5rem;
+}
+
+.prose blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 0 0 1.5rem;
+	font-size: 0.95em;
+}
+
+.prose th,
+.prose td {
+	border: 1px solid var(--border);
+	padding: 0.5rem 0.7rem;
+	text-align: left;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	padding: 0.7rem 1.2rem;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	font-family: var(--font-body), system-ui, sans-serif;
+	font-weight: 600;
+	font-size: 0.95rem;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+	background: var(--accent);
+	color: #fff;
+}
+
+.btn-primary:hover {
+	background: var(--accent-hover);
+	color: #fff;
+	transform: translateY(-1px);
+}
+
+.btn-ghost {
+	background: transparent;
+	border-color: var(--border);
+	color: var(--ink);
+}
+
+.btn-ghost:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.meta {
+	color: var(--ink-muted);
+	font-size: 0.95rem;
+}
+
+.sr-only {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	position: absolute !important;
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+	body {
+		font-size: 1.05rem;
+	}
+
+	main {
+		padding: 1.5rem 0 3rem;
+	}
+}

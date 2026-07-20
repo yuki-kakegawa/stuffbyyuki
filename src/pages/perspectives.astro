@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../components/PostCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (
+	await getCollection('posts', ({ data }) => !data.draft && data.category === 'perspectives')
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+	title="Perspectives"
+	description="Thoughts on data tooling, career, and the industry."
+>
+	<header class="page-head">
+		<h1>Perspectives</h1>
+		<p>Reflections on data tooling, career paths, and working in analytics.</p>
+	</header>
+	{posts.map((post) => <PostCard post={post} />)}
+</BaseLayout>
+
+<style>
+	.page-head {
+		margin-bottom: 1.5rem;
+	}
+
+	.page-head p {
+		color: var(--ink-muted);
+		max-width: 36rem;
+	}
+</style>

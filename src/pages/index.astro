@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../components/PostCard.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="hero">
+		<p class="eyebrow">Data tools & perspectives</p>
+		<h1 class="site-brand">{SITE_TITLE}</h1>
+		<p class="lede">
+			Notes on Polars, DuckDB, analytics engineering, and the craft of working with data — by Yuki
+			Kakegawa.
+		</p>
+		<div class="ctas">
+			<a class="btn btn-primary" href="#latest">Read the latest</a>
+			<a class="btn btn-ghost" href="/contact/">Hire me</a>
+		</div>
+	</section>
+
+	<section id="latest" class="latest">
+		<h2>Latest writing</h2>
+		{posts.map((post) => <PostCard post={post} />)}
+	</section>
+
+	<SubscribeForm />
+</BaseLayout>
+
+<style>
+	.hero {
+		padding: 1.5rem 0 2.5rem;
+		animation: rise 0.7s ease both;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.6rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--accent);
+	}
+
+	.lede {
+		max-width: 36rem;
+		font-size: 1.2rem;
+		color: var(--ink-muted);
+		margin: 0.8rem 0 1.4rem;
+	}
+
+	.ctas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.7rem;
+	}
+
+	.latest {
+		animation: rise 0.8s ease 0.1s both;
+	}
+
+	.latest h2 {
+		margin-bottom: 0.5rem;
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+</style>

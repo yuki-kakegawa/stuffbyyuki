@@ -1,0 +1,126 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const href = `/${post.id}/`;
+const categoryLabel =
+	post.data.category === 'perspectives' ? 'Perspectives' : 'Data Engineering';
+const hero = post.data.heroImage;
+---
+
+<article class:list={['post-card', { 'has-thumb': Boolean(hero) }]}>
+	{
+		hero && (
+			<a class="thumb" href={href} tabindex="-1" aria-hidden="true">
+				<img src={hero} alt="" loading="lazy" width="320" height="200" />
+			</a>
+		)
+	}
+	<div class="body">
+		<p class="meta">
+			<a class="cat" href={`/${post.data.category}/`}>{categoryLabel}</a>
+			<span aria-hidden="true">·</span>
+			<FormattedDate date={post.data.pubDate} />
+		</p>
+		<h2>
+			<a href={href}>{post.data.title}</a>
+		</h2>
+		<p class="desc">{post.data.description}</p>
+	</div>
+</article>
+
+<style>
+	.post-card {
+		display: grid;
+		gap: 1.1rem 1.25rem;
+		align-items: start;
+		padding: 1.35rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.post-card.has-thumb {
+		grid-template-columns: 9.5rem 1fr;
+	}
+
+	.post-card:first-of-type {
+		border-top: 1px solid var(--border);
+	}
+
+	.thumb {
+		display: block;
+		border-radius: 10px;
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+		background: var(--paper-deep);
+		box-shadow: var(--shadow);
+		text-decoration: none;
+	}
+
+	.thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform 0.35s ease;
+	}
+
+	.post-card:hover .thumb img {
+		transform: scale(1.04);
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		align-items: center;
+		margin: 0 0 0.45rem;
+		font-size: 0.88rem;
+		color: var(--ink-muted);
+	}
+
+	.cat {
+		color: var(--accent);
+		text-decoration: none;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		font-size: 0.78rem;
+	}
+
+	h2 {
+		font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+		margin: 0 0 0.45rem;
+	}
+
+	h2 a {
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	h2 a:hover {
+		color: var(--accent);
+	}
+
+	.desc {
+		margin: 0;
+		color: var(--ink-muted);
+		font-size: 1rem;
+		line-height: 1.55;
+	}
+
+	@media (max-width: 640px) {
+		.post-card.has-thumb {
+			grid-template-columns: 1fr;
+		}
+
+		.thumb {
+			max-width: 100%;
+			aspect-ratio: 16 / 9;
+		}
+	}
+</style>

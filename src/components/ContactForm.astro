@@ -1,0 +1,88 @@
+---
+import { WEB3FORMS_ACCESS_KEY } from '../consts';
+
+const accessKey = WEB3FORMS_ACCESS_KEY;
+---
+
+{
+	accessKey ? (
+		<form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+			<input type="hidden" name="access_key" value={accessKey} />
+			<input type="hidden" name="subject" value="Freelance inquiry from stuffbyyuki.com" />
+			<input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" />
+
+			<label>
+				Name
+				<input type="text" name="name" required autocomplete="name" />
+			</label>
+			<label>
+				Email
+				<input type="email" name="email" required autocomplete="email" />
+			</label>
+			<label>
+				Message
+				<textarea name="message" rows="6" required />
+			</label>
+			<button class="btn btn-primary" type="submit">Send message</button>
+		</form>
+	) : (
+		<div class="fallback">
+			<p>
+				The contact form activates once you add a free Web3Forms key as{' '}
+				<code>PUBLIC_WEB3FORMS_KEY</code> (see <code>.env.example</code>).
+			</p>
+			<p>
+				Until then, email{' '}
+				<a href="mailto:yuki@oremdata.com">yuki@oremdata.com</a> or connect on{' '}
+				<a href="https://www.linkedin.com/in/yukikakegawa/" target="_blank" rel="noopener noreferrer"
+					>LinkedIn</a
+				>.
+			</p>
+		</div>
+	)
+}
+
+<style>
+	.contact-form {
+		display: grid;
+		gap: 1rem;
+		max-width: 32rem;
+	}
+
+	label {
+		display: grid;
+		gap: 0.4rem;
+		font-weight: 500;
+		font-size: 0.95rem;
+	}
+
+	input,
+	textarea {
+		font: inherit;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		background: var(--surface);
+		color: var(--ink);
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	.botcheck {
+		display: none !important;
+	}
+
+	.fallback {
+		padding: 1.2rem 1.3rem;
+		background: var(--surface);
+		border: 1px dashed var(--border);
+		border-radius: 12px;
+		color: var(--ink-muted);
+	}
+
+	.fallback p:last-child {
+		margin-bottom: 0;
+	}
+</style>

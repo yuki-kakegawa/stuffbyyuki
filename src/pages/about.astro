@@ -1,0 +1,48 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import { AUTHOR_EMAIL, AUTHOR_NAME, LINKEDIN_URL, OREM_URL } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="About"
+	description={`${AUTHOR_NAME} — independent data consultant and author of Stuff by Yuki.`}
+>
+	<header class="page-head">
+		<h1>About</h1>
+	</header>
+
+	<div class="about prose">
+		<p>
+			{AUTHOR_NAME} is an independent data consultant with a background in computer science. He is
+			the Founder and Principal Consultant at
+			<a href={OREM_URL} target="_blank" rel="noopener noreferrer">Orem Data</a>, a data analytics
+			consultancy that helps companies improve their data and analytics infrastructure. He is
+			passionate about data technologies and their impact on businesses.
+		</p>
+		<p>Aside from work, he enjoys playing baseball and softball with his wife and friends.</p>
+		<p>
+			You can reach him on
+			<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+			or at
+			<a href={`mailto:${AUTHOR_EMAIL}`}>{AUTHOR_EMAIL}</a>.
+		</p>
+		<p>
+			<img
+				src="/images/about.jpg"
+				alt={`${AUTHOR_NAME}`}
+				width="700"
+				loading="lazy"
+			/>
+		</p>
+		<p>
+			<a href="/privacy-policy/">Privacy Policy</a>
+		</p>
+	</div>
+</BaseLayout>
+
+<style>
+	.page-head {
+		margin-bottom: 1rem;
+	}
+</style>

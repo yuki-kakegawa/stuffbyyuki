@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../components/PostCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (
+	await getCollection('posts', ({ data }) => !data.draft && data.category === 'data-engineering')
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+	title="Data Engineering"
+	description="Tutorials and notes on Polars, DuckDB, Python, analytics tooling, and more."
+>
+	<header class="page-head">
+		<h1>Data Engineering</h1>
+		<p>Hands-on posts on data tools, pipelines, and analytics engineering.</p>
+	</header>
+	{posts.map((post) => <PostCard post={post} />)}
+</BaseLayout>
+
+<style>
+	.page-head {
+		margin-bottom: 1.5rem;
+	}
+
+	.page-head p {
+		color: var(--ink-muted);
+		max-width: 36rem;
+	}
+</style>
