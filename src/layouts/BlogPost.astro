@@ -38,8 +38,10 @@ const categoryLabel =
 		<div class="prose">
 			<slot />
 		</div>
+		<hr class="post-end" />
 		<p class="hire">
-			Need help with data tooling or analytics? <a href="/contact/">Get in touch for freelance work</a>.
+			Need help with data and analytics?{' '}
+			<a href="/contact/" target="_blank" rel="noopener noreferrer">Get in touch for freelance work</a>.
 		</p>
 		<SubscribeForm />
 		<Giscus />
@@ -74,8 +76,14 @@ const categoryLabel =
 		margin-bottom: 0;
 	}
 
+	.post-end {
+		border: none;
+		border-top: 1px solid var(--border);
+		margin: 2.75rem 0 1.5rem;
+	}
+
 	.hire {
-		margin: 2.5rem 0 0;
+		margin: 0 0 0.5rem;
 		padding: 1rem 1.15rem;
 		background: var(--accent-soft);
 		border-radius: 12px;
