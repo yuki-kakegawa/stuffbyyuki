@@ -3,7 +3,7 @@ title: "How to Create a Waffle Chart in Power BI"
 description: "Learn how to create a waffle chart in Power BI"
 pubDate: 2023-01-06
 updatedDate: 2023-01-09
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "data-visualization", "power-bi", "workout-wednesday"]
 heroImage: "/images/posts/how-to-create-a-waffle-chart-in-power-bi/hero-Screen-Shot-2023-01-06-at-2.25.37-PM.png"
 draft: false
@@ -18,15 +18,15 @@ Jsut FYI, I learned to use this custom visual because of one of the projects for
 
 I used [this custom visual](https://appsource.microsoft.com/en-us/product/power-bi-visuals/wa104381049?tab=overview) for the visualization. Please note that there is probably more custom visuals that can do that same.
 
-  * Firstly, you need to download the custom visual from the marketplace in power bi deskop. Click on the three dots and once a window pops up, type in “waffle chart”. And pick the one on the left, created by kiewic.com. 
+* Firstly, you need to download the custom visual from the marketplace in power bi deskop. Click on the three dots and once a window pops up, type in “waffle chart”. And pick the one on the left, created by kiewic.com. 
 
 ![](/images/posts/how-to-create-a-waffle-chart-in-power-bi/image.png) ![](/images/posts/how-to-create-a-waffle-chart-in-power-bi/image-1.png)
 
-  * Confirm that the visual has been added to your visualization collection. Note that I already pinned the visual, so yours will appear right below the three dots. 
+* Confirm that the visual has been added to your visualization collection. Note that I already pinned the visual, so yours will appear right below the three dots. 
 
 ![](/images/posts/how-to-create-a-waffle-chart-in-power-bi/image-2.png)
 
-  * Then you click on the visual icon or drag and drop it onto the canvas just like you do when you create other visuals. And add fields that you want to see in the waffle chart. 
+* Then you click on the visual icon or drag and drop it onto the canvas just like you do when you create other visuals. And add fields that you want to see in the waffle chart. 
 
 ![](/images/posts/how-to-create-a-waffle-chart-in-power-bi/image-3.png)I use “Segment” and a measure “% Sales Grand Total” I created on this [dataset](https://data.world/rodyzakovich/workout-wednesday-2018-week-2)
 

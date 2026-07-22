@@ -2,7 +2,7 @@
 title: "How to Highlight the Last Bar in Power BI"
 description: "How to highlight the last bar in bar chart – Power BI"
 pubDate: 2021-06-18
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/how-to-highlight-the-last-bar-in-power-bi/hero-image-22.png"
 draft: false

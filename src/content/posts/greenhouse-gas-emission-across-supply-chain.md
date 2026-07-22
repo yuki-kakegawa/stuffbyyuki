@@ -2,8 +2,9 @@
 title: "Greenhouse Gas Emission Across Supply Chain"
 description: "MoM 2020 Week16 – Tableau Beef has the worst gas emissions across supply chain! I’ve heard that eating plant based foods is the best thing humans can do to reduce gas emissions, but this data confirms that information..."
 pubDate: 2021-05-22
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]
+heroImage: "/images/posts/greenhouse-gas-emission-across-supply-chain/16.png"
 draft: false
 ---
 ## MoM 2020 Week16 – Tableau

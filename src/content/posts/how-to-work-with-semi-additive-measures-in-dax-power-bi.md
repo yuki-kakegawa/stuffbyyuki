@@ -2,7 +2,7 @@
 title: "How to Work with Semi-Additive Measures in DAX (Power BI)"
 description: "A tutorial to aggregate semi-additive measures"
 pubDate: 2022-11-22
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/how-to-work-with-semi-additive-measures-in-dax-power-bi/hero-carbon-1.png"
 draft: false

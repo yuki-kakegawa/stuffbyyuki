@@ -3,7 +3,7 @@ title: "How to Create an Information Panel in Power BI"
 description: "Step by step instruction of how to create an information panel in Power BI"
 pubDate: 2021-06-08
 updatedDate: 2021-06-14
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/how-to-create-an-information-panel-in-power-bi/hero-image.png"
 draft: false
@@ -15,8 +15,6 @@ An information panel is an image overlay for your data dashboard / report explai
 As a developer, there may be cases where the end-users are not tech savvy or they are not as familiar with how to navigate your visualizations. And this is where information panel comes into play. You literally add an additional layer in your dashboard explaining whatever you think your end-users should know. 
 
 This is one example of when the user opens an information panel in a dashboard: 
-
-![](/images/posts/how-to-create-an-information-panel-in-power-bi/image.png)
 
 ## Creating an Information Panel with PowerPoint
 

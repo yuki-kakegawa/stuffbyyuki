@@ -3,7 +3,7 @@ title: "How To Use Power BI on Mac"
 description: "I introduce 2 way to run Power BI on Mac"
 pubDate: 2022-10-01
 updatedDate: 2022-10-02
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/how-to-use-power-bi-on-mac/hero-Untitled-design1.png"
 draft: false

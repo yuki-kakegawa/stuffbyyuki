@@ -1,0 +1,64 @@
+---
+import { type CollectionEntry, getCollection } from 'astro:content';
+import Pagination from '../../components/Pagination.astro';
+import PostCard from '../../components/PostCard.astro';
+import SubscribeForm from '../../components/SubscribeForm.astro';
+import { POSTS_PER_PAGE, SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+	const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+	);
+	const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
+
+	// Page 1 lives at `/` — only emit /page/2, /page/3, …
+	return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => {
+		const currentPage = i + 2;
+		const start = (currentPage - 1) * POSTS_PER_PAGE;
+		return {
+			params: { page: String(currentPage) },
+			props: {
+				posts: allPosts.slice(start, start + POSTS_PER_PAGE),
+				currentPage,
+				totalPages,
+			},
+		};
+	});
+}
+
+type Props = {
+	posts: CollectionEntry<'posts'>[];
+	currentPage: number;
+	totalPages: number;
+};
+
+const { posts, currentPage, totalPages } = Astro.props as Props;
+---
+
+<BaseLayout
+	title={`Page ${currentPage} · ${SITE_TITLE}`}
+	description={SITE_DESCRIPTION}
+>
+	<section class="latest">
+		<header class="page-head">
+			<h1>Latest writing</h1>
+			<p>Page {currentPage} of {totalPages}</p>
+		</header>
+		{posts.map((post) => <PostCard post={post} />)}
+		<Pagination currentPage={currentPage} totalPages={totalPages} />
+	</section>
+
+	<SubscribeForm id="subscribe" />
+</BaseLayout>
+
+<style>
+	.page-head {
+		margin-bottom: 1rem;
+	}
+
+	.page-head p {
+		margin: 0;
+		color: var(--ink-muted);
+	}
+</style>

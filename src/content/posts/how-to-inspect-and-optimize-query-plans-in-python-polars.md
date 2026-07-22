@@ -7,7 +7,9 @@ tags: ["python"]
 heroImage: "/images/posts/how-to-inspect-and-optimize-query-plans-in-python-polars/hero-joanna-kosinska-mVdzV_HTyH4-unsplash-scaled.jpg"
 draft: false
 ---
-![](/images/posts/how-to-inspect-and-optimize-query-plans-in-python-polars/joanna-kosinska-mVdzV_HTyH4-unsplash.jpg)Image by [Joanna](https://unsplash.com/@joannakosinska) on Unsplash
+![](/images/posts/how-to-inspect-and-optimize-query-plans-in-python-polars/joanna-kosinska-mVdzV_HTyH4-unsplash.jpg)
+
+[Joanna](https://unsplash.com/@joannakosinska)
 
 ## Introduction
 
@@ -19,8 +21,8 @@ In this post, we’ll cover how to inspect and optimize query plans in Python Po
 
 There are two methods you can use to inspect query plans.
 
-  * explain
-  * show_graph
+* explain
+* show_graph
 
 The _.explain()_ method shows the query plan in a text format. On the other hand, the _.show_graph()_ method visualizes the query plan. You’ll need to install the GraphViz package and add it to your PATH for using the _.show_graph()_ method.
 
@@ -92,8 +94,8 @@ P.S. I include tips like this in Polars Cookbook. If you haven’t, make sure to
 
 ## References
 
-  * <https://docs.pola.rs/api/python/stable/reference/lazyframe/api/polars.LazyFrame.explain.html>
+* https://docs.pola.rs/api/python/stable/reference/lazyframe/api/polars.LazyFrame.explain.html
 
-  * <https://docs.pola.rs/api/python/stable/reference/lazyframe/api/polars.LazyFrame.show_graph.html>
+* https://docs.pola.rs/api/python/stable/reference/lazyframe/api/polars.LazyFrame.show_graph.html
 
-  * <https://docs.pola.rs/api/python/stable/reference/lazyframe/api/polars.LazyFrame.profile.html>
+* https://docs.pola.rs/api/python/stable/reference/lazyframe/api/polars.LazyFrame.profile.html

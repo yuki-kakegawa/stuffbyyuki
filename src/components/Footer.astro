@@ -4,6 +4,7 @@ import {
 	AUTHOR_NAME,
 	GITHUB_URL,
 	LINKEDIN_URL,
+	SITE_TAGLINE,
 	SITE_TITLE,
 } from '../consts';
 
@@ -14,14 +15,14 @@ const year = new Date().getFullYear();
 	<div class="inner">
 		<p class="brand">{SITE_TITLE}</p>
 		<p class="blurb">
-			Writing on data tools and perspectives by {AUTHOR_NAME}.
+			{SITE_TAGLINE}
 		</p>
 		<div class="footer-links">
 			<a href="/rss.xml">RSS</a>
 			<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
 			<a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
 			<a href={`mailto:${AUTHOR_EMAIL}`}>Email</a>
-			<a href="/contact/">Hire me</a>
+			<a href="/contact/">Contact</a>
 		</div>
 		<p class="copy">&copy; {year} {AUTHOR_NAME}</p>
 	</div>

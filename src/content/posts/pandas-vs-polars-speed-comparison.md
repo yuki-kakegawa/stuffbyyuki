@@ -8,7 +8,7 @@ tags: ["python"]
 heroImage: "/images/posts/pandas-vs-polars-speed-comparison/hero-polars-vs-pandas-arrow-vs-pandas-1.png"
 draft: false
 ---
-![](/images/posts/pandas-vs-polars-speed-comparison/polars-vs-pandas-arrow-vs-pandas-1.png)
+![](/images/posts/pandas-vs-polars-speed-comparison/hero-polars-vs-pandas-arrow-vs-pandas-1.png)
 
 ## Pandas and Polars
 
@@ -34,14 +34,14 @@ I’m using a Mac with the following specs. It’s got 500GB flash storage.
 
 I’m using: 
 
-  * pandas==1.5.3
-  * polars==0.16.2
+* pandas==1.5.3
+* polars==0.16.2
 
 **UPDATE:**
 
-  * pandas==2.0.2
-  * polars==0.16.2
-  * pyarrow==12.0.0
+* pandas==2.0.2
+* polars==0.16.2
+* pyarrow==12.0.0
 
 ### Data
 
@@ -181,7 +181,7 @@ Pandas:
 
 **UPDATED:**
 
-![](/images/posts/pandas-vs-polars-speed-comparison/polars-vs-pandas-arrow-vs-pandas-1-1.png)
+![](/images/posts/pandas-vs-polars-speed-comparison/polars-vs-pandas-arrow-vs-pandas-1.png)
 
 ## Limitations
 

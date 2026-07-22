@@ -7,7 +7,9 @@ tags: ["python"]
 heroImage: "/images/posts/duckdb-with-polars-pandas-and-arrow/hero-artem-bryzgalov-6NmpoLXTckk-unsplash-scaled.jpg"
 draft: false
 ---
-[![](/images/posts/duckdb-with-polars-pandas-and-arrow/artem-bryzgalov-6NmpoLXTckk-unsplash.jpg)](https://unsplash.com/photos/6NmpoLXTckk)Image by Artem Bryzgalov on Unsplash
+![](/images/posts/duckdb-with-polars-pandas-and-arrow/artem-bryzgalov-6NmpoLXTckk-unsplash.jpg)
+
+_Image by Artem Bryzgalov on Unsplash_
 
 One of the features in DuckDB is its integration with other data libraries such as pandas. DuckDB makes it seamless when we convert to and from other dataframes and table formats. This flexibility gives the users the ability to implement DuckDB in their data pipelines with ease. 
 
@@ -59,6 +61,6 @@ As you just saw, it is super easy to use DuckDB in conjunction with pandas, pola
 
 ## References
 
-  * <https://duckdb.org/docs/guides/python/polars.html>
-  * <https://duckdb.org/docs/guides/python/sql_on_pandas>
-  * <https://duckdb.org/docs/guides/python/sql_on_arrow>
+* https://duckdb.org/docs/guides/python/polars.html
+* https://duckdb.org/docs/guides/python/sql_on_pandas
+* https://duckdb.org/docs/guides/python/sql_on_arrow

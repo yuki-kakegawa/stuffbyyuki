@@ -9,18 +9,18 @@ interface Props {
 const { post } = Astro.props;
 const href = `/${post.id}/`;
 const categoryLabel =
-	post.data.category === 'perspectives' ? 'Perspectives' : 'Data Engineering';
+	post.data.category === 'perspectives'
+		? 'Perspectives'
+		: post.data.category === 'analytics'
+			? 'Analytics'
+			: 'Data Engineering';
 const hero = post.data.heroImage;
 ---
 
-<article class:list={['post-card', { 'has-thumb': Boolean(hero) }]}>
-	{
-		hero && (
-			<a class="thumb" href={href} tabindex="-1" aria-hidden="true">
-				<img src={hero} alt="" loading="lazy" width="320" height="200" />
-			</a>
-		)
-	}
+<article class="post-card">
+	<a class="thumb" href={href} tabindex="-1" aria-hidden="true">
+		{hero ? <img src={hero} alt="" loading="lazy" /> : null}
+	</a>
 	<div class="body">
 		<p class="meta">
 			<a class="cat" href={`/${post.data.category}/`}>{categoryLabel}</a>
@@ -37,14 +37,11 @@ const hero = post.data.heroImage;
 <style>
 	.post-card {
 		display: grid;
-		gap: 1.1rem 1.25rem;
-		align-items: start;
-		padding: 1.35rem 0;
-		border-bottom: 1px solid var(--border);
-	}
-
-	.post-card.has-thumb {
 		grid-template-columns: 9.5rem 1fr;
+		gap: 1.15rem 1.35rem;
+		align-items: center;
+		padding: 2rem 0;
+		border-bottom: 1px solid var(--border);
 	}
 
 	.post-card:first-of-type {
@@ -55,22 +52,17 @@ const hero = post.data.heroImage;
 		display: block;
 		border-radius: 10px;
 		overflow: hidden;
-		aspect-ratio: 4 / 3;
-		background: var(--paper-deep);
+		background:
+			radial-gradient(circle at 30% 20%, rgba(15, 110, 86, 0.18), transparent 55%),
+			linear-gradient(145deg, #e7efe9, #d8e4dc);
 		box-shadow: var(--shadow);
 		text-decoration: none;
 	}
 
 	.thumb img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
 		display: block;
-		transition: transform 0.35s ease;
-	}
-
-	.post-card:hover .thumb img {
-		transform: scale(1.04);
+		width: 100%;
+		height: auto;
 	}
 
 	.meta {
@@ -114,13 +106,12 @@ const hero = post.data.heroImage;
 	}
 
 	@media (max-width: 640px) {
-		.post-card.has-thumb {
+		.post-card {
 			grid-template-columns: 1fr;
 		}
 
 		.thumb {
-			max-width: 100%;
-			aspect-ratio: 16 / 9;
+			max-width: 14rem;
 		}
 	}
 </style>

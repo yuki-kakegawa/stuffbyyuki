@@ -35,8 +35,8 @@ There are ways to calculate percent of total in Polars as well as in other tools
 
 ## References
 
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.count.html>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/groupby.html>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.with_columns.html>
-  * <https://stackoverflow.com/questions/75080918/possible-to-calculate-counts-and-percentage-in-one-chain-using-polars>
-  * <https://stackoverflow.com/questions/72747398/best-way-to-get-percentage-counts-in-polars>
+* https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.count.html
+* https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/groupby.html
+* https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.with_columns.html
+* https://stackoverflow.com/questions/75080918/possible-to-calculate-counts-and-percentage-in-one-chain-using-polars
+* https://stackoverflow.com/questions/72747398/best-way-to-get-percentage-counts-in-polars

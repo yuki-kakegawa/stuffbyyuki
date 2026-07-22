@@ -2,7 +2,7 @@
 title: "DAX.do is a sandbox for DAX"
 description: "DAX.do is a great tool to test your DAX"
 pubDate: 2022-01-01
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/dax-do-is-a-sandbox-for-dax/hero-all.png"
 draft: false

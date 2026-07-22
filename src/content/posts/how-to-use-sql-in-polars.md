@@ -36,6 +36,6 @@ Using SQL directly in Polars is pretty simple in that you just need to know a fe
 
 ## References
 
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/sql.html>
-  * [https://www.linkedin.com/posts/lucazanna_data-python-sql-activity-7033560005182148611-5pKp/?utm_source=share&utm_medium=member_desktop](https://www.linkedin.com/posts/lucazanna_data-python-sql-activity-7033560005182148611-5pKp/?utm_source=share&utm_medium=member_desktop)
-  * <https://www.confessionsofadataguy.com/polars-laziness-and-sql-context/>
+* https://pola-rs.github.io/polars/py-polars/html/reference/sql.html
+* [https://www.linkedin.com/posts/lucazanna_data-python-sql-activity-7033560005182148611-5pKp/?utm_source=share&utm_medium=member_desktop](https://www.linkedin.com/posts/lucazanna_data-python-sql-activity-7033560005182148611-5pKp/?utm_source=share&utm_medium=member_desktop)
+* https://www.confessionsofadataguy.com/polars-laziness-and-sql-context/

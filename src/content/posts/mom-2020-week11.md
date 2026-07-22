@@ -3,7 +3,7 @@ title: "How Do You Create DAX Tables?"
 description: "WoW 2021 Week20 – Power BI"
 pubDate: 2021-05-19
 updatedDate: 2021-07-28
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "power-bi", "workout-wednesday"]
 heroImage: "/images/posts/mom-2020-week11/hero-viz-1.png"
 draft: false

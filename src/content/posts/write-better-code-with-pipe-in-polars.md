@@ -35,9 +35,9 @@ You might say the code with pipe() is longer and complicated. But what if your t
 
 What does pipe() help you with exactly? You’ve already seen that in the code above. I see using pipe() is helpful with:
 
-  * Readability
-  * Testing
-  * Debugging
+* Readability
+* Testing
+* Debugging
 
 Essentially, pipe() helps make your code clearer that it’s easy to read, test, and debug. 
 
@@ -63,5 +63,5 @@ Hope this post helps you see the benefits of pipe() in Polars. At the end of the
 
 ## References
 
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.pipe.html>
-  * <https://preppindata.blogspot.com/2023/05/2023-week-18-nut-house-revenue-analysis.html>
+* https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.pipe.html
+* https://preppindata.blogspot.com/2023/05/2023-week-18-nut-house-revenue-analysis.html

@@ -2,7 +2,7 @@
 title: "How to Create Geographic Point Maps in Vega-Lite and Power BI Deneb"
 description: "Learn how to create geo point maps in Vega-Lite and Power BI"
 pubDate: 2022-11-11
-category: "data-engineering"
+category: "analytics"
 tags: ["data-visualization", "power-bi"]
 heroImage: "/images/posts/how-to-create-geographic-point-maps-in-vega-lite-and-power-bi-deneb/hero-image-2.png"
 draft: false
@@ -10,8 +10,6 @@ draft: false
 ## Visualizing Coordicates in Vega-Lite
 
 There is a great example in [this Vega-Lite documentation page](https://vega.github.io/vega-lite/docs/point.html). In this web page, if you scroll down enough, you’ll see an example for a map visualization using latitude and longitude: 
-
-![](/images/posts/how-to-create-geographic-point-maps-in-vega-lite-and-power-bi-deneb/image.png)
 
 Click on “Open in Vega Editor”. It’ll open an editor with the code already built for you: 
 
@@ -29,9 +27,9 @@ Deneb is a custom visualization in Power BI and it’s built off of vega-lite. T
 
 The code itself is pretty much the same except that:
 
-  * I referenced the data a little differently
-  * I added the tooltip
-  * I didn’t specify the height and width
+* I referenced the data a little differently
+* I added the tooltip
+* I didn’t specify the height and width
 
 Here’s the exact code I used to create above Power BI Deneb visualization. Notice those few things I mentioned above: 
 

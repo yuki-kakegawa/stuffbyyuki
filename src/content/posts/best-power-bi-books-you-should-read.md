@@ -3,12 +3,14 @@ title: "Best Power BI Books You Should Read"
 description: "Best Power BI books I recommend you read"
 pubDate: 2023-01-25
 updatedDate: 2023-01-28
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/best-power-bi-books-you-should-read/hero-Books1.png"
 draft: false
 ---
-![](/images/posts/best-power-bi-books-you-should-read/Books1.png)_This post includes affiliate links. If you purchase after clicking one of these links, I may earn some coffee money ☕️_
+![](/images/posts/best-power-bi-books-you-should-read/hero-Books1.png)
+
+_This post includes affiliate links. If you purchase after clicking one of these links, I may earn some coffee money ☕️_
 
 As Power BI developers, you’re involved in many phases of a data project. Including but not limited to building data pipelines, data models, metrics and measures development, and data visualizations. You’re required to have skills in different areas. And that can be tough to keep up. Although there are already resources online such YouTube videos and online courses, you can’t ignore great books that also give you knowledge in depth. 
 

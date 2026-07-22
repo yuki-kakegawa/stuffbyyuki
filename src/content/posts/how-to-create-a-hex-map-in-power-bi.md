@@ -2,12 +2,12 @@
 title: "How to Create a Hex Map in Power BI"
 description: "Learn how to create a hex map in Power BI"
 pubDate: 2023-04-19
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "data-visualization", "power-bi", "workout-wednesday"]
 heroImage: "/images/posts/how-to-create-a-hex-map-in-power-bi/hero-Screen-Shot-2023-01-09-at-2.36.49-PM.png"
 draft: false
 ---
-![](/images/posts/how-to-create-a-hex-map-in-power-bi/Screen-Shot-2023-01-09-at-2.36.49-PM.png)
+![](/images/posts/how-to-create-a-hex-map-in-power-bi/hero-Screen-Shot-2023-01-09-at-2.36.49-PM.png)
 
 ## Hex Maps in Power BI
 
@@ -35,8 +35,8 @@ Make sure you click on “add”. After that you should see a new visual added i
 
 After you downloaded the visual, the only things you need to do are to:
 
-  * Add category, measure, and states measure
-  * Format colors, fonts, etc 
+* Add category, measure, and states measure
+* Format colors, fonts, etc 
 
 For measures, I created “Total Population Moving” and “Rank”. 
 

@@ -7,7 +7,9 @@ tags: ["perspectives"]
 heroImage: "/images/posts/fivetrans-acquisition-of-tobiko-data-what-it-means-for-the-future-of-data-tooling/hero-68b751406fe296d18ca7ff2d_Blog-scaled.png"
 draft: false
 ---
-![](/images/posts/fivetrans-acquisition-of-tobiko-data-what-it-means-for-the-future-of-data-tooling/68b751406fe296d18ca7ff2d_Blog.png)_image source:<https://www.fivetran.com/blog/fivetran-acquires-tobiko-data-to-power-enterprise-grade-transformations>_
+![](/images/posts/fivetrans-acquisition-of-tobiko-data-what-it-means-for-the-future-of-data-tooling/68b751406fe296d18ca7ff2d_Blog.png)
+
+[image source](https://www.fivetran.com/blog/fivetran-acquires-tobiko-data-to-power-enterprise-grade-transformations)
 
 [Fivetran](https://www.fivetran.com/)’s acquisition of [Tobiko Data](https://www.tobikodata.com/) was both surprising and even a little shocking to me. It made me wonder: are acquisitions in the data tooling space really a good thing?
 

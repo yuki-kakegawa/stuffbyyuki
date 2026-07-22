@@ -8,7 +8,9 @@ tags: ["python"]
 heroImage: "/images/posts/aggregations-over-multiple-columns-in-polars/hero-pablo-hermoso-FDgLKYrhT9w-unsplash-scaled.jpg"
 draft: false
 ---
-![](/images/posts/aggregations-over-multiple-columns-in-polars/pablo-hermoso-FDgLKYrhT9w-unsplash.jpg)Image by [Pablo Hermoso](https://unsplash.com/@pabels) on [Unsplash](https://unsplash.com)
+![](/images/posts/aggregations-over-multiple-columns-in-polars/pablo-hermoso-FDgLKYrhT9w-unsplash.jpg)
+
+[Pablo Hermoso](https://unsplash.com/@pabels)
 
 Aggregations such as sum and mean are frequently used in data science and analysis. There are cases where you might want to aggregate values over columns instead of rows. Meaning that if you have two columns A and B, you want to aggregate values on horizontally (columns), not vertically (rows). 
 
@@ -28,9 +30,9 @@ The dataset looks like this:
 
 For the calculation, I’d need to sum values across columns. There are 3 ways to accomplish this.
 
-  * Using [pl.DataFrame.sum()](https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.sum.html) with its parameter **_axis_** set to **_1_**. 
-  * Using [pl.sum_horizontal](https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.sum_horizontal.html) (Polars version 0.18.8 or newer). 
-  * Using [pl.DataFrame.fold()](https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.fold.html).
+* Using [pl.DataFrame.sum()](https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.sum.html) with its parameter **_axis_** set to **_1_**. 
+* Using [pl.sum_horizontal](https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.sum_horizontal.html) (Polars version 0.18.8 or newer). 
+* Using [pl.DataFrame.fold()](https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.fold.html).
 
 ### Using df.sum(axis=1)
 
@@ -80,11 +82,11 @@ Hope this post helps you learn how to aggregate over multiple columns in Polars.
 
 ## References
 
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.sum.html>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.all.html>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.exclude.html>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.with_columns.html>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.select.html>
-  * <https://pola-rs.github.io/polars-book/user-guide/expressions/folds/>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.fold.html>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.sum_horizontal.html>
+* https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.sum.html
+* https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.all.html
+* https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.exclude.html
+* https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.with_columns.html
+* https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.select.html
+* https://pola-rs.github.io/polars-book/user-guide/expressions/folds/
+* https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.fold.html
+* https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.sum_horizontal.html

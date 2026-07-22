@@ -2,7 +2,7 @@
 title: "The Difference Between LASTNONBLANK and LASTNONBLANKVALUE in DAX"
 description: "There are so many useful functions in DAX, however, there are also some functions that are not too intuitive to understand. I’ll cover such functions particularly LASTNONBLANK() and LASTNONBLANKVALUE() in the blog pos..."
 pubDate: 2023-05-12
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/the-difference-between-lastnonblank-and-lastnonblankvalue-in-dax/hero-image-3.png"
 draft: false
@@ -20,8 +20,6 @@ LASTNONBLANK() gives you a value of the specified column where the specified exp
 LASTNONBLANK() requires two inputs, one is a column, and the other is an expression (think of a measure or aggregation like [SUM](https://learn.microsoft.com/en-us/dax/sum-function-dax)). When you use it, it would look something like this:
 
 ```Bash LASTNONBLANK ( 'Date'[Date], [Sales Amount] ) ``` 
-
-![](/images/posts/the-difference-between-lastnonblank-and-lastnonblankvalue-in-dax/image-3.png)
 
 Let’s validate the result if it’s actually doing what it’s supposed to do:
 

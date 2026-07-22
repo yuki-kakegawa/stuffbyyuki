@@ -3,7 +3,7 @@ title: "How to Get Data From Data.World in Power BI?"
 description: "In this post, I explain how to connect to data.world in Power BI"
 pubDate: 2021-06-14
 updatedDate: 2021-07-28
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/how-to-get-data-from-data-world-in-power-bi/hero-image-17.png"
 draft: false
@@ -26,7 +26,7 @@ It’s super easy once you know how to import data directly from data.world into
 
 ![](/images/posts/how-to-get-data-from-data-world-in-power-bi/image-15.png)
 
-Then, you’ll see this where you put necessary credentials to connect to the dataset. The dataset I want to connect to is: <https://data.world/yukikakegawa/testdataset>
+Then, you’ll see this where you put necessary credentials to connect to the dataset. The dataset I want to connect to is: https://data.world/yukikakegawa/testdataset
 
 ![](/images/posts/how-to-get-data-from-data-world-in-power-bi/image-16.png)
 

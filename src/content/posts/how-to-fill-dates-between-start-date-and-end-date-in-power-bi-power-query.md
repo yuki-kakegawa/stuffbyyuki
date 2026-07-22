@@ -3,7 +3,7 @@ title: "How to Fill Dates Between Start Date and End Date in Power BI (Power Que
 description: "A step by step guide to fill dates between start date and end date"
 pubDate: 2021-05-26
 updatedDate: 2021-06-15
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/how-to-fill-dates-between-start-date-and-end-date-in-power-bi-power-query/hero-image-11.png"
 draft: false

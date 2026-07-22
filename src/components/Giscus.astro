@@ -5,7 +5,7 @@ const configured = Boolean(GISCUS.repoId && GISCUS.categoryId);
 ---
 
 <section class="giscus-wrap" aria-label="Comments and reactions">
-	<h2>Comments & likes</h2>
+	{configured && <h2>Comments & likes</h2>}
 	{
 		configured ? (
 			<script
@@ -26,13 +26,7 @@ const configured = Boolean(GISCUS.repoId && GISCUS.categoryId);
 				crossorigin="anonymous"
 				async
 			/>
-		) : (
-			<p class="hint">
-				Comments will appear here once Giscus is connected. Enable GitHub Discussions on the
-				repo, then set <code>PUBLIC_GISCUS_REPO_ID</code> and{' '}
-				<code>PUBLIC_GISCUS_CATEGORY_ID</code> (see <code>.env.example</code>).
-			</p>
-		)
+		) : null
 	}
 </section>
 
@@ -43,17 +37,12 @@ const configured = Boolean(GISCUS.repoId && GISCUS.categoryId);
 		border-top: 1px solid var(--border);
 	}
 
+	.giscus-wrap:not(:has(h2)) {
+		display: none;
+	}
+
 	h2 {
 		font-size: 1.35rem;
 		margin-bottom: 1rem;
-	}
-
-	.hint {
-		color: var(--ink-muted);
-		font-size: 0.95rem;
-		background: var(--surface);
-		border: 1px dashed var(--border);
-		border-radius: 10px;
-		padding: 1rem 1.1rem;
 	}
 </style>

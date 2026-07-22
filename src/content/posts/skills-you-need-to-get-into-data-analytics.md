@@ -3,7 +3,7 @@ title: "Skills You Need to Get Into Data Analytics"
 description: "I explain simple steps to get into data analytics"
 pubDate: 2022-11-01
 updatedDate: 2023-02-07
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/skills-you-need-to-get-into-data-analytics/hero-Untitled-design.png"
 draft: false
@@ -22,15 +22,15 @@ It’s been so many years since SQL was invented (1970s) and people started usin
 
 Make sure you learn important relational database concepts as well as data modeling/warehousing concepts as you learn SQL. I don’t mean things like “joins” or “select” statement in SQL when I say database concepts. Here’s a sample list: 
 
-  * Grain of data/table
-  * Primary keys, Foreign keys, Composite Keys
-  * Relationships between tables (e.g. many-to-one, one-to-many, one-to-one, etc)
-  * Data types for a field/column
-  * Normalization
-  * Denormalization
-  * Dimensions tables and Fact tables
-  * Table vs view vs materialized view
-  * etc
+* Grain of data/table
+* Primary keys, Foreign keys, Composite Keys
+* Relationships between tables (e.g. many-to-one, one-to-many, one-to-one, etc)
+* Data types for a field/column
+* Normalization
+* Denormalization
+* Dimensions tables and Fact tables
+* Table vs view vs materialized view
+* etc
 
 ## 2\. Learn a Business Intelligence Tool
 
@@ -46,8 +46,8 @@ In order to build effective visualizations, you need to learn what’s good and 
 
 Your potential employers need to trust your skills that you can do the job. Essentially, what you need is real-world experience. There are only 2 ways to prove that you have the skills:
 
-  * You get work experience. Whether it be an internship or volunteer data role, having worked in the industry definitely gives you an advantage over others that don’t. 
-  * The other option is to build a portfolio. So many people think your portfolio needs to be perfect, but don’t even think about making it perfect. Because it’ll never be perfect. What’s hard is getting started in creating one, so just go get a free wordpress or wix website or whatever tool you want to use and create one. Many companies offer you a blog or website for free. If you want to do more, then you can go get your own domain at company like Namecheap. 
+* You get work experience. Whether it be an internship or volunteer data role, having worked in the industry definitely gives you an advantage over others that don’t. 
+* The other option is to build a portfolio. So many people think your portfolio needs to be perfect, but don’t even think about making it perfect. Because it’ll never be perfect. What’s hard is getting started in creating one, so just go get a free wordpress or wix website or whatever tool you want to use and create one. Many companies offer you a blog or website for free. If you want to do more, then you can go get your own domain at company like Namecheap. 
 
 Don’t forget to create accounts on social media such as LinkedIn and Twitter to share your work!
 

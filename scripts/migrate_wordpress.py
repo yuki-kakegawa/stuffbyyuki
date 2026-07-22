@@ -28,6 +28,14 @@ MANIFEST = ROOT / "tmp" / "wp" / "image-manifest.json"
 API = "https://stuffbyyuki.com/wp-json/wp/v2/posts"
 SITE = "https://stuffbyyuki.com"
 PERSPECTIVES = {"perspectives"}
+ANALYTICS = {
+    "tableau",
+    "power-bi",
+    "data-visualization",
+    "makeover-monday",
+    "workout-wednesday",
+    "bi",
+}
 
 pending_images: list[dict] = []
 DOWNLOAD = True
@@ -89,6 +97,8 @@ def category_for(post: dict) -> str:
     slugs = {c.get("slug", "") for c in cats}
     if slugs & PERSPECTIVES:
         return "perspectives"
+    if slugs & ANALYTICS:
+        return "analytics"
     return "data-engineering"
 
 
@@ -166,7 +176,7 @@ def local_image_name(url: str, index: int) -> str:
     return name
 
 
-def process_content(html_content: str, slug: str) -> str:
+def process_content(html_content: str, slug: str, featured_url: str | None = None) -> str:
     soup = BeautifulSoup(html_content, "lxml")
     for tag in soup(["script", "style", "noscript"]):
         tag.decompose()
@@ -242,8 +252,10 @@ def process_content(html_content: str, slug: str) -> str:
     markdown = decode_entities(markdown)
     # html2text protect_links wraps URLs as (<url>)
     markdown = re.sub(r"\]\(<([^>]+)>\)", r"](\1)", markdown)
+    markdown = re.sub(r"<(https?://[^>\s]+)>", r"\1", markdown)
     # Prefer site-relative links for same-domain URLs
     markdown = markdown.replace("https://stuffbyyuki.com/", "/")
+    markdown = re.sub(r"(?m)^[ \t]+[\*-] ", lambda m: m.group(0).lstrip()[0] + " ", markdown)
     markdown = re.sub(r"\n{3,}", "\n\n", markdown).strip() + "\n"
     markdown = re.sub(r"(?m)^(Copy|Copied|Use a different Browser)\s*$", "", markdown)
     markdown = re.sub(r"\n{3,}", "\n\n", markdown).strip() + "\n"
@@ -265,18 +277,18 @@ def write_post(post: dict) -> None:
     content_html = post["content"]["rendered"]
 
     print(f"→ {slug}")
-    body = process_content(content_html, slug)
-
-    hero = ""
+    featured_url = None
     embedded = post.get("_embedded", {}).get("wp:featuredmedia", [])
     if embedded:
-        media = embedded[0]
-        src = media.get("source_url")
-        if src:
-            name = local_image_name(src, 0)
-            dest = IMAGES_DIR / slug / f"hero-{name}"
-            download_image(src, dest)
-            hero = f"/images/posts/{slug}/hero-{name}"
+        featured_url = embedded[0].get("source_url")
+    body = process_content(content_html, slug, featured_url=featured_url)
+
+    hero = ""
+    if featured_url:
+        name = local_image_name(featured_url, 0)
+        dest = IMAGES_DIR / slug / f"hero-{name}"
+        download_image(featured_url, dest)
+        hero = f"/images/posts/{slug}/hero-{name}"
 
     tags_yaml = "[" + ", ".join(f'"{t}"' for t in tags) + "]"
     fm = [

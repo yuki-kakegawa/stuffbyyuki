@@ -11,7 +11,8 @@ type Props = {
 
 const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, category, heroImage } = post.data;
-const categoryLabel = category === 'perspectives' ? 'Perspectives' : 'Data Engineering';
+const categoryLabel =
+	category === 'perspectives' ? 'Perspectives' : category === 'analytics' ? 'Analytics' : 'Data Engineering';
 ---
 
 <BaseLayout title={title} description={description} image={heroImage}>
@@ -33,7 +34,6 @@ const categoryLabel = category === 'perspectives' ? 'Perspectives' : 'Data Engin
 				}
 			</p>
 			<h1>{title}</h1>
-			{heroImage && <img class="hero" src={heroImage} alt="" loading="eager" />}
 		</header>
 		<div class="prose">
 			<slot />
@@ -71,14 +71,7 @@ const categoryLabel = category === 'perspectives' ? 'Perspectives' : 'Data Engin
 	}
 
 	h1 {
-		margin-bottom: 1.2rem;
-	}
-
-	.hero {
-		width: 100%;
-		border-radius: 12px;
-		box-shadow: var(--shadow);
-		margin: 0.5rem 0 0;
+		margin-bottom: 0;
 	}
 
 	.hire {

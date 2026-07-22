@@ -7,7 +7,9 @@ tags: ["python"]
 heroImage: "/images/posts/learn-python-polars-with-polars-cookbook/hero-71my5QUwE4L._SL1500_.jpg"
 draft: false
 ---
-![](/images/posts/learn-python-polars-with-polars-cookbook/Screenshot-2024-08-05-at-4.24.59-PM.png)_Image from[the Polars GitHub repo](https://github.com/pola-rs/polars)_
+![](/images/posts/learn-python-polars-with-polars-cookbook/Screenshot-2024-08-05-at-4.24.59-PM.png)
+
+[the Polars GitHub repo](https://github.com/pola-rs/polars)
 
 Polars has been gaining popularity more and more since its birth. You may have already used it or you may be considering giving it a try.
 
@@ -21,12 +23,12 @@ Polars is an open-source data processing library built in Rust. Polars uses Apac
 
 Polars has many unique features including (referenced from the [Polars GitHub page](https://github.com/pola-rs/polars)):
 
-  * Lazy | eager execution
-  * Multi-threaded
-  * SIMD
-  * Query optimization
-  * Powerful expression API
-  * Hybrid Streaming (larger-than-RAM datasets)
+* Lazy | eager execution
+* Multi-threaded
+* SIMD
+* Query optimization
+* Powerful expression API
+* Hybrid Streaming (larger-than-RAM datasets)
 
 To learn more about Polars and its key features, I recommend you visit the [Polars user guide](https://docs.pola.rs/). 
 
@@ -64,93 +66,93 @@ There are 12 chapters, starting with the core, unique concepts of Polars. You’
 
 Here are the topics covered in each chapter of the book: 
 
-  * Chapter 1: Getting Started with Python Polars 
-    * Introducing Key Features in Polars
-    * The Polars DataFrame
-    * The Polars Series
-    * The Polars LazyFrame
-    * Selecting columns and filtering data
-    * Creating, modifying, and deleting columns
-    * Understanding method chaining
-    * Processing datasets larger than RAM
+* Chapter 1: Getting Started with Python Polars 
+* Introducing Key Features in Polars
+* The Polars DataFrame
+* The Polars Series
+* The Polars LazyFrame
+* Selecting columns and filtering data
+* Creating, modifying, and deleting columns
+* Understanding method chaining
+* Processing datasets larger than RAM
 
-  * Chapter 2: Reading and Writing Files[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-2-reading-and-writing-files)
-    * Reading and writing CSV files
-    * Reading and writing parquet files
-    * Reading and writing delta tables
-    * Reading and writing JSON files
-    * Reading and writing Excel files
-    * Reading and writing other data file formats
-    * Reading and writing multiple files
-    * Working with databases
+* Chapter 2: Reading and Writing Files[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-2-reading-and-writing-files)
+* Reading and writing CSV files
+* Reading and writing parquet files
+* Reading and writing delta tables
+* Reading and writing JSON files
+* Reading and writing Excel files
+* Reading and writing other data file formats
+* Reading and writing multiple files
+* Working with databases
 
-  * Chapter 3: An Introduction to Data Analysis in Python Polars 
-    * Inspecting the DataFrame
-    * Casting data types
-    * Handling duplicate values
-    * Masking sensitive data
-    * Visualizing data using Plotly
-    * Detecting and handling outliers
+* Chapter 3: An Introduction to Data Analysis in Python Polars 
+* Inspecting the DataFrame
+* Casting data types
+* Handling duplicate values
+* Masking sensitive data
+* Visualizing data using Plotly
+* Detecting and handling outliers
 
-  * Chapter 4: Data Transformation Techniques 
-    * Exploring basic aggregations
-    * Using group by aggregations
-    * Aggregating values across multiple columns
-    * Computing with window functions
-    * Applying UDFs
-    * Using SQL for data transformations
+* Chapter 4: Data Transformation Techniques 
+* Exploring basic aggregations
+* Using group by aggregations
+* Aggregating values across multiple columns
+* Computing with window functions
+* Applying UDFs
+* Using SQL for data transformations
 
-  * Chapter 5: Handling Missing Data 
-    * Identifying missing data
-    * Deleting rows and columns containing missing data
-    * Filling missing data
+* Chapter 5: Handling Missing Data 
+* Identifying missing data
+* Deleting rows and columns containing missing data
+* Filling missing data
 
-  * Chapter 6: Performing String Manipulations[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-6-performing-string-manipulations)
-    * Filtering strings
-    * Converting strings into a Date/Datetime/Time
-    * Extracting substrings
-    * Cleaning strings
-    * Splitting strings into lists and structs
-    * Concatenating and combining strings
+* Chapter 6: Performing String Manipulations[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-6-performing-string-manipulations)
+* Filtering strings
+* Converting strings into a Date/Datetime/Time
+* Extracting substrings
+* Cleaning strings
+* Splitting strings into lists and structs
+* Concatenating and combining strings
 
-  * Chapter 7: Working with Nested Data Structures[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-7-working-with-nested-data-structures)
-    * Creating lists
-    * Aggregating elements in lists
-    * Accessing and selecting elements in lists
-    * Applying logic to each element in lists
-    * Working with structs and JSON data
+* Chapter 7: Working with Nested Data Structures[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-7-working-with-nested-data-structures)
+* Creating lists
+* Aggregating elements in lists
+* Accessing and selecting elements in lists
+* Applying logic to each element in lists
+* Working with structs and JSON data
 
-  * Chapter 8: Reshaping and Tidying Data 
-    * Turning columns into rows
-    * Turning rows into columns
-    * Joining DataFrames
-    * Concatenating DataFrames
-    * Other reshaping techniques
+* Chapter 8: Reshaping and Tidying Data 
+* Turning columns into rows
+* Turning rows into columns
+* Joining DataFrames
+* Concatenating DataFrames
+* Other reshaping techniques
 
-  * Chapter 9: Time Series Analysis[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-9-time-series-analysis)
-    * Working with date and time
-    * Applying rolling windows calculations
-    * Resampling techniques
-    * Time series forecasting with the functime library
+* Chapter 9: Time Series Analysis[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-9-time-series-analysis)
+* Working with date and time
+* Applying rolling windows calculations
+* Resampling techniques
+* Time series forecasting with the functime library
 
-  * Chapter 10: Interoperability With Other Python Libraries 
-    * Converting to and from a pandas DataFrame
-    * Converting to and from NumPy arrays
-    * Interoperating with PyArrow
-    * Integration with DuckDB
+* Chapter 10: Interoperability With Other Python Libraries 
+* Converting to and from a pandas DataFrame
+* Converting to and from NumPy arrays
+* Interoperating with PyArrow
+* Integration with DuckDB
 
-  * Chapter 11: Working With Common Cloud Sources[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-11-working-with-common-cloud-sources)
-    * Amazon S3
-    * Azure Blog Storage
-    * Google Cloud Storage
-    * BigQuery
-    * Snowflake
+* Chapter 11: Working With Common Cloud Sources[](https://github.com/PacktPublishing/Polars-Cookbook#chapter-11-working-with-common-cloud-sources)
+* Amazon S3
+* Azure Blog Storage
+* Google Cloud Storage
+* BigQuery
+* Snowflake
 
-  * Chapter 12: Testing and Debugging in Polars 
-    * Debugging chained operations
-    * Inspecting and optimizing the query plan
-    * Testing data quality with cuallee
-    * Running unit tests with Pytest
+* Chapter 12: Testing and Debugging in Polars 
+* Debugging chained operations
+* Inspecting and optimizing the query plan
+* Testing data quality with cuallee
+* Running unit tests with Pytest
 
 ### Who Should Read Polars Cookbook?
 
@@ -170,6 +172,6 @@ Feel free to reach out to me for any questions or feedback regarding the book at
 
 Links:
 
-  * [Polars Cookbook on Amazon](https://www.amazon.com/Polars-Cookbook-practical-transform-manipulate/dp/1805121154)
-  * [Polars Cookbook on Packt](https://www.packtpub.com/en-us/product/polars-cookbook-9781805121152)
-  * [GitHub repo under the MIT license](https://github.com/PacktPublishing/Polars-Cookbook)
+* [Polars Cookbook on Amazon](https://www.amazon.com/Polars-Cookbook-practical-transform-manipulate/dp/1805121154)
+* [Polars Cookbook on Packt](https://www.packtpub.com/en-us/product/polars-cookbook-9781805121152)
+* [GitHub repo under the MIT license](https://github.com/PacktPublishing/Polars-Cookbook)

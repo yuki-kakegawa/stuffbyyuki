@@ -34,3 +34,7 @@ python3 -m venv .venv && .venv/bin/pip install markdownify beautifulsoup4 lxml
 ## Go live / DNS cutover
 
 See [CUTOVER.md](./CUTOVER.md) for Cloudflare Pages setup, Giscus, domain pointing, and retiring WordPress.
+
+## Email subscribe
+
+See [SUBSCRIBE.md](./SUBSCRIBE.md) to connect the Subscribe button via Buttondown.

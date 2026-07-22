@@ -7,7 +7,9 @@ tags: ["perspectives"]
 heroImage: "/images/posts/where-im-headed-in-the-next-5-years/hero-image-scaled.png"
 draft: false
 ---
-![](/images/posts/where-im-headed-in-the-next-5-years/image.png)credit: <https://unsplash.com/@ronnieovergoor>
+![](/images/posts/where-im-headed-in-the-next-5-years/image.png)
+
+[Image credit](https://unsplash.com/@ronnieovergoor)
 
 Up until this point, I haven’t really thought of any vision for my career. Whenever somebody asked me what my career vision was, I couldn’t respond well. But now I’m at a turning point in my life and career, I figured it might be good to reflect on my career so far and think of what I want to focus on in the next several years. 
 
@@ -49,8 +51,8 @@ I’ll be starting a new W2 job, will continue working on my consulting/content 
 
 Follow my content elsewhere:
 
-  * [LinkedIn](https://www.linkedin.com/in/yukikakegawa/)
-  * [Newsletter (modern data tools)](https://thedatatoolbox.substack.com/)
-  * [Newsletter (independent consulting)](https://theindependentinsight.substack.com/)
-  * [Personal website](https://yukikakegawa.me/)
-  * [Company website](https://www.oremdata.com/)
+* [LinkedIn](https://www.linkedin.com/in/yukikakegawa/)
+* [Newsletter (modern data tools)](https://thedatatoolbox.substack.com/)
+* [Newsletter (independent consulting)](https://theindependentinsight.substack.com/)
+* [Personal website](https://yukikakegawa.me/)
+* [Company website](https://www.oremdata.com/)

@@ -2,7 +2,7 @@
 title: "Calculate the Max Sales Amount for Product"
 description: "Setup I use the Contoso data model. You can access it dax.do or download pbix here. The data model looks like this: Code The result looks like this: Validating the output: Here’s the full code I used in dax.do: Explan..."
 pubDate: 2023-03-02
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/calculate-the-max-sales-amount-for-product/hero-image.png"
 draft: false
@@ -12,8 +12,6 @@ draft: false
 I use the Contoso data model. You can access it [dax.do](https://dax.do/) or [download pbix here](https://www.microsoft.com/en-us/download/details.aspx?id=46801). 
 
 The data model looks like this:
-
-![](/images/posts/calculate-the-max-sales-amount-for-product/image-2.png)
 
 ## Code
 

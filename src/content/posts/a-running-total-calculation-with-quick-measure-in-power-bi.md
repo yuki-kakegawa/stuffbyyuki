@@ -3,7 +3,7 @@ title: "A Running Total Calculation with Quick Measure in Power BI"
 description: "How to calculate a running total with quick measure in Power BI"
 pubDate: 2021-06-10
 updatedDate: 2022-09-28
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "power-bi", "workout-wednesday"]
 heroImage: "/images/posts/a-running-total-calculation-with-quick-measure-in-power-bi/hero-viz-4.png"
 draft: false

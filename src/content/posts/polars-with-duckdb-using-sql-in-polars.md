@@ -72,8 +72,8 @@ Here’s the example code:
 
 What you need to do is basically
 
-  * reference dataframe name in your SQL query
-  * use .pl() to convert duckdb format to Polars dataframe 
+* reference dataframe name in your SQL query
+* use .pl() to convert duckdb format to Polars dataframe 
 
 ## Conclusion
 

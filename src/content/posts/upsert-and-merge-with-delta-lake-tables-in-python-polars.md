@@ -7,7 +7,9 @@ tags: ["python"]
 heroImage: "/images/posts/upsert-and-merge-with-delta-lake-tables-in-python-polars/hero-denys-nevozhai-7nrsVjvALnA-unsplash-scaled.jpg"
 draft: false
 ---
-![](/images/posts/upsert-and-merge-with-delta-lake-tables-in-python-polars/denys-nevozhai-7nrsVjvALnA-unsplash-scaled.jpg)Image credit: [Unsplash](https://unsplash.com/@dnevozhai)
+![](/images/posts/upsert-and-merge-with-delta-lake-tables-in-python-polars/hero-denys-nevozhai-7nrsVjvALnA-unsplash-scaled.jpg)
+
+[Unsplash](https://unsplash.com/@dnevozhai)
 
 In this blog post, I’ll go over how to implement the merge operation in Python Polars. I explain what upsert and merge operations are in the first section since they might be a bit confusing to differentiate the two. So, if you want to learn about the actual implementation, skip to the second section of this post. 
 
@@ -31,9 +33,9 @@ And we write it to a delta lake table in a local machine. This delta lake table 
 
 Next, we make our changes to the source dataframe. The changes I made are insertion, update, deletion:
 
-  * Updated the letter value of “c” to “d”
-  * Deleted the row whose key is 1
-  * Added a new row
+* Updated the letter value of “c” to “d”
+* Deleted the row whose key is 1
+* Added a new row
 
 ```Python df_col_updated_and_row_deleted = ( df .with_columns( pl.when(pl.col('letter')=='c') # update a column .then(pl.lit('d')) .otherwise(pl.col('letter')) .alias('letter') ) .filter(pl.col('key') != 1) # delete a row ) df_with_changes = ( pl.concat( [ df_col_updated_and_row_deleted, pl.DataFrame({'key': 4, 'letter': 'd', 'value': 400}) # a new row ], how='vertical' ) ) print(df_with_changes) ''' shape: (3, 3) ┌─────┬────────┬───────┐ │ key ┆ letter ┆ value │ │ --- ┆ --- ┆ --- │ │ i64 ┆ str ┆ i64 │ ╞═════╪════════╪═══════╡ │ 2 ┆ b ┆ 200 │ │ 3 ┆ d ┆ 300 │ │ 4 ┆ d ┆ 400 │ └─────┴────────┴───────┘ ''' ``` 
 
@@ -55,5 +57,5 @@ One limitation I’m aware of in implementing upsert or merge in Python Polars i
 
 ## References
 
-  * <https://docs.pola.rs/py-polars/html/reference/api/polars.DataFrame.write_delta.html>
-  * <https://delta-io.github.io/delta-rs/api/delta_table/delta_table_merger/>
+* https://docs.pola.rs/py-polars/html/reference/api/polars.DataFrame.write_delta.html
+* https://delta-io.github.io/delta-rs/api/delta_table/delta_table_merger/

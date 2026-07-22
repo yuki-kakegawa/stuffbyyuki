@@ -3,7 +3,7 @@ title: "Hierarchical Sorting in Power BI"
 description: "I explain how to sort values with hierarchies."
 pubDate: 2021-05-26
 updatedDate: 2021-06-15
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/hierarchical-sorting-in-power-bi/hero-image-14.png"
 draft: false

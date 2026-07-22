@@ -2,7 +2,7 @@
 title: "Calculate Average Sales Per Customer with DAX in Power BI"
 description: "Calculate Average Sales Per Customer in a DAX Measure In any business intelligence tool, there is a need to calculate the average of a metric per data grain like customer or user. To many Power BI users, it’s not as i..."
 pubDate: 2023-02-09
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/calculate-average-sales-per-customer-with-dax-in-power-bi/hero-image-6.png"
 draft: false

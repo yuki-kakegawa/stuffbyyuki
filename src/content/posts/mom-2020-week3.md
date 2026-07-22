@@ -2,8 +2,9 @@
 title: "Comparison in a Bar Chart"
 description: "MoM 2020 Week3 – Tableau This one looks like what a data viz newbie created, but I still like the use of color, which is simple and clear to its purpose. It looks like both children and adults take too much calories f..."
 pubDate: 2021-05-18
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]
+heroImage: "/images/posts/mom-2020-week3/3.png"
 draft: false
 ---
 ## MoM 2020 Week3 – Tableau

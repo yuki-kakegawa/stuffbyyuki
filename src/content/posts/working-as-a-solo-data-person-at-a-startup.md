@@ -7,7 +7,9 @@ tags: ["perspectives"]
 heroImage: "/images/posts/working-as-a-solo-data-person-at-a-startup/hero-tim-mossholder-MNuPX3WXLEk-unsplash-scaled.jpg"
 draft: false
 ---
-![](/images/posts/working-as-a-solo-data-person-at-a-startup/tim-mossholder-MNuPX3WXLEk-unsplash.jpg)[Image source/credit](https://unsplash.com/@timmossholder)
+![](/images/posts/working-as-a-solo-data-person-at-a-startup/tim-mossholder-MNuPX3WXLEk-unsplash.jpg)
+
+[Image source/credit](https://unsplash.com/@timmossholder)
 
 It’s been a few months since I started working at an early/growth stage SaaS startup as their first data hire. My title is Staff Data Engineer, but I’m also a data analyst, data wrangler, data strategist, etc. I’m working on various data projects across departments in the company. I can probably say I’m a De Facto head of data, given what I actually do day-to-day. 
 
@@ -15,9 +17,9 @@ In this post, I’d like to reflect on what’s the ride been like and what I le
 
 Here’s the sections in this post:
 
-  * Balancing Workload
-  * Data Strategy, Roadmap, Hiring Plans
-  * New Perspectives
+* Balancing Workload
+* Data Strategy, Roadmap, Hiring Plans
+* New Perspectives
 
 ## Balancing Workload
 
@@ -25,17 +27,17 @@ First of all, this is obvious, but **there is a lot to be done at a startup**. I
 
 Ever since I was hired, I worked/am working on things like:
 
-  * Building the company data strategy
-  * Coming up with priorities and roadmap for internal data analytics
-  * Building the entire analytics infrastructure from scratch
-  * Building solutions for ad-hoc analytics
-  * Building automated-dashboards for departments
-  * Helping with data room/data portion of investor deck
-  * Developing metrics definitions
-  * Implementing security data practices (e.g. RLS, OLS, data masking)
-  * Building documentations on data/analytics assets
-  * Helping with source data cleanups
-  * etc
+* Building the company data strategy
+* Coming up with priorities and roadmap for internal data analytics
+* Building the entire analytics infrastructure from scratch
+* Building solutions for ad-hoc analytics
+* Building automated-dashboards for departments
+* Helping with data room/data portion of investor deck
+* Developing metrics definitions
+* Implementing security data practices (e.g. RLS, OLS, data masking)
+* Building documentations on data/analytics assets
+* Helping with source data cleanups
+* etc
 
 I’ve been learning a ton and working hard. Not that I’m required to work over 40hrs/week though (in fact the CTO is GREAT. He understands the [IC](https://honehq.com/glossary/individual-contributor/)‘s point of view, because he’s been an IC for a decade or two, and he doesn’t think we should be working more than 40hrs/week to get things done, is at least what I understand from what he says). That said, I work on work stuff outside of 9-5 from time to time. It’s more like it’s because if I get more things done, I’d have more, direct impact on the business. **My work is directly related to improving the business, which motivates me a lot in working for this kind of startup, a small, yet growing company.**
 
@@ -43,14 +45,14 @@ Also, one great thing about being the first data hire is **you have flexibility 
 
 In contrast, here are some things that I feel have been challenging:
 
-  * **Visibility**
-    * Not everything you do are visible. I guess this isn’t specific to working at a startup, but when you build a dashboard/analysis, you’d have to build other things like analytical models and other infra pieces, which are not necessarily “visible” to the business. Also if I build a solution for Customer Success for example, it’s not that other exec members automatically know that part of my work. 
-  * **Lack of documentation**
-    * My dream is to have every single column/table documented in prod database (if it’s an in-house-app), but it’s not the case mostly. And it’s not trivial to figure out what each column means exactly and how we can use it for analytics. 
-  * **Everything moves faster** (e.g. source data structure) 
-    * New columns added every day, column meanings change, a new table gets added that would change the structure of our analytical models, things like these happen frequently. That’s fine by themselves, but at a startup you don’t have weeks or even days to think on how these changes should be implemented in the current the structure of your analytical models that support reporting.
-  * **Clear boundaries and areas of responsibility**
-    * I think it’s my title (data engineer) that makes people confused. And this is also related to visibility. The problem is that people don’t always have a clear picture of my areas of responsibility, or what I do. 
+* **Visibility**
+* Not everything you do are visible. I guess this isn’t specific to working at a startup, but when you build a dashboard/analysis, you’d have to build other things like analytical models and other infra pieces, which are not necessarily “visible” to the business. Also if I build a solution for Customer Success for example, it’s not that other exec members automatically know that part of my work. 
+* **Lack of documentation**
+* My dream is to have every single column/table documented in prod database (if it’s an in-house-app), but it’s not the case mostly. And it’s not trivial to figure out what each column means exactly and how we can use it for analytics. 
+* **Everything moves faster** (e.g. source data structure) 
+* New columns added every day, column meanings change, a new table gets added that would change the structure of our analytical models, things like these happen frequently. That’s fine by themselves, but at a startup you don’t have weeks or even days to think on how these changes should be implemented in the current the structure of your analytical models that support reporting.
+* **Clear boundaries and areas of responsibility**
+* I think it’s my title (data engineer) that makes people confused. And this is also related to visibility. The problem is that people don’t always have a clear picture of my areas of responsibility, or what I do. 
 
 To summarize, let me say that **building everything on my own has been super fun**. Though it’s not easy balancing high-level items, infra work, and building user-facing solutions. Also, a lot of decision need to be made during the day, one of these cases being deciding to build something in a scalable manner or just get it done quick. **I’m beginning to realize decision fatigue might be a real thing**.
 

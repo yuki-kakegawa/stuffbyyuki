@@ -2,8 +2,9 @@
 title: "Are Money and Happiness Correlated?"
 description: "MoM 2020 Week11 – Tableau There is a clear trend telling us that the more money you have, the happier you may be. I created a bubble chart where the color of each value is dynamically set based on life satisfaction as..."
 pubDate: 2021-05-22
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]
+heroImage: "/images/posts/are-money-and-happiness-correlated/11.png"
 draft: false
 ---
 ## MoM 2020 Week11 – Tableau

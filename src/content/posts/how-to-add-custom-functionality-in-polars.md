@@ -39,5 +39,5 @@ Being able to add your own custom functionality enriches Polars’ potential eve
 
 ## References
 
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/api.html>
-  * <https://stackoverflow.com/questions/75309486/how-to-extend-polars-api-without-creating-a-namespace>
+* https://pola-rs.github.io/polars/py-polars/html/reference/api.html
+* https://stackoverflow.com/questions/75309486/how-to-extend-polars-api-without-creating-a-namespace

@@ -3,7 +3,7 @@ title: "Year-Over-Year Calculation: Time Intelligence in Power BI"
 description: "WoW 2021 Week21 – Power BI"
 pubDate: 2021-05-28
 updatedDate: 2022-09-28
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "power-bi", "workout-wednesday"]
 heroImage: "/images/posts/year-over-year-calculation-time-intelligence-in-power-bi/hero-viz-3.png"
 draft: false

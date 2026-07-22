@@ -3,7 +3,7 @@ title: "Real-Time Streaming in Power BI with Push Datasets"
 description: "A tutorial on real-time streaming in Power BI"
 pubDate: 2022-05-26
 updatedDate: 2022-08-31
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/real-time-streaming-in-power-bi-with-push-datasets/hero-Screen-Shot-2022-05-26-at-10.20.56-PM.png"
 draft: false
@@ -14,9 +14,9 @@ You can do direct query in Power BI which is near real-time, but we have an opti
   
 We have three types of datasets that enable real-time streaming dashboards.
 
-  * Push dataset
-  * Streaming dataset (Azure stream)
-  * PubNub dataset
+* Push dataset
+* Streaming dataset (Azure stream)
+* PubNub dataset
 
 Microsoft has [this documentation](https://docs.microsoft.com/en-us/power-bi/connect-data/service-real-time-streaming) that explains each dataset in details. I’ll be introducing and walking through setting up a real-time streaming dashboard with a push dataset in this post. And this walk-through assumes you already know how to run/develop Python code in your own machine. 
 
@@ -66,7 +66,9 @@ To do real-time streaming with a push dataset, you’d first need to set it up i
 
 ![](/images/posts/real-time-streaming-in-power-bi-with-push-datasets/image-9.png)
 
-![](/images/posts/real-time-streaming-in-power-bi-with-push-datasets/image-10.png)_*****I changed the time window to 1 min*****_
+![](/images/posts/real-time-streaming-in-power-bi-with-push-datasets/image-10.png)
+
+_*****I changed the time window to 1 min*****_
 
 12\. You get to set values for title, subtitle, etc like any other dashboard tiles. This time, I’ll keep it blank and proceed to next.
 

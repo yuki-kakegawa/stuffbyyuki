@@ -9,7 +9,7 @@ const posts = defineCollection({
 		description: z.string(),
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
-		category: z.enum(['data-engineering', 'perspectives']),
+		category: z.enum(['data-engineering', 'analytics', 'perspectives']),
 		tags: z.array(z.string()).default([]),
 		heroImage: z.string().optional(),
 		draft: z.boolean().default(false),

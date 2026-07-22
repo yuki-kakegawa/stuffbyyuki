@@ -3,7 +3,7 @@ title: "Min and Max Highlighting in Power BI"
 description: "WoW 2021 Week19 – Power BI"
 pubDate: 2021-06-01
 updatedDate: 2021-07-28
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "power-bi", "workout-wednesday"]
 heroImage: "/images/posts/min-and-max-highlighting-in-power-bi/hero-viz.png"
 draft: false

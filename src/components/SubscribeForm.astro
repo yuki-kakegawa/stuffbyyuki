@@ -1,12 +1,18 @@
 ---
 import { BUTTONDOWN_USERNAME } from '../consts';
 
+interface Props {
+	id?: string;
+}
+
+const { id = 'subscribe' } = Astro.props;
 const username = BUTTONDOWN_USERNAME;
+const formId = `${id}-email`;
 ---
 
-<section class="subscribe" aria-label="Subscribe">
-	<h2>Get new posts by email</h2>
-	<p>Occasional notes on data tools and perspectives. No spam.</p>
+<section class="subscribe" id={id} aria-label="Subscribe">
+	<h2>Subscribe</h2>
+	<p>Get new posts by email. Occasional notes — no spam.</p>
 	{
 		username ? (
 			<form
@@ -15,16 +21,31 @@ const username = BUTTONDOWN_USERNAME;
 				method="post"
 				target="_blank"
 			>
-				<label class="sr-only" for="bd-email">Email</label>
-				<input id="bd-email" type="email" name="email" required placeholder="you@example.com" />
+				<label class="sr-only" for={formId}>Email</label>
+				<input id={formId} type="email" name="email" required placeholder="you@example.com" />
 				<button class="btn btn-primary" type="submit">Subscribe</button>
 			</form>
 		) : (
-			<p class="hint">
-				Newsletter signup will appear here after you set{' '}
-				<code>PUBLIC_BUTTONDOWN_USERNAME</code> in <code>.env</code>. Meanwhile,{' '}
-				<a href="/rss.xml">subscribe via RSS</a>.
-			</p>
+			<>
+				<form class="form" action="/rss.xml" method="get">
+					<label class="sr-only" for={formId}>Email</label>
+					<input
+						id={formId}
+						type="email"
+						name="email"
+						required
+						placeholder="you@example.com"
+						disabled
+					/>
+					<button class="btn btn-primary" type="button" disabled title="Connect Buttondown to enable">
+						Subscribe
+					</button>
+				</form>
+				<p class="hint">
+					Email signup activates after Buttondown is connected. Meanwhile,{' '}
+					<a href="/rss.xml">subscribe via RSS</a>.
+				</p>
+			</>
 		)
 	}
 </section>
@@ -37,6 +58,7 @@ const username = BUTTONDOWN_USERNAME;
 		border: 1px solid var(--border);
 		border-radius: 14px;
 		box-shadow: var(--shadow);
+		scroll-margin-top: 5rem;
 	}
 
 	h2 {
@@ -65,7 +87,14 @@ const username = BUTTONDOWN_USERNAME;
 		background: var(--paper);
 	}
 
+	input:disabled,
+	button:disabled {
+		opacity: 0.65;
+		cursor: not-allowed;
+	}
+
 	.hint {
-		margin: 0;
+		margin: 0.85rem 0 0;
+		font-size: 0.9rem;
 	}
 </style>

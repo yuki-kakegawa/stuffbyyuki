@@ -2,8 +2,9 @@
 title: "Harmful Pesticides in USA Agriculture"
 description: "MoM 2020 Week2 – Tableau The data visualization I created for Makeover Monday 2020 Week2. It shows the use of harmful pesticides in US agriculture. I can literally see how I wasn’t used to using Tableau at the time I..."
 pubDate: 2021-05-12
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]
+heroImage: "/images/posts/mom-2020-week2/2.png"
 draft: false
 ---
 ## MoM 2020 Week2 – Tableau

@@ -7,7 +7,9 @@ tags: ["python"]
 heroImage: "/images/posts/handling-missing-values-in-polars/hero-pierre-bamin-5B0IXL2wAQ0-unsplash-scaled.jpg"
 draft: false
 ---
-![](/images/posts/handling-missing-values-in-polars/pierre-bamin-5B0IXL2wAQ0-unsplash.jpg)_Image by Pierre Bamin on Unsplash_
+![](/images/posts/handling-missing-values-in-polars/pierre-bamin-5B0IXL2wAQ0-unsplash.jpg)
+
+_Image by Pierre Bamin on Unsplash_
 
 Checking and filling missing values is an important piece in data science and analytics projects. A popular dataframe library, pandas, provides a method like [fillna()](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.fillna.html), for example.
 
@@ -95,5 +97,5 @@ I hope this blog post helps you learn how to work with and fill missing values i
 
 ## References
 
-  * <https://pola-rs.github.io/polars-book/user-guide/expressions/null/#missing-data-metadata>
-  * <https://pola-rs.github.io/polars-book/>
+* https://pola-rs.github.io/polars-book/user-guide/expressions/null/#missing-data-metadata
+* https://pola-rs.github.io/polars-book/

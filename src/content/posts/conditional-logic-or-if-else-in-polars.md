@@ -31,4 +31,4 @@ Your code can be a little lengthy when using polars.when(), but it’s much more
 
 ## Reference
 
-<https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.when.html>
+https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.when.html

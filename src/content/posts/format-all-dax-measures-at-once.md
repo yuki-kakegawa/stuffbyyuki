@@ -2,7 +2,7 @@
 title: "Format All DAX Measures at Once"
 description: "There are tools that help you format your DAX code such as Tabular Editor and daxformatter.com. They can only format your DAX one by one. Have you ever found yourself doing that before? Then this blog post is for you...."
 pubDate: 2023-04-07
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/format-all-dax-measures-at-once/hero-image-1.png"
 draft: false
@@ -14,8 +14,6 @@ There are tools that help you format your DAX code such as Tabular Editor and da
 If you haven’t done any C# scripting in Tabular Editor, this can be a good introduction for you. There is a tab in Tabular Editor where you can write some C# code to do model operations. You can save your snippets so that you use can them not only in one report, but also in many others. 
 
 1\. You switch to another tab called “C# Script”:
-
-![](/images/posts/format-all-dax-measures-at-once/image.png)
 
 2\. Copy and paste the following C# code:
 

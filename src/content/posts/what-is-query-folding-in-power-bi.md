@@ -3,8 +3,9 @@ title: "What is Query Folding in Power BI"
 description: "Definition of Query Folding Made Simple"
 pubDate: 2021-05-28
 updatedDate: 2021-06-15
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
+heroImage: "/images/posts/what-is-query-folding-in-power-bi/image-18.png"
 draft: false
 ---
 ## Definition of Query Folding Made Simple
@@ -33,8 +34,8 @@ Please keep in mind that “View Native Query” being greyed out is NOT a true 
 
 Here are some of the useful resources published by Microsoft:
 
-<https://docs.microsoft.com/en-us/power-bi/guidance/power-query-folding>
+https://docs.microsoft.com/en-us/power-bi/guidance/power-query-folding
 
-<https://docs.microsoft.com/en-us/power-query/power-query-folding>
+https://docs.microsoft.com/en-us/power-query/power-query-folding
 
 I’ll be creating more posts on Query Folding, so more to come!

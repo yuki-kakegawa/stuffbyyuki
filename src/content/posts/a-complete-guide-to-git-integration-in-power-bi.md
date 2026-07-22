@@ -2,12 +2,14 @@
 title: "A Complete Guide to Git Integration in Power BI"
 description: "A game changing feature came out this year. It’s the native Git integration in Power BI. It’s the feature that so many Power BI professionals have been waiting for. Previously, we still had a solution for implementing..."
 pubDate: 2023-10-24
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/a-complete-guide-to-git-integration-in-power-bi/hero-image-32.png"
 draft: false
 ---
-![](/images/posts/a-complete-guide-to-git-integration-in-power-bi/image-32.png)[image source (modified)](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-azdo)
+![](/images/posts/a-complete-guide-to-git-integration-in-power-bi/hero-image-32.png)
+
+[image source (modified)](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-azdo)
 
 A game changing feature came out this year. It’s the native Git integration in Power BI. It’s the feature that so many Power BI professionals have been waiting for. 
 
@@ -26,16 +28,16 @@ The followings will be covered:
 
 ## Prerequisite
 
-  * Basic knowledge of version control and Git
-  * Installation of Git on your machine
-  * Power BI premium or Fabric license
-  * Azure DevOps account (first 5 users are free for Azure Repos)
+* Basic knowledge of version control and Git
+* Installation of Git on your machine
+* Power BI premium or Fabric license
+* Azure DevOps account (first 5 users are free for Azure Repos)
 
 ***Note that I’m using a windows VM running on a Mac machine for this tutorial***
 
 ## 1\. Set up a Git repository in Azure DevOps (Azure Repos)
 
-1\. Go to <https://dev.azure.com> and choose your organization for the project.
+1\. Go to https://dev.azure.com and choose your organization for the project.
 
 ![](/images/posts/a-complete-guide-to-git-integration-in-power-bi/image.png)
 
@@ -99,9 +101,9 @@ Now that we have our Power BI report saved in PBIP format that’s version contr
 
 Git commands:
 
-  * _**git status**_ (check tracked and untracked files)
-  * _**git add <your files>**_ (add files to track)
-  * **_git commit -m <your comment>_** (commit the tracked files with a comment)
+* _**git status**_ (check tracked and untracked files)
+* _**git add <your files>**_ (add files to track)
+* **_git commit -m <your comment>_** (commit the tracked files with a comment)
 
 ![](/images/posts/a-complete-guide-to-git-integration-in-power-bi/Screenshot-2023-10-23-at-9.51.04-AM.png)
 
@@ -123,9 +125,9 @@ With VSCode, you can see changes, commit and push changes just with clicks, no c
 
 What you need to do in this case are the followings:
 
-  * Switch to the source control tab. You should see all the changes. 
-  * “Commit” changes.
-  * “Push” changes.
+* Switch to the source control tab. You should see all the changes. 
+* “Commit” changes.
+* “Push” changes.
 
 ![](/images/posts/a-complete-guide-to-git-integration-in-power-bi/image-31.png)
 
@@ -227,8 +229,8 @@ P.S. I work as an independent consultant and help companies implement Power BI s
 
 ## References
 
-  * <https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-azdo>
+* https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-azdo
 
-  * <https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-git>
+* https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-git
 
-  * <https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes>
+* https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes

@@ -16,7 +16,7 @@ Here is a simple explanation:
 
 I used .apply() for this small project as part of the on-going community project [Prepping data](https://preppindata.blogspot.com/). 
 
-  * ![](/images/posts/pandas-apply-function-how-does-it-differ-from-applymap-and-map/carbon-1.png)
+* 
 
 I’d probably prefer using .apply() in most cases since it covers both Series and Dataframes. 
 

@@ -22,8 +22,8 @@ Let’s say you have a dataset like this. Each letter has multiple values. And w
 
 All you have to do is to:
 
-  * Use groupby() to group by letters
-  * Use agg() to group multiple values or rows into a Python list per letter
+* Use groupby() to group by letters
+* Use agg() to group multiple values or rows into a Python list per letter
 
 ```Python lf = ( lf .groupby('Letter') .agg(pl.col('Value')) .sort('Letter') ) ``` 
 
@@ -33,5 +33,5 @@ The whole code looks like this:
 
 ## References
 
-  * <https://stackoverflow.com/questions/22219004/how-to-group-dataframe-rows-into-list-in-pandas-groupby>
-  * <https://sparkbyexamples.com/pandas/pandas-group-dataframe-rows-list-groupby/>
+* https://stackoverflow.com/questions/22219004/how-to-group-dataframe-rows-into-list-in-pandas-groupby
+* https://sparkbyexamples.com/pandas/pandas-group-dataframe-rows-list-groupby/

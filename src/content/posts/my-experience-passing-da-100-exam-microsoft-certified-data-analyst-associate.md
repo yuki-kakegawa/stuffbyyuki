@@ -3,12 +3,12 @@ title: "My Experience Passing PL-300 Exam – Power BI Data Analyst"
 description: "I explain how I prepared and passed DA-100 exam in this post"
 pubDate: 2021-06-25
 updatedDate: 2023-01-20
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/my-experience-passing-da-100-exam-microsoft-certified-data-analyst-associate/hero-CERT-Associate-Data-Analyst-600x600-1.png"
 draft: false
 ---
-![](/images/posts/my-experience-passing-da-100-exam-microsoft-certified-data-analyst-associate/CERT-Associate-Data-Analyst-600x600-1.png)
+![](/images/posts/my-experience-passing-da-100-exam-microsoft-certified-data-analyst-associate/hero-CERT-Associate-Data-Analyst-600x600-1.png)
 
 ## Prior Experience
 
@@ -22,9 +22,9 @@ Aside from Power BI, I’ve used Tableau, SQL, and Python extensively at work pr
 
 Since I had some experience with Power BI, I didn’t study as much as I should’ve, but here are some resources I used to prepare for the exam. *EDIT: PL-300 exam was called DA-100 when I took it. 
 
-  * **[Exam DA-100: Analyzing Data with Microsoft Power BI](https://docs.microsoft.com/en-us/learn/certifications/exams/da-100) **(learning modules on Microsoft website)
-  * [**Practice quizzes on Learn Data Insights**](https://www.learndatainsights.com/power-bi-quiz-da-100/)
-  * **[Exam DA-100 – Skills Measured](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4qlRu) **
+* **[Exam DA-100: Analyzing Data with Microsoft Power BI](https://docs.microsoft.com/en-us/learn/certifications/exams/da-100) **(learning modules on Microsoft website)
+* [**Practice quizzes on Learn Data Insights**](https://www.learndatainsights.com/power-bi-quiz-da-100/)
+* **[Exam DA-100 – Skills Measured](https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RE4qlRu) **
 
 I firstly went through and finished learning modules for DA100 exam on Microsoft website so that I could get a free attempt for the exam ([Microsoft Ignite Challenge 2021](https://docs.microsoft.com/en-us/learn/certifications/microsoft-ignite-free-certification-exam-offer-march-2021)). And I did get the free attempt which I used this morning (6/25/2021) to take the exam. I knew most of the concepts in these modules, but there were quite a few parts I didn’t know or how to do. So it was definitely a great refresher and learning opportunity for me to have gone through all the modules outlined for the exam.
 

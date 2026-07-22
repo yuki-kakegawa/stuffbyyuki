@@ -2,8 +2,9 @@
 title: "Tableau Dashboard – Superstore"
 description: "A tableau dashboard showing an overview of the profitability at Superstore (sample dataset). Only 2 colors are used, blue and orange. As you can see, orange represents negative values, whereas blue color shows the pos..."
 pubDate: 2021-05-18
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]
+heroImage: "/images/posts/tableau-dashboard-superstore/s.png"
 draft: false
 ---
 A tableau dashboard showing an overview of the profitability at Superstore (sample dataset). 

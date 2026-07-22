@@ -3,12 +3,14 @@ title: "Best Data Visualization Books You Should Read"
 description: "A list of best data visualization books you should read"
 pubDate: 2023-01-24
 updatedDate: 2024-01-25
-category: "data-engineering"
+category: "analytics"
 tags: ["data-visualization", "power-bi", "tableau"]
 heroImage: "/images/posts/best-data-visualization-books-you-should-read/hero-Copy-of-Shock-Face-Cryptocurrency-YouTube-Thumbnail-.png"
 draft: false
 ---
-![](/images/posts/best-data-visualization-books-you-should-read/Copy-of-Shock-Face-Cryptocurrency-YouTube-Thumbnail-.png)_This post includes affiliate links. If you purchase after clicking one of these links, I may earn some coffee money ☕️_
+![](/images/posts/best-data-visualization-books-you-should-read/hero-Copy-of-Shock-Face-Cryptocurrency-YouTube-Thumbnail-.png)
+
+_This post includes affiliate links. If you purchase after clicking one of these links, I may earn some coffee money ☕️_
 
 There are many books on data visualizations. But here is a list of books that I read or are sitting on my book shelf. Honestly speaking, every single data visualization book I read was worth reading. And these books are not randomly selected. I researched a lot about which data visualization book I should buy and read beforehand. 
 

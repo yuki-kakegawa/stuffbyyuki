@@ -2,12 +2,12 @@
 title: "What is Self-Service Analytics?"
 description: "Learn what you need to implement successful self-service analytics"
 pubDate: 2023-01-19
-category: "data-engineering"
+category: "analytics"
 tags: ["power-bi"]
 heroImage: "/images/posts/what-is-self-service-analytics/hero-Shock-Face-Cryptocurrency-YouTube-Thumbnail-.png"
 draft: false
 ---
-![](/images/posts/what-is-self-service-analytics/Shock-Face-Cryptocurrency-YouTube-Thumbnail-.png)
+![](/images/posts/what-is-self-service-analytics/hero-Shock-Face-Cryptocurrency-YouTube-Thumbnail-.png)
 
 ## What is self-service analytics?
 
@@ -33,11 +33,11 @@ Without good data governance, self-service analytics will just create a mess of 
 
 Everyone should know where to go to get information like these:
 
-  * What data assets can be used for what purpose?
-  * What are the limitations of each data asset?
-  * What’s the source of each data asset?
-  * Who do we need to contact about a data asset?
-  * Who’s responsible for data quality of each data asset?
+* What data assets can be used for what purpose?
+* What are the limitations of each data asset?
+* What’s the source of each data asset?
+* Who do we need to contact about a data asset?
+* Who’s responsible for data quality of each data asset?
 
 Another thing is to implement the standardization of business metric definitions across the organization.
 
@@ -61,10 +61,10 @@ Choosing one that fits your organization’s needs is crucial.
 
 A few things to look out for when choosing a tool for self-service analytics:
 
-  * Ease of use
-  * Capability to implement complex business logics
-  * Integrations with other tools such as Excel
-  * Swift response and support from the vendor
+* Ease of use
+* Capability to implement complex business logics
+* Integrations with other tools such as Excel
+* Swift response and support from the vendor
 
 ### 3\. Technical training and support
 

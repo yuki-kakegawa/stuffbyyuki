@@ -1,35 +1,36 @@
 ---
 import { getCollection } from 'astro:content';
+import Pagination from '../components/Pagination.astro';
 import PostCard from '../components/PostCard.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { POSTS_PER_PAGE, SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+
+const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
+const posts = allPosts.slice(0, POSTS_PER_PAGE);
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<section class="hero">
-		<p class="eyebrow">Data tools & perspectives</p>
-		<h1 class="site-brand">{SITE_TITLE}</h1>
-		<p class="lede">
-			Notes on Polars, DuckDB, analytics engineering, and the craft of working with data — by Yuki
-			Kakegawa.
-		</p>
+		<p class="eyebrow">Stuff by Yuki</p>
+		<h1>Yuki’s Blog</h1>
+		<p class="lede">{SITE_TAGLINE}</p>
 		<div class="ctas">
 			<a class="btn btn-primary" href="#latest">Read the latest</a>
-			<a class="btn btn-ghost" href="/contact/">Hire me</a>
 		</div>
 	</section>
 
 	<section id="latest" class="latest">
 		<h2>Latest writing</h2>
 		{posts.map((post) => <PostCard post={post} />)}
+		<Pagination currentPage={1} totalPages={totalPages} />
 	</section>
 
-	<SubscribeForm />
+	<SubscribeForm id="subscribe" />
 </BaseLayout>
 
 <style>
@@ -65,7 +66,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
 	}
 
 	.latest h2 {
-		margin-bottom: 0.5rem;
+		margin-bottom: 1rem;
 	}
 
 	@keyframes rise {

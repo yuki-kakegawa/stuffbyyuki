@@ -3,7 +3,7 @@ title: "Which State / School Has the Highest Amount of Student Loans?"
 description: "MoM 2021 Week24 – Power BI"
 pubDate: 2021-06-16
 updatedDate: 2021-07-28
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "power-bi"]
 heroImage: "/images/posts/which-state-school-has-the-highest-amount-of-student-loans/hero-viz-5.png"
 draft: false
@@ -13,8 +13,6 @@ draft: false
 This week’s topic is pretty interesting as many people are or were students once in their lifetime. I hear a lot of people get in to debt in order to attend college in the US, when school is much cheaper or free in some countries. 
 
 I’m not to answer whether or not the education system in the US is right or wrong, but the dashboard I created on this subject informs you which state / school has the highest student loan amount in the US. 
-
-![](/images/posts/which-state-school-has-the-highest-amount-of-student-loans/viz-5.png)
 
 I used a shape map as the main visual as it tells the audience effectively about the data for each state. I also utilized a few DAX measures to make some tricks possible for: 
 

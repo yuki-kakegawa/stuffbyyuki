@@ -7,7 +7,9 @@ tags: ["aws", "python"]
 heroImage: "/images/posts/read-from-and-write-to-amazon-s3-in-polars/hero-Screenshot-2023-06-17-at-11.57.55-PM.png"
 draft: false
 ---
-![](/images/posts/read-from-and-write-to-amazon-s3-in-polars/sixteen-miles-out-lthWC8oevDg-unsplash.jpg)_Image by[Sixteen Miles Out](https://unsplash.com/@sixteenmilesout) on Unsplash_
+![](/images/posts/read-from-and-write-to-amazon-s3-in-polars/sixteen-miles-out-lthWC8oevDg-unsplash.jpg)
+
+[Sixteen Miles Out](https://unsplash.com/@sixteenmilesout)
 
 How do you work with Amazon S3 in Polars? Amazon S3 bucket is one of the most common object stores for data projects. Polars being a fairly new technology, there is not a ton of resources that explain how to work with S3. 
 
@@ -57,6 +59,6 @@ I hope this post gives you an idea of how you can work with files in S3 bucket. 
 
 ## References
 
-  * <https://pola-rs.github.io/polars-book/user-guide/io/aws/>
-  * <https://medium.com/@louis_10840/how-to-process-data-stored-in-amazon-s3-using-polars-2305bf064c52>
-  * <https://stackoverflow.com/questions/75115246/with-python-is-there-a-way-to-load-a-polars-dataframe-directly-into-an-s3-bucke>
+* https://pola-rs.github.io/polars-book/user-guide/io/aws/
+* https://medium.com/@louis_10840/how-to-process-data-stored-in-amazon-s3-using-polars-2305bf064c52
+* https://stackoverflow.com/questions/75115246/with-python-is-there-a-way-to-load-a-polars-dataframe-directly-into-an-s3-bucke

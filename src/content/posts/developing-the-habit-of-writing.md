@@ -8,7 +8,9 @@ tags: ["perspectives"]
 heroImage: "/images/posts/developing-the-habit-of-writing/hero-aaron-burden-y02jEX_B0O0-unsplash-scaled.jpg"
 draft: false
 ---
-![](/images/posts/developing-the-habit-of-writing/aaron-burden-y02jEX_B0O0-unsplash.jpg)credit: <https://unsplash.com/@aaronburden>
+![](/images/posts/developing-the-habit-of-writing/aaron-burden-y02jEX_B0O0-unsplash.jpg)
+
+[Image credit](https://unsplash.com/@aaronburden)
 
 I started writing in public some years ago. I was an active lurker on LinkedIn, scrolling through posts endlessly finding anything interesting or useful. I’ve actually found many posts or content that taught me useful things. I did that for a while until I’d come to a realization that my experience and knowledge could be useful to some people, too. Just like I benefited from the posts of others. That’s when I started writing on public, particularly on LinkedIn. Not to be cliche, but I wanted to give some back to the community. 
 

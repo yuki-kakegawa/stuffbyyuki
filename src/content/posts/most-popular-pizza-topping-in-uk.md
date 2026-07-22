@@ -2,8 +2,9 @@
 title: "Most Popular Pizza Topping in UK"
 description: "MoM 2020 Week13 – Tableau This is my first time learning about and creating a lollipop chart. It give a bar chart a little more clarity in your message, depending on how you use it. I love how the color is used sparin..."
 pubDate: 2021-05-22
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]
+heroImage: "/images/posts/most-popular-pizza-topping-in-uk/13.png"
 draft: false
 ---
 ## MoM 2020 Week13 – Tableau

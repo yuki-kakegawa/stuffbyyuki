@@ -2,8 +2,9 @@
 title: "Sankey Chart in Tableau"
 description: "MoM 2020 Week8 – Tableau I created a Sankey Chart for the first time! I didn’t even know such data visualization chart existed. But here it goes, I tried creating something completely new! It was fun and a struggle in..."
 pubDate: 2021-05-18
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]
+heroImage: "/images/posts/mom-2020-week8/8.png"
 draft: false
 ---
 ## MoM 2020 Week8 – Tableau

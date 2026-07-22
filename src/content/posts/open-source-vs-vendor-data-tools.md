@@ -7,7 +7,9 @@ tags: ["perspectives"]
 heroImage: "/images/posts/open-source-vs-vendor-data-tools/hero-tim-mossholder-ZYBl6VnUd_0-unsplash-scaled.jpg"
 draft: false
 ---
-![](/images/posts/open-source-vs-vendor-data-tools/tim-mossholder-ZYBl6VnUd_0-unsplash-2-scaled.jpg)credit: <https://unsplash.com/@timmossholder>
+![](/images/posts/open-source-vs-vendor-data-tools/tim-mossholder-ZYBl6VnUd_0-unsplash-2-scaled.jpg)
+
+[Image credit](https://unsplash.com/@timmossholder)
 
 There are so many tools out there that help with your data projects. Some are free and open-source and some you have to buy. Should you use open-source or vendor data tools? The answer depends. There is no right or wrong answer to this question. 
 

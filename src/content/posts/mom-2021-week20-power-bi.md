@@ -3,7 +3,7 @@ title: "What Animal Could You Beat in a Fight?"
 description: "MoM 2021 Week20 – Power BI"
 pubDate: 2021-05-21
 updatedDate: 2021-07-28
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "power-bi"]
 heroImage: "/images/posts/mom-2021-week20-power-bi/hero-viz-2.png"
 draft: false

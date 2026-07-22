@@ -7,7 +7,9 @@ tags: ["python"]
 heroImage: "/images/posts/how-to-convert-string-to-date-or-datetime-in-polars/hero-chris-lawton-5IHz5WhosQE-unsplash-scaled.jpg"
 draft: false
 ---
-[![](/images/posts/how-to-convert-string-to-date-or-datetime-in-polars/chris-lawton-5IHz5WhosQE-unsplash-scaled.jpg)](https://unsplash.com)Image by [Chris Lawton](https://unsplash.com/@chrislawton) on Unsplash
+![](/images/posts/how-to-convert-string-to-date-or-datetime-in-polars/hero-chris-lawton-5IHz5WhosQE-unsplash-scaled.jpg)
+
+[Chris Lawton](https://unsplash.com/@chrislawton)
 
 We’ve all been there. You get your data and start analyzing it then you realize a date column is actually set to string data type. Whether that’s because the issue in the data source or your program didn’t read it right, it’s beneficial to know how to convert string to date or datetime. I’ll be covering how to do that in Python Polars in this blog post!
 
@@ -25,7 +27,7 @@ All my code is available in my [GitHub repo](https://github.com/StuffbyYuki/Pyth
 
 You can use all the options mentioned above when converting string to date. Note that “try_parse_dates” parses the string value to date or datetime automatically depending on the original format. e.g. if the format is something like 2023-01-01 then it parses as date, but if it’s something like 2023-01-01 00:00:00 then it parses as datetime. 
 
-With these methods, you’d need to specify the format the string date value represents. Here’s a resource you can refer to when getting the correct date/datetime/time format: <https://docs.rs/chrono/latest/chrono/format/strftime/index.html>
+With these methods, you’d need to specify the format the string date value represents. Here’s a resource you can refer to when getting the correct date/datetime/time format: https://docs.rs/chrono/latest/chrono/format/strftime/index.html
 
 Importing polars library and check data types before converting to date/datetime:
 
@@ -59,7 +61,7 @@ Dealing with date or datetime values stored as string is a common problem we enc
 
 ## References
 
-  * <https://pola-rs.github.io/polars-book/user-guide/transformations/time-series/parsing/#parsing-dates-from-a-file>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.Expr.str.to_date.html>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.Expr.str.strptime.html>
-  * <https://pola-rs.github.io/polars/py-polars/html/reference/api/polars.read_csv.html>
+* https://pola-rs.github.io/polars-book/user-guide/transformations/time-series/parsing/#parsing-dates-from-a-file
+* https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.Expr.str.to_date.html
+* https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.Expr.str.strptime.html
+* https://pola-rs.github.io/polars/py-polars/html/reference/api/polars.read_csv.html

@@ -11,24 +11,24 @@ This is a step by step tutorial for setting up Google Cloud CLI on your laptop. 
 
 ## Install the latest gcloud CLI version
 
-  * Make sure you have supported version of Python, which is 3.5 to 3.9 (10/27/2022). 
-  * Go to [this website](https://cloud.google.com/sdk/docs/install-sdk) to install gcloud CLI on your machine. Choose the OS of your laptop.
+* Make sure you have supported version of Python, which is 3.5 to 3.9 (10/27/2022). 
+* Go to [this website](https://cloud.google.com/sdk/docs/install-sdk) to install gcloud CLI on your machine. Choose the OS of your laptop.
 
 ![](/images/posts/how-to-set-up-google-cloud-cli/image.png)
 
-  * Extract the file on your home directory. 
+* Extract the file on your home directory. 
 
 ![](/images/posts/how-to-set-up-google-cloud-cli/image-1.png)
 
-  * Initialize the gcloud CLI, open your terminal and type the following: 
+* Initialize the gcloud CLI, open your terminal and type the following: 
 
 ```Bash gcloud init ``` 
 
-  * You’ll be asked to configure things like project ID and emails associated with your GCP account/project.
+* You’ll be asked to configure things like project ID and emails associated with your GCP account/project.
 
 ![](/images/posts/how-to-set-up-google-cloud-cli/image-2.png)
 
-  * Now that you’ve installed gcloud CLI, you will make sure by typing the following:
+* Now that you’ve installed gcloud CLI, you will make sure by typing the following:
 
 ```plaintext gcloud --help ``` 
 
@@ -38,4 +38,4 @@ If you want to double check that you can actually do stuff from my local machine
 
 References:
 
-  * [Quick start install SDK by google cloud](https://cloud.google.com/sdk/docs/install-sdk)
+* [Quick start install SDK by google cloud](https://cloud.google.com/sdk/docs/install-sdk)

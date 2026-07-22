@@ -2,8 +2,9 @@
 title: "How Many Courses are Taught at Berkeley?"
 description: "MoM 2020 Week12 – Tableau I didn’t know if you have multiple line charts then you call them as small multiples… There is an option you can toggle in Power BI, but in Tableau, you just create each line chart separately..."
 pubDate: 2021-05-22
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]
+heroImage: "/images/posts/how-many-courses-are-taught-at-berkeley/12.png"
 draft: false
 ---
 ## MoM 2020 Week12 – Tableau

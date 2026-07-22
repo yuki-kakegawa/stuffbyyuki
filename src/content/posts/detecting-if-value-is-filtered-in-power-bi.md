@@ -3,7 +3,7 @@ title: "Detecting If Value Is Filtered in Power BI"
 description: "WoW 2021 Week18 – Power BI"
 pubDate: 2021-06-02
 updatedDate: 2021-07-28
-category: "data-engineering"
+category: "analytics"
 tags: ["community", "power-bi", "workout-wednesday"]
 heroImage: "/images/posts/detecting-if-value-is-filtered-in-power-bi/hero-viz-3.png"
 draft: false
