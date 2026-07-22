@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Pagination from '../../../components/Pagination.astro';
+import PostCard from '../../../components/PostCard.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { categoryPagePaths } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getCollection(
+		'posts',
+		({ data }) => !data.draft && data.category === 'perspectives',
+	);
+	return categoryPagePaths(posts);
+}
+
+type Props = {
+	posts: CollectionEntry<'posts'>[];
+	currentPage: number;
+	totalPages: number;
+};
+
+const { posts, currentPage, totalPages } = Astro.props as Props;
+---
+
+<BaseLayout
+	title={`Perspectives · Page ${currentPage}`}
+	description="Thoughts on data tooling, career, and the industry."
+>
+	<header class="page-head">
+		<h1>Perspectives</h1>
+		<p>Page {currentPage} of {totalPages}</p>
+	</header>
+	{posts.map((post) => <PostCard post={post} />)}
+	<Pagination currentPage={currentPage} totalPages={totalPages} baseUrl="/perspectives" />
+</BaseLayout>
+
+<style>
+	.page-head {
+		margin-bottom: 1.5rem;
+	}
+
+	.page-head p {
+		color: var(--ink-muted);
+		max-width: 36rem;
+	}
+</style>

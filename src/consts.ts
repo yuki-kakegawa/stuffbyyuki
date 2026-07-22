@@ -1,8 +1,7 @@
 export const SITE_TITLE = 'Stuff by Yuki';
 export const SITE_DESCRIPTION =
-	'Yuki’s Blog — writing on data tools, pipelines, and what it’s like to do the work.';
-export const SITE_TAGLINE =
-	'Writing on data tools, pipelines, and what it’s like to do the work.';
+	'Yuki’s Blog — data stuff, and what it’s like to do the work.';
+export const SITE_TAGLINE = 'Data stuff, and what it’s like to do the work.';
 export const SITE_URL = 'https://stuffbyyuki.com';
 export const AUTHOR_NAME = 'Yuki Kakegawa';
 export const AUTHOR_EMAIL = 'yuki@oremdata.com';

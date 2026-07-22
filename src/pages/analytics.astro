@@ -1,11 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
+import Pagination from '../components/Pagination.astro';
 import PostCard from '../components/PostCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { paginatePosts, sortPosts, totalPagesFor } from '../lib/posts';
 
-const posts = (
-	await getCollection('posts', ({ data }) => !data.draft && data.category === 'analytics')
-).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const allPosts = sortPosts(
+	await getCollection('posts', ({ data }) => !data.draft && data.category === 'analytics'),
+);
+const totalPages = totalPagesFor(allPosts.length);
+const posts = paginatePosts(allPosts, 1);
 ---
 
 <BaseLayout
@@ -14,9 +18,10 @@ const posts = (
 >
 	<header class="page-head">
 		<h1>Analytics</h1>
-		<p>Power BI, Tableau, and data visualization — dashboards, DAX, and viz craft.</p>
+		<p>Data viz and analytics craft</p>
 	</header>
 	{posts.map((post) => <PostCard post={post} />)}
+	<Pagination currentPage={1} totalPages={totalPages} baseUrl="/analytics" />
 </BaseLayout>
 
 <style>

@@ -3,20 +3,17 @@ import { getCollection } from 'astro:content';
 import Pagination from '../components/Pagination.astro';
 import PostCard from '../components/PostCard.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
-import { POSTS_PER_PAGE, SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
+import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { paginatePosts, sortPosts, totalPagesFor } from '../lib/posts';
 
-const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
-
-const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
-const posts = allPosts.slice(0, POSTS_PER_PAGE);
+const allPosts = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
+const totalPages = totalPagesFor(allPosts.length);
+const posts = paginatePosts(allPosts, 1);
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<section class="hero">
-		<p class="eyebrow">Stuff by Yuki</p>
 		<h1>Yuki’s Blog</h1>
 		<p class="lede">{SITE_TAGLINE}</p>
 		<div class="ctas">
@@ -30,22 +27,13 @@ const posts = allPosts.slice(0, POSTS_PER_PAGE);
 		<Pagination currentPage={1} totalPages={totalPages} />
 	</section>
 
-	<SubscribeForm id="subscribe" />
+	<SubscribeForm />
 </BaseLayout>
 
 <style>
 	.hero {
 		padding: 1.5rem 0 2.5rem;
 		animation: rise 0.7s ease both;
-	}
-
-	.eyebrow {
-		margin: 0 0 0.6rem;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		font-size: 0.8rem;
-		font-weight: 600;
-		color: var(--accent);
 	}
 
 	.lede {
