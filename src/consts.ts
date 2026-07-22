@@ -12,8 +12,13 @@ export const OREM_URL = 'https://www.oremdata.com/';
 /** Homepage (and paginated archive) page size */
 export const POSTS_PER_PAGE = 12;
 
-/** Set after creating a Buttondown account — username from buttondown.com */
-export const BUTTONDOWN_USERNAME = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME ?? '';
+/**
+ * Brevo (Sendinblue) subscribe form iframe — same embed as the WordPress sidebar.
+ * Override with PUBLIC_BREVO_FORM_URL if the form URL changes.
+ */
+export const BREVO_FORM_URL =
+	import.meta.env.PUBLIC_BREVO_FORM_URL ??
+	'https://fe6a5519.sibforms.com/serve/MUIFAJac_FM1wu_r3iTvSml6g4QJhMYGaV_HG-VnfqtAijYMTw5Xex7-5dtio_ixD9VarnsOpyo6lgqNQ6kBuNKaMiv87-A5fhrFNDZOMnO-esWfBlfFyb-sKuwyUvdC5YER4jmBWkhNT7ElI248xYbWDBmMc8tEag_bWaebj7BzxWn_dv9SFQMQWZazyUkUvgOb8PNyGos1bEAN';
 
 /** Access key from web3forms.com (free). Override with PUBLIC_WEB3FORMS_KEY. */
 export const WEB3FORMS_ACCESS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';

@@ -1,39 +1,23 @@
-# Set up email subscribe (Buttondown)
+# Set up email subscribe (Brevo)
 
-The site already has a **Subscribe** button (home hero + nav) and a subscribe form at `#subscribe`. Wire it to a free Buttondown account like this:
+The live WordPress site uses **Brevo** (formerly Sendinblue) for “Subscribe to the blog,” via a [sibforms.com](https://sibforms.com) iframe. The Astro site embeds that same form so new subscribers keep going into your existing Brevo list.
 
-## 1. Create a Buttondown account
+## How it works
 
-1. Go to [https://buttondown.com](https://buttondown.com) and sign up (free tier is fine to start).
-2. Create your newsletter / publication.
-3. Note your **username** — it appears in your Buttondown URL, e.g. `https://buttondown.com/yourname` → username is `yourname`.
+1. The Subscribe section is a compact email + button form (same look as before).
+2. Submissions `POST` to your Brevo form URL (`sibforms.com`) — the same list as WordPress.
+3. Brevo shows its confirmation / thank-you page and stores the subscriber.
 
-## 2. Add the username to the site
-
-**Locally** — create `.env` in the project root (copy from `.env.example`):
+The form URL is set in `src/consts.ts` as `BREVO_FORM_URL` (copied from the WordPress sidebar widget). Override anytime with:
 
 ```bash
-PUBLIC_BUTTONDOWN_USERNAME=yourname
+PUBLIC_BREVO_FORM_URL=https://fe6a5519.sibforms.com/serve/...
 ```
 
-Restart `npm run dev` after changing `.env`.
-
-**On Cloudflare Pages** — Project → **Settings** → **Environment variables**:
-
-| Name | Value |
-|------|--------|
-| `PUBLIC_BUTTONDOWN_USERNAME` | `yourname` |
-
-Redeploy so the build picks it up.
-
-## 3. Confirm it works
-
-1. Open the site → click **Subscribe** (or scroll to the form).
-2. Submit a test email.
-3. Check Buttondown for the new subscriber / confirmation flow.
+On Cloudflare Pages, add the same env var if you use the override.
 
 ## Notes
 
-- Until the env var is set, the form shows but stays disabled, with an RSS fallback.
-- RSS always works at `/rss.xml` even without Buttondown.
-- `PUBLIC_` vars are embedded at **build** time — changing them requires a new deploy.
+- RSS still works at `/rss.xml` as a fallback.
+- Manage subscribers and campaigns in your [Brevo](https://app.brevo.com) account.
+- If you recreate the form in Brevo, paste the new iframe `src` into `PUBLIC_BREVO_FORM_URL` or `consts.ts`.

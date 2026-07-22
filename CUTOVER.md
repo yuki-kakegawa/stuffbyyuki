@@ -25,7 +25,7 @@ Then open https://giscus.app, select the repo + Discussions category, and copy
    - Build output directory: `dist`
    - Node version: `22` (or set env `NODE_VERSION=22`)
 4. Add environment variables (optional until accounts are ready):
-   - `PUBLIC_BUTTONDOWN_USERNAME`
+   - `PUBLIC_BREVO_FORM_URL` (optional — default already matches the live WP form)
    - `PUBLIC_WEB3FORMS_KEY`
    - `PUBLIC_GISCUS_REPO` / `PUBLIC_GISCUS_REPO_ID` / `PUBLIC_GISCUS_CATEGORY` / `PUBLIC_GISCUS_CATEGORY_ID`
 5. Deploy and confirm the `*.pages.dev` preview URL looks correct

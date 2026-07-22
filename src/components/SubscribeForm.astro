@@ -1,12 +1,11 @@
 ---
-import { BUTTONDOWN_USERNAME } from '../consts';
+import { BREVO_FORM_URL } from '../consts';
 
 interface Props {
 	id?: string;
 }
 
 const { id = 'subscribe' } = Astro.props;
-const username = BUTTONDOWN_USERNAME;
 const formId = `${id}-email`;
 ---
 
@@ -14,38 +13,27 @@ const formId = `${id}-email`;
 	<h2>Subscribe</h2>
 	<p>Get new posts by email. Occasional notes — no spam.</p>
 	{
-		username ? (
-			<form
-				class="form"
-				action={`https://buttondown.com/api/emails/embed-subscribe/${username}`}
-				method="post"
-				target="_blank"
-			>
+		BREVO_FORM_URL ? (
+			<form class="form" action={BREVO_FORM_URL} method="post" target="_blank">
 				<label class="sr-only" for={formId}>Email</label>
-				<input id={formId} type="email" name="email" required placeholder="you@example.com" />
+				<input
+					id={formId}
+					type="email"
+					name="EMAIL"
+					required
+					autocomplete="email"
+					placeholder="you@example.com"
+				/>
+				{/* Brevo honeypot — leave empty */}
+				<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+				<input type="hidden" name="locale" value="en" />
 				<button class="btn btn-primary" type="submit">Subscribe</button>
 			</form>
 		) : (
-			<>
-				<form class="form" action="/rss.xml" method="get">
-					<label class="sr-only" for={formId}>Email</label>
-					<input
-						id={formId}
-						type="email"
-						name="email"
-						required
-						placeholder="you@example.com"
-						disabled
-					/>
-					<button class="btn btn-primary" type="button" disabled title="Connect Buttondown to enable">
-						Subscribe
-					</button>
-				</form>
-				<p class="hint">
-					Email signup activates after Buttondown is connected. Meanwhile,{' '}
-					<a href="/rss.xml" target="_blank" rel="noopener noreferrer">subscribe via RSS</a>.
-				</p>
-			</>
+			<p class="hint">
+				Email signup isn’t connected yet. Meanwhile,{' '}
+				<a href="/rss.xml" target="_blank" rel="noopener noreferrer">subscribe via RSS</a>.
+			</p>
 		)
 	}
 </section>
@@ -76,9 +64,10 @@ const formId = `${id}-email`;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.6rem;
+		align-items: center;
 	}
 
-	input {
+	input[type='email'] {
 		flex: 1 1 14rem;
 		padding: 0.7rem 0.9rem;
 		border: 1px solid var(--border);
@@ -87,14 +76,16 @@ const formId = `${id}-email`;
 		background: var(--paper);
 	}
 
-	input:disabled,
-	button:disabled {
-		opacity: 0.65;
-		cursor: not-allowed;
+	.hp {
+		position: absolute !important;
+		left: -9999px !important;
+		height: 1px;
+		width: 1px;
+		overflow: hidden;
 	}
 
 	.hint {
-		margin: 0.85rem 0 0;
+		margin: 0;
 		font-size: 0.9rem;
 	}
 </style>

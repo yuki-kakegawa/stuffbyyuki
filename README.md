@@ -3,7 +3,7 @@
 Personal blog of Yuki Kakegawa — data tools, engineering notes, and perspectives.
 
 **Live domain:** [stuffbyyuki.com](https://stuffbyyuki.com)  
-**Stack:** Astro → Cloudflare Pages (free) · Markdown posts · Giscus · Buttondown · Web3Forms
+**Stack:** Astro → Cloudflare Pages (free) · Markdown posts · Giscus · Brevo · Web3Forms
 
 ## Quick start
 
@@ -37,4 +37,4 @@ See [CUTOVER.md](./CUTOVER.md) for Cloudflare Pages setup, Giscus, domain pointi
 
 ## Email subscribe
 
-See [SUBSCRIBE.md](./SUBSCRIBE.md) to connect the Subscribe button via Buttondown.
+See [SUBSCRIBE.md](./SUBSCRIBE.md) to connect the Subscribe form via Brevo (same list as WordPress).

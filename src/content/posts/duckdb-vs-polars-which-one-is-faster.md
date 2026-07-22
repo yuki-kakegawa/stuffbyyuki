@@ -362,7 +362,7 @@ What did you think of the result? Was it surprising or expected? I’m typically
 
 All in all, one thing I can say for sure is that both DuckDB and Polars are blazingly fast. You can’t go wrong if you pick one of them for your project. Hope this helps you gain insights on the performance difference between DuckDB and Polars. Or at least, I hope you enjoyed reading this article!
 
-If you enjoyed this post or have suggestions, feel free to connect with/contact me on [LinkedIn](https://www.linkedin.com/in/yukikakegawa/) or email me at [yuki@stuffbyyuki.com](mailto:yuki@stuffbyyuki.com). Also, please feel free to reach out if you’d like to discuss how I can help your company with related work. 
+If you enjoyed this post or have suggestions, feel free to connect with/contact me on [LinkedIn](https://www.linkedin.com/in/yukikakegawa/) or email me at [yuki@oremdata.com](mailto:yuki@oremdata.com). Also, please feel free to reach out if you’d like to discuss how I can help your company with related work. 
 
 ## Resources
 

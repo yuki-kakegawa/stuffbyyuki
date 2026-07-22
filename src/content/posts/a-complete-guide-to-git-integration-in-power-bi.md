@@ -225,7 +225,7 @@ After doing all the steps above, you should have your QA process to move your re
 
 Hope you were able to see how impactful this new Git integration feature is and are ready to use it in your project. Especially, in teams where multiple developers work on the same Power BI project, the benefit of this Git integration feature is tremendous. PBIP (Power BI project) in itself is a great feature, but also being able to version control and integrate it natively in your workspace steps up your workflow! 
 
-P.S. I work as an independent consultant and help companies implement Power BI solutions. Feel free to DM me on [Lin](https://www.linkedin.com/in/yukikakegawa/)[kedIn](https://www.linkedin.com/in/yukikakegawa/) or email at yuki@stuffbyyuki.com if your team needs help with Git integration in Power BI. 
+P.S. I work as an independent consultant and help companies implement Power BI solutions. Feel free to DM me on [LinkedIn](https://www.linkedin.com/in/yukikakegawa/) or email at [yuki@oremdata.com](mailto:yuki@oremdata.com) if your team needs help with Git integration in Power BI. 
 
 ## References
 
