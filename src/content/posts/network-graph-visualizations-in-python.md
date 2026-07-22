@@ -22,7 +22,19 @@ My data contains columns like “source”, “target”, and “weight”.
 
 For this to work and visualize the data, I used other libraries like Pandas (my favorite!) and Matplotlib. 
 
-``` import pandas as pd import numpy as np import networkx as nx import matplotlib.pyplot as plt df = pd.read_csv('data.csv') G=nx.from_pandas_edgelist(df, 'source', 'target') nx.draw(G, with_labels=True) plt.show() ``` 
+```
+import pandas as pd
+import numpy as np
+import networkx as nx
+import matplotlib.pyplot as plt
+ 
+df = pd.read_csv('data.csv')
+ 
+G=nx.from_pandas_edgelist(df, 'source', 'target')
+ 
+nx.draw(G, with_labels=True)
+plt.show()
+``` 
 
 It’s awesome that NetworkX allows us to get data from a pandas dataframe! And here is the visualization output of the code: 
 
@@ -38,7 +50,42 @@ In this one, I made it so that it shows the weights on each edge. You can see ho
 
 If you hover each node, you’ll see the list of neighbors of the node you’re hovering over. That’s defined towards the end of the code pasted below. 
 
-``` from pyvis.network import Network import pandas as pd import matplotlib.pyplot as plt net = Network(height='750px', width='100%', bgcolor='#222222', font_color='white') # set the physics layout of the network net.barnes_hut() got_data = pd.read_csv('data.csv') sources = got_data['source'] targets = got_data['target'] weights = got_data['weight'] edge_data = zip(sources, targets, weights) for e in edge_data: src = e[0] dst = e[1] w = e[2] net.add_node(src, src, title=src) net.add_node(dst, dst, title=dst) net.add_edge(src, dst, value=w) neighbor_map = net.get_adj_list() # add neighbor data to node hover data for node in net.nodes: node['title'] += ' Neighbors:<br>' + '<br>'.join(neighbor_map[node['id']]) node['value'] = len(neighbor_map[node['id']]) plt.show() net.show('myfamily.html') ``` 
+```
+from pyvis.network import Network
+import pandas as pd
+import matplotlib.pyplot as plt
+
+net = Network(height='750px', width='100%', bgcolor='#222222', font_color='white')
+
+# set the physics layout of the network
+net.barnes_hut()
+got_data = pd.read_csv('data.csv')
+
+sources = got_data['source']
+targets = got_data['target']
+weights = got_data['weight']
+
+edge_data = zip(sources, targets, weights)
+
+for e in edge_data:
+    src = e[0]
+    dst = e[1]
+    w = e[2]
+
+    net.add_node(src, src, title=src)
+    net.add_node(dst, dst, title=dst)
+    net.add_edge(src, dst, value=w)
+
+neighbor_map = net.get_adj_list()
+
+# add neighbor data to node hover data
+for node in net.nodes:
+    node['title'] += ' Neighbors:<br>' + '<br>'.join(neighbor_map[node['id']])
+    node['value'] = len(neighbor_map[node['id']])
+
+plt.show()
+net.show('myfamily.html')
+``` 
 
 And Pyvis even allows us to move each node around! This is something NetworkX package lacks (as far as I know. I could be wrong). Here’s the screenshot of the hover over on “me” after moved around nodes a bit: 
 

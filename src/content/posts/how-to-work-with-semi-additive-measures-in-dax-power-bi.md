@@ -55,7 +55,15 @@ What does the correct DAX measure look like?
 
 ![](/images/posts/how-to-work-with-semi-additive-measures-in-dax-power-bi/image-11.png)
 
-```Javascript Salary - Correct = SUMX( VALUES( 'Table'[Person Name] ), CALCULATE( MIN( 'Table'[Salary] ) ) ) ``` 
+```javascript
+Salary - Correct = 
+SUMX( 
+    VALUES( 'Table'[Person Name] ),
+    CALCULATE( 
+        MIN( 'Table'[Salary] )
+    )
+)
+``` 
 
 Why did I used [SUMX()](https://dax.guide/sumx/)? Let’s break down the code a bit as it involves a few important DAX concepts. 
 
@@ -79,7 +87,15 @@ AVERAGEX() is an iterator that averages values of your specified expression over
 
 ![](/images/posts/how-to-work-with-semi-additive-measures-in-dax-power-bi/image-13.png)
 
-```Javascript Avg Salary - Correct = AVERAGEX( VALUES( 'Table'[Person Name] ), CALCULATE( MIN( 'Table'[Salary] ) ) ) ``` 
+```javascript
+Avg Salary - Correct = 
+AVERAGEX( 
+    VALUES( 'Table'[Person Name] ),
+    CALCULATE( 
+        MIN( 'Table'[Salary] )
+    )
+)
+``` 
 
 And the output would be the following. “Avg Salary – Wrong” measure is just a simple average. ($150,000 + $78,000 + $120,000 + $210,000 + $90,000) / number of unique persons = $129,600. 
 

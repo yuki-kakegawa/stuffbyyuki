@@ -48,43 +48,247 @@ The following is the source code for each query:
 
 * Reading a CSV file – DuckDB (read_csv_duckdb.py)
 
-```Python import duckdb def read_csv_duckdb(file_path): query = f''' select * from "{file_path}"; ''' return duckdb.sql(query).arrow() if __name__ == '__main__': print(read_csv_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import duckdb
+
+def read_csv_duckdb(file_path):
+    query = f'''
+        select * from "{file_path}";
+    '''
+    return duckdb.sql(query).arrow()
+
+if __name__ == '__main__':
+    print(read_csv_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 * Reading a CSV file – Polars (read_csv_polars.py)
 
-```Python import polars as pl def read_csv_polars(file_path): lf = pl.scan_csv(file_path) return lf.collect() if __name__ == '__main__': print(read_csv_polars('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import polars as pl
+
+def read_csv_polars(file_path):
+    lf = pl.scan_csv(file_path)
+    return lf.collect()
+
+if __name__ == '__main__':
+    print(read_csv_polars('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 * Simple aggregations (sum, mean, min, max) – DuckDB (agg_duckdb.py)
 
-```Python import duckdb def agg_duckdb(file_path): query = f''' select sum(total_amount), avg(total_amount), min(total_amount), max(total_amount) from "{file_path}" ; ''' return duckdb.sql(query).arrow() if __name__ == '__main__': print(agg_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import duckdb
+
+def agg_duckdb(file_path):
+    query = f'''
+        select 
+            sum(total_amount),
+            avg(total_amount),
+            min(total_amount),
+            max(total_amount)
+        from "{file_path}"
+        ;
+    '''
+    return duckdb.sql(query).arrow()
+
+if __name__ == '__main__':
+    print(agg_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 * Simple aggregations (sum, mean, min, max) – Polars (agg_polars.py)
 
-```Python import polars as pl def agg_polars(file_path): lf = pl.scan_csv(file_path) return ( lf .select( sum=pl.col('total_amount').sum(), avg=pl.col('total_amount').mean(), min=pl.col('total_amount').min(), max=pl.col('total_amount').max() ) .collect() ) if __name__ == '__main__': print(agg_polars('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import polars as pl 
+
+def agg_polars(file_path):
+    lf = pl.scan_csv(file_path)
+    return (
+        lf
+        .select(
+            sum=pl.col('total_amount').sum(),
+            avg=pl.col('total_amount').mean(),
+            min=pl.col('total_amount').min(),
+            max=pl.col('total_amount').max()
+        )
+        .collect()
+    )
+
+if __name__ == '__main__':
+    print(agg_polars('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 * Groupby aggregations – DuckDB (groupby_agg_duckdb.py)
 
-```Python import duckdb def groupby_agg_duckdb(file_path): query = f''' select VendorID, payment_type, sum(total_amount), avg(total_amount), min(total_amount), max(total_amount) from "{file_path}" group by VendorID, payment_type ; ''' return duckdb.sql(query).arrow() if __name__ == '__main__': print(groupby_agg_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import duckdb
+
+def groupby_agg_duckdb(file_path):
+    query = f'''
+        select 
+            VendorID,
+            payment_type,
+            sum(total_amount),
+            avg(total_amount),
+            min(total_amount),
+            max(total_amount)
+        from "{file_path}"
+        group by
+            VendorID,
+            payment_type
+        ;
+    '''
+    return duckdb.sql(query).arrow()
+
+if __name__ == '__main__':
+    print(groupby_agg_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 * Groupby aggregations – Polars (grouopby_agg_polars.py)
 
-```Python import polars as pl def groupby_agg_polars(file_path): lf = pl.scan_csv(file_path) return ( lf .group_by('VendorID', 'payment_type') .agg( sum=pl.col('total_amount').sum(), avg=pl.col('total_amount').mean(), min=pl.col('total_amount').min(), max=pl.col('total_amount').max() ) .collect() ) if __name__ == '__main__': print(groupby_agg_polars('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import polars as pl 
+
+def groupby_agg_polars(file_path):
+    lf = pl.scan_csv(file_path)
+    return (
+        lf
+        .group_by('VendorID', 'payment_type')
+        .agg(
+            sum=pl.col('total_amount').sum(),
+            avg=pl.col('total_amount').mean(),
+            min=pl.col('total_amount').min(),
+            max=pl.col('total_amount').max()
+        )
+        .collect()
+    )
+
+if __name__ == '__main__':
+    print(groupby_agg_polars('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 * Window functions – DuckDB (window_func_duckdb.py)
 
-```Python import duckdb def window_func_duckdb(file_path): query = f''' select avg(fare_amount) over(partition by VendorID), dense_rank() over(partition by payment_type order by total_amount desc) from "{file_path}" ; ''' return duckdb.sql(query).arrow() if __name__ == '__main__': print(window_func_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import duckdb
+
+def window_func_duckdb(file_path):
+    query = f'''
+        select 
+            avg(fare_amount) over(partition by VendorID),
+            dense_rank() over(partition by payment_type order by total_amount desc) 
+        from "{file_path}"
+        ;
+    '''
+    return duckdb.sql(query).arrow()
+
+if __name__ == '__main__':
+    print(window_func_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 * Window functions – Polars (window_func_polars.py)
 
-```Python import polars as pl def window_func_polars(file_path): lf = pl.scan_csv(file_path) return ( lf .select( avg_fare_per_vendor=pl.col('fare_amount').mean().over('VendorID'), ttl_amt_rank_per_pay_type=pl.col('total_amount').rank(method='dense', descending=True).over('payment_type') ) .collect() ) if __name__ == '__main__': print(window_func_polars('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import polars as pl 
+
+def window_func_polars(file_path):
+    lf = pl.scan_csv(file_path)
+    return (
+        lf
+        .select(
+            avg_fare_per_vendor=pl.col('fare_amount').mean().over('VendorID'),
+            ttl_amt_rank_per_pay_type=pl.col('total_amount').rank(method='dense', descending=True).over('payment_type')
+        )
+        .collect()
+    )
+
+if __name__ == '__main__':
+    print(window_func_polars('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 * Joins – DuckDB (join_duckdb.py)
 
-```Python import duckdb def join_duckdb(file_path): query = f''' with base as ( select *, month(tpep_pickup_datetime) pickup_month, from "{file_path}" ), join_data as ( select VendorID, payment_type, pickup_month, sum(total_amount) from base group by VendorID, payment_type, pickup_month ) select * from base inner join join_data using (VendorID, payment_type, pickup_month) ; ''' return duckdb.sql(query).arrow() if __name__ == '__main__': print(join_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import duckdb
+
+def join_duckdb(file_path):
+    query = f'''
+
+        with base as (
+            select 
+                *,
+                month(tpep_pickup_datetime) pickup_month,
+            from "{file_path}"
+        ),
+        
+        join_data as (
+            select 
+                VendorID,
+                payment_type,
+                pickup_month,
+                sum(total_amount)
+            from base
+            group by
+                VendorID,
+                payment_type,
+                pickup_month
+        )
+            
+        select *
+        from base
+        inner join join_data
+            using (VendorID, payment_type, pickup_month) 
+        ;
+    '''
+    return duckdb.sql(query).arrow()
+
+if __name__ == '__main__':
+    print(join_duckdb('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 * Joins – Polars (join_polars.py)
 
-```Python import polars as pl def join_polars(file_path): base_lf = ( pl.scan_csv(file_path) .with_columns( pl.col('tpep_pickup_datetime').str.to_datetime('%m/%d/%Y %I:%M:%S %p') .dt.month() .alias('pickup_month') ) ) join_lf = ( base_lf .group_by('VendorID', 'payment_type', 'pickup_month') .agg( sum=pl.col('total_amount').sum() ) ) return ( base_lf .join( join_lf, on=['VendorID', 'payment_type', 'pickup_month'], how='inner' ) .collect() ) if __name__ == '__main__': print(join_polars('data/2021_Yellow_Taxi_Trip_Data.csv')) ``` 
+```python
+
+import polars as pl
+
+def join_polars(file_path):
+    base_lf = (
+        pl.scan_csv(file_path)
+        .with_columns(
+            pl.col('tpep_pickup_datetime').str.to_datetime('%m/%d/%Y %I:%M:%S %p')
+            .dt.month()
+            .alias('pickup_month')
+        )
+    )
+    join_lf = (
+        base_lf
+        .group_by('VendorID', 'payment_type', 'pickup_month')
+        .agg(
+            sum=pl.col('total_amount').sum()
+        )   
+    )
+    return (
+        base_lf
+        .join(
+            join_lf,
+            on=['VendorID', 'payment_type', 'pickup_month'], 
+            how='inner'
+        )
+        .collect()
+    )
+
+if __name__ == '__main__':
+    print(join_polars('data/2021_Yellow_Taxi_Trip_Data.csv'))
+``` 
 
 ## Result
 
@@ -110,23 +314,39 @@ Here are the step-by-step instructions for how to reproduce the benchmark on you
 
 3\. Make sure you’re in the virtual environment. 
 
-```Bash $ python -m venv env $ source env/bin/activate ``` 
+```bash
+
+$ python -m venv env 
+$ source env/bin/activate
+``` 
 
 4\. Install dependencies.
 
-```Bash $ pip install -r requirements.txt ``` 
+```bash
+
+$ pip install -r requirements.txt
+``` 
 
 Or
 
-```Bash $ pip install duckdb polars pyarrow pytest seaborn ``` 
+```bash
+
+$ pip install duckdb polars pyarrow pytest seaborn
+``` 
 
 5\. Run the benchmark.
 
-```Bash $ python duckdb_vs_polars ``` 
+```bash
+
+$ python duckdb_vs_polars
+``` 
 
 Optional: Run the following command in the terminal to run unit tests. 
 
-```Bash $ pytest ``` 
+```bash
+
+$ pytest
+``` 
 
 ## Notes/Limitations
 

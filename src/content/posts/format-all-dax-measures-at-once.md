@@ -17,7 +17,12 @@ If you haven’t done any C# scripting in Tabular Editor, this can be a good int
 
 2\. Copy and paste the following C# code:
 
-```clike foreach (var m in Model.AllMeasures) { m.FormatDax(); } ``` 
+```clike
+foreach (var m in Model.AllMeasures) 
+{
+    m.FormatDax();
+}
+``` 
 
 ![](/images/posts/format-all-dax-measures-at-once/image-1.png)
 

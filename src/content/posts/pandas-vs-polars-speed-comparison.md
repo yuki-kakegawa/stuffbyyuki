@@ -53,15 +53,21 @@ In case you’d like to generate the exact same data to test on your environment
 
 A csv file with 10 million rows:
 
-```Bash node generator.js "email,first,last,age,street,city,state,zip,digid,date(3),latitude,longitude,pick(RED|BLUE|YELLOW|GREEN|WHITE),string" 10000000 10million.csv ``` 
+```bash
+node generator.js "email,first,last,age,street,city,state,zip,digid,date(3),latitude,longitude,pick(RED|BLUE|YELLOW|GREEN|WHITE),string" 10000000 10million.csv
+``` 
 
 A csv file with 1 million rows:
 
-```Bash node generator.js "email,first,last,age,street,city,state,zip,digid,date(3),latitude,longitude,pick(RED|BLUE|YELLOW|GREEN|WHITE),string" 1000000 1million.csv ``` 
+```bash
+node generator.js "email,first,last,age,street,city,state,zip,digid,date(3),latitude,longitude,pick(RED|BLUE|YELLOW|GREEN|WHITE),string" 1000000 1million.csv
+``` 
 
 After having generated csv files, I added the column header manually with the following names:
 
-``` email,first,last,age,street,city,state,zip,digid,date,latitude,longitude,pick,string ``` 
+```
+email,first,last,age,street,city,state,zip,digid,date,latitude,longitude,pick,string
+``` 
 
 ## Read a CSV File
 
@@ -81,11 +87,25 @@ Pandas with Arrow actually beat Polars performance. They’re very close though.
 
 Polars:
 
-```Python def read_polars(file_path): ''' Read a csv with polars ''' df = pl.scan_csv(file_path).collect() return df ``` 
+```python
+def read_polars(file_path):
+    '''
+    Read a csv with polars
+    '''
+    df = pl.scan_csv(file_path).collect()
+    return df
+``` 
 
 Pandas:
 
-```Python def read_pandas(file_path, engine=None, dtype_backend='numpy_nullable'): ''' Read a csv file with pandas ''' df = pd.read_csv(file_path, engine=engine, dtype_backend=dtype_backend) return df ``` 
+```python
+def read_pandas(file_path, engine=None, dtype_backend='numpy_nullable'):
+    '''
+    Read a csv file with pandas
+    '''
+    df = pd.read_csv(file_path, engine=engine, dtype_backend=dtype_backend)
+    return df
+``` 
 
 ## Simple Aggregations with Groupby
 
@@ -107,11 +127,48 @@ Polars beat both Pandas and Pandas with Arrow by a lot. Not sure why Pandas with
 
 Polars:
 
-```Python def agg_polars(pl_df): ''' take a polars df and execute a few aggregate functions ''' q = ( pl_df.lazy() .groupby("state") .agg( [ pl.count().alias('cnt'), pl.col("age").mean().alias('mean age'), pl.col("age").min().alias('min age'), pl.col("age").max().alias('max age') ] ) .sort("state") ) output = q.collect() return output ``` 
+```python
+def agg_polars(pl_df):
+    '''
+    take a polars df and execute a few aggregate functions
+    '''
+    q = (
+        pl_df.lazy()
+        .groupby("state")
+        .agg(
+            [
+                pl.count().alias('cnt'),
+                pl.col("age").mean().alias('mean age'),
+                pl.col("age").min().alias('min age'),
+                pl.col("age").max().alias('max age')
+            ]
+        )
+        .sort("state")
+    )
+    
+    output = q.collect()
+
+    return output
+``` 
 
 Pandas:
 
-```Python def agg_pandas(pd_df): ''' take a pandas df and execute a few aggregate functions ''' output = ( pd_df .groupby('state')['age'] .agg( ['count', 'mean', 'min', 'max'], ) .sort_values(by=['state']) ) return output ``` 
+```python
+def agg_pandas(pd_df):
+    '''
+    take a pandas df and execute a few aggregate functions
+    '''
+    output = (
+        pd_df
+        .groupby('state')['age']
+        .agg(            
+            ['count', 'mean', 'min', 'max'],    
+        )
+        .sort_values(by=['state'])
+    )
+
+    return output
+``` 
 
 ## Window Functions
 
@@ -135,11 +192,53 @@ Polars is the fastest, but Pandas with Arrow beats Pandas. Polars is about 5 tim
 
 Polars:
 
-```Python def window_func_polars(pl_df): ''' new column 1 - avg age per state new column 2 - age rank within each state ''' q = ( pl_df.lazy() .select( [ 'email', 'first', 'last', 'state', 'age' ] ) .with_columns([ pl.col('age').mean().over('state').alias('avg_age_per_state'), # pl.col('age').rank(method='dense').over('state').alias('age_rank') ]) .sort('state') ) output = q.collect() return output ``` 
+```python
+def window_func_polars(pl_df):
+    '''
+    new column 1 - avg age per state
+    new column 2 - age rank within each state
+    '''
+    q = (
+        pl_df.lazy()
+        .select(
+            [
+                'email',
+                'first',
+                'last',
+                'state',
+                'age'
+            ]
+        )
+        .with_columns([
+            pl.col('age').mean().over('state').alias('avg_age_per_state'),
+            # pl.col('age').rank(method='dense').over('state').alias('age_rank')
+        ])
+        .sort('state')
+    )
+
+    output = q.collect()
+
+    return output
+``` 
 
 Pandas:
 
-```Python def window_func_pandas(pd_df): ''' new column 1 - avg age per state new column 2 - age rank within each state ''' output = ( pd_df .loc[:, ['email', 'first', 'last', 'state', 'age']] .assign(avg_age_per_state=lambda df: df.groupby('state')['age'].transform('mean')) # .assign(age_rank=lambda df: df.groupby('state')['age'].rank(method='dense')) .sort_values(by=['state']) ) return output ``` 
+```python
+def window_func_pandas(pd_df):
+    '''
+    new column 1 - avg age per state
+    new column 2 - age rank within each state
+    '''
+    output = (
+        pd_df
+        .loc[:, ['email', 'first', 'last', 'state', 'age']]
+        .assign(avg_age_per_state=lambda df: df.groupby('state')['age'].transform('mean'))
+        # .assign(age_rank=lambda df: df.groupby('state')['age'].rank(method='dense'))
+        .sort_values(by=['state'])
+    )
+    
+    return output
+``` 
 
 ## Join Operations
 
@@ -169,11 +268,25 @@ Full outer join: Polars is about 4 times faster than Pandas with Arrow, and Pand
 
 Polars:
 
-```Python def join_polars(pl_df1, pl_df2, on_column, join_type): ''' a func to join in polars based on inputs ''' output = pl_df1.lazy().join(pl_df2.lazy(), on=on_column, how=join_type).collect() return output ``` 
+```python
+def join_polars(pl_df1, pl_df2, on_column, join_type):
+    '''
+    a func to join in polars based on inputs
+    '''
+    output = pl_df1.lazy().join(pl_df2.lazy(), on=on_column, how=join_type).collect()
+    return output
+``` 
 
 Pandas:
 
-```Python def join_pandas(pd_df1, pd_df2, on_column, join_type): ''' a func to join in pandas based on inputs ''' output = pd_df1.merge(pd_df2, on=on_column, how=join_type) return output ``` 
+```python
+def join_pandas(pd_df1, pd_df2, on_column, join_type):
+    '''
+    a func to join in pandas based on inputs
+    '''
+    output = pd_df1.merge(pd_df2, on=on_column, how=join_type)
+    return output
+``` 
 
 ## Visualizing the Result ****
 

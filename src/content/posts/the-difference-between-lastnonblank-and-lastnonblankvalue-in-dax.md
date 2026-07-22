@@ -19,7 +19,9 @@ LASTNONBLANK() gives you a value of the specified column where the specified exp
 
 LASTNONBLANK() requires two inputs, one is a column, and the other is an expression (think of a measure or aggregation like [SUM](https://learn.microsoft.com/en-us/dax/sum-function-dax)). When you use it, it would look something like this:
 
-```Bash LASTNONBLANK ( 'Date'[Date], [Sales Amount] ) ``` 
+```bash
+LASTNONBLANK ( 'Date'[Date], [Sales Amount] )
+``` 
 
 Let’s validate the result if it’s actually doing what it’s supposed to do:
 
@@ -31,7 +33,9 @@ LASTNONBLANKVALUE() works in a similar way as LASTNONBLANK() in that it gives yo
 
 Looking at the same example, this is what your code looks like and what your output looks like:
 
-```Bash LASTNONBLANKVALUE ( 'Date'[Date], [Sales Amount] ) ``` 
+```bash
+LASTNONBLANKVALUE ( 'Date'[Date], [Sales Amount] )
+``` 
 
 ![](/images/posts/the-difference-between-lastnonblank-and-lastnonblankvalue-in-dax/image-5.png)
 

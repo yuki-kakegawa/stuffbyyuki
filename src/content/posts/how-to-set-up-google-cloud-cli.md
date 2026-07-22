@@ -22,7 +22,9 @@ This is a step by step tutorial for setting up Google Cloud CLI on your laptop. 
 
 * Initialize the gcloud CLI, open your terminal and type the following: 
 
-```Bash gcloud init ``` 
+```bash
+gcloud init
+``` 
 
 * You’ll be asked to configure things like project ID and emails associated with your GCP account/project.
 
@@ -30,7 +32,9 @@ This is a step by step tutorial for setting up Google Cloud CLI on your laptop. 
 
 * Now that you’ve installed gcloud CLI, you will make sure by typing the following:
 
-```plaintext gcloud --help ``` 
+```plaintext
+gcloud --help
+``` 
 
 And that’s it! You configured google cloud CLI on your local machine. 
 

@@ -28,7 +28,9 @@ And then you’ll go to “Add Column” tab, and choose “Custom Column”.
 
 You see a pop up window as you have clicked that. And finally, you change the new column name to whatever you want and add the following code into the formula area:
 
-``` { Number.From([StartDate])..Number.From([EndDate]) } ``` ![](/images/posts/how-to-fill-dates-between-start-date-and-end-date-in-power-bi-power-query/image-3.png)
+```
+{ Number.From([StartDate])..Number.From([EndDate]) }
+``` ![](/images/posts/how-to-fill-dates-between-start-date-and-end-date-in-power-bi-power-query/image-3.png)
 
 What this code is doing is to convert StartDate and EndDate to numbers so that we can get them put into a list of numbers. 
 

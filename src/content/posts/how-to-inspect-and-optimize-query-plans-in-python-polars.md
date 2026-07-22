@@ -30,11 +30,50 @@ Here are the code examples for using those methods.
 
 ### The .explain() method
 
-```Python import polars as pl print( pl.scan_csv('pokemon.csv') .filter(pl.col('Type 1')=='Grass') .with_columns(pl.col('HP').max().alias('Max HP')) .filter(pl.col('HP')>300) .select('Name', 'Type 1', 'HP', 'Max HP') .explain() ) ''' FILTER [(col("HP")) > (300)] FROM WITH_COLUMNS: [col("HP").max().alias("Max HP")] Csv SCAN [pokemon.csv] PROJECT 3/13 COLUMNS SELECTION: [(col("Type 1")) == (String(Grass))] ''' ``` 
+```python
+
+import polars as pl
+
+print(
+    pl.scan_csv('pokemon.csv')
+    .filter(pl.col('Type 1')=='Grass')
+    .with_columns(pl.col('HP').max().alias('Max HP'))
+    .filter(pl.col('HP')>300)
+    .select('Name', 'Type 1', 'HP', 'Max HP')
+    .explain()
+)
+'''
+FILTER [(col("HP")) > (300)] FROM
+   WITH_COLUMNS:
+   [col("HP").max().alias("Max HP")] 
+    Csv SCAN [pokemon.csv]
+    PROJECT 3/13 COLUMNS
+    SELECTION: [(col("Type 1")) == (String(Grass))]
+'''
+``` 
 
 It returns the optimized query plan by default. If you want to show a non-optimized query plan, you’ll need to set the optimized parameter to False:
 
-```Python print( pl.scan_csv('pokemon.csv') .filter(pl.col('Type 1')=='Grass') .with_columns(pl.col('HP').max().alias('Max HP')) .filter(pl.col('HP')>300) .select('Name', 'Type 1', 'HP', 'Max HP') .explain(optimized=False) ) ''' SELECT [col("Name"), col("Type 1"), col("HP"), col("Max HP")] FROM FILTER [(col("HP")) > (300)] FROM WITH_COLUMNS: [col("HP").max().alias("Max HP")] FILTER [(col("Type 1")) == (String(Grass))] FROM Csv SCAN [pokemon.csv] PROJECT */13 COLUMNS ''' ``` 
+```python
+
+print(
+    pl.scan_csv('pokemon.csv')
+    .filter(pl.col('Type 1')=='Grass')
+    .with_columns(pl.col('HP').max().alias('Max HP'))
+    .filter(pl.col('HP')>300)
+    .select('Name', 'Type 1', 'HP', 'Max HP')
+    .explain(optimized=False)
+)
+'''
+SELECT [col("Name"), col("Type 1"), col("HP"), col("Max HP")] FROM
+  FILTER [(col("HP")) > (300)] FROM
+     WITH_COLUMNS:
+     [col("HP").max().alias("Max HP")] 
+      FILTER [(col("Type 1")) == (String(Grass))] FROM
+        Csv SCAN [pokemon.csv]
+        PROJECT */13 COLUMNS
+'''
+``` 
 
 If you look at the line that says “Csv SCAN [pokemon.csv]” and below, this non-optimized query plan doesn’t include filtering and column selection at the scan level. Whereas, if you look at the optimized query plan above, there are only 3 columns selected and data is filtered where the “Type 1” column equals “Grass” at the scan level. 
 
@@ -44,7 +83,17 @@ As you can see, using a lazyframe benefits from optimizations that are not avail
 
 Let’s run the same queries using the _.show_graph()_ method. 
 
-```Python ( pl.scan_csv('pokemon.csv') .filter(pl.col('Type 1')=='Grass') .with_columns(pl.col('HP').max().alias('Max HP')) .filter(pl.col('HP')>300) .select('Name', 'Type 1', 'HP', 'Max HP') .show_graph() ) ``` 
+```python
+
+(
+    pl.scan_csv('pokemon.csv')
+    .filter(pl.col('Type 1')=='Grass')
+    .with_columns(pl.col('HP').max().alias('Max HP'))
+    .filter(pl.col('HP')>300)
+    .select('Name', 'Type 1', 'HP', 'Max HP')
+    .show_graph()
+)
+``` 
 
 The output looks like the following:
 
@@ -54,7 +103,17 @@ We can see the same kinds of optimizations in the graph as we saw with the _.exp
 
 Now let’s run the non-optimized query:
 
-```Python ( pl.scan_csv('pokemon.csv') .filter(pl.col('Type 1')=='Grass') .with_columns(pl.col('HP').max().alias('Max HP')) .filter(pl.col('HP')>300) .select('Name', 'Type 1', 'HP', 'Max HP') .show_graph(optimized=False) ) ``` 
+```python
+
+(
+    pl.scan_csv('pokemon.csv')
+    .filter(pl.col('Type 1')=='Grass')
+    .with_columns(pl.col('HP').max().alias('Max HP'))
+    .filter(pl.col('HP')>300)
+    .select('Name', 'Type 1', 'HP', 'Max HP')
+    .show_graph(optimized=False)
+)
+``` 
 
 The output looks like the following:
 
@@ -70,7 +129,17 @@ Polars tries its best to find inefficiencies in your query, however, sometimes y
 
 Now, what I’m going to show is a very simple thing, which is to move up this filtering logic earlier in the query:
 
-```Python ( pl.scan_csv('pokemon.csv') .filter(pl.col('Type 1')=='Grass') .filter(pl.col('HP')>300) .with_columns(pl.col('HP').max().alias('Max HP')) .select('Name', 'Type 1', 'HP', 'Max HP') .show_graph() ) ``` 
+```python
+
+(
+    pl.scan_csv('pokemon.csv')
+    .filter(pl.col('Type 1')=='Grass')
+    .filter(pl.col('HP')>300)
+    .with_columns(pl.col('HP').max().alias('Max HP'))
+    .select('Name', 'Type 1', 'HP', 'Max HP')
+    .show_graph()
+)
+``` 
 
 And this is the output:
 
@@ -82,7 +151,36 @@ Boom! Now we see the filtering logic pushed to the scan level. We successfully o
 
 Aside from the two methods introduced above, there is the _.profile()_ method that shows a table containing the information on how long it took for Polars to execute each operation. This is useful when trying to identify the exact operation that might needs some tweaking.
 
-```Python ( pl.scan_csv('pokemon.csv') .filter(pl.col('Type 1')=='Grass') .filter(pl.col('HP')>300) .with_columns(pl.col('HP').max().alias('Max HP')) .select('Name', 'Type 1', 'HP', 'Max HP') .profile() ) ''' (shape: (0, 4) ┌──────┬────────┬─────┬────────┐ │ Name ┆ Type 1 ┆ HP ┆ Max HP │ │ --- ┆ --- ┆ --- ┆ --- │ │ str ┆ str ┆ i64 ┆ i64 │ ╞══════╪════════╪═════╪════════╡ └──────┴────────┴─────┴────────┘, shape: (3, 3) ┌─────────────────────────────┬───────┬──────┐ │ node ┆ start ┆ end │ │ --- ┆ --- ┆ --- │ │ str ┆ u64 ┆ u64 │ ╞═════════════════════════════╪═══════╪══════╡ │ optimization ┆ 0 ┆ 51 │ │ csv(pokemon.csv, predicate) ┆ 51 ┆ 1825 │ │ with_column(Max HP) ┆ 1864 ┆ 2041 │ └─────────────────────────────┴───────┴──────┘) ''' ``` 
+```python
+
+(
+    pl.scan_csv('pokemon.csv')
+    .filter(pl.col('Type 1')=='Grass')
+    .filter(pl.col('HP')>300)
+    .with_columns(pl.col('HP').max().alias('Max HP'))
+    .select('Name', 'Type 1', 'HP', 'Max HP')
+    .profile()
+)
+'''
+(shape: (0, 4)
+ ┌──────┬────────┬─────┬────────┐
+ │ Name ┆ Type 1 ┆ HP  ┆ Max HP │
+ │ ---  ┆ ---    ┆ --- ┆ ---    │
+ │ str  ┆ str    ┆ i64 ┆ i64    │
+ ╞══════╪════════╪═════╪════════╡
+ └──────┴────────┴─────┴────────┘,
+ shape: (3, 3)
+ ┌─────────────────────────────┬───────┬──────┐
+ │ node                        ┆ start ┆ end  │
+ │ ---                         ┆ ---   ┆ ---  │
+ │ str                         ┆ u64   ┆ u64  │
+ ╞═════════════════════════════╪═══════╪══════╡
+ │ optimization                ┆ 0     ┆ 51   │
+ │ csv(pokemon.csv, predicate) ┆ 51    ┆ 1825 │
+ │ with_column(Max HP)         ┆ 1864  ┆ 2041 │
+ └─────────────────────────────┴───────┴──────┘)
+'''
+``` 
 
 The _.profile()_ method returns a tuple containing a materialized dataframe and a table with profiling information. Note that in our specific example, there are no rows returned because the filters in the query filtered out all the rows. 
 

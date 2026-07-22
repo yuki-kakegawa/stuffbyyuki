@@ -25,11 +25,54 @@ Python Polars utilizes the deltalake package for the merge operation. The Polars
 
 First, let’s create a dataframe for demonstration.
 
-```Python import polars as pl df = pl.DataFrame( { 'key': [1, 2, 3], 'letter': ['a', 'b', 'c'], 'value': [100, 200, 300] } ) print(df) ''' shape: (3, 3) ┌─────┬────────┬───────┐ │ key ┆ letter ┆ value │ │ --- ┆ --- ┆ --- │ │ i64 ┆ str ┆ i64 │ ╞═════╪════════╪═══════╡ │ 1 ┆ a ┆ 100 │ │ 2 ┆ b ┆ 200 │ │ 3 ┆ c ┆ 300 │ └─────┴────────┴───────┘ ''' ``` 
+```python
+
+import polars as pl
+
+df = pl.DataFrame(
+    {
+        'key': [1, 2, 3],
+        'letter': ['a', 'b', 'c'],
+        'value': [100, 200, 300]
+    }
+)
+print(df)
+'''
+shape: (3, 3)
+┌─────┬────────┬───────┐
+│ key ┆ letter ┆ value │
+│ --- ┆ ---    ┆ ---   │
+│ i64 ┆ str    ┆ i64   │
+╞═════╪════════╪═══════╡
+│ 1   ┆ a      ┆ 100   │
+│ 2   ┆ b      ┆ 200   │
+│ 3   ┆ c      ┆ 300   │
+└─────┴────────┴───────┘
+'''
+``` 
 
 And we write it to a delta lake table in a local machine. This delta lake table is the target table we want to merge our changes into. 
 
-```Python output_table_path = './my_delta_lake_table' df.write_delta(output_table_path, mode='overwrite') print('The target Delta Lake table output:\n', pl.read_delta(output_table_path)) ''' The target Delta Lake table output: shape: (3, 3) ┌─────┬────────┬───────┐ │ key ┆ letter ┆ value │ │ --- ┆ --- ┆ --- │ │ i64 ┆ str ┆ i64 │ ╞═════╪════════╪═══════╡ │ 1 ┆ a ┆ 100 │ │ 2 ┆ b ┆ 200 │ │ 3 ┆ c ┆ 300 │ └─────┴────────┴───────┘ ''' ``` 
+```python
+
+output_table_path = './my_delta_lake_table'
+
+df.write_delta(output_table_path, mode='overwrite')
+print('The target Delta Lake table output:\n', pl.read_delta(output_table_path))
+'''
+The target Delta Lake table output:
+ shape: (3, 3)
+┌─────┬────────┬───────┐
+│ key ┆ letter ┆ value │
+│ --- ┆ ---    ┆ ---   │
+│ i64 ┆ str    ┆ i64   │
+╞═════╪════════╪═══════╡
+│ 1   ┆ a      ┆ 100   │
+│ 2   ┆ b      ┆ 200   │
+│ 3   ┆ c      ┆ 300   │
+└─────┴────────┴───────┘
+'''
+``` 
 
 Next, we make our changes to the source dataframe. The changes I made are insertion, update, deletion:
 
@@ -37,15 +80,97 @@ Next, we make our changes to the source dataframe. The changes I made are insert
 * Deleted the row whose key is 1
 * Added a new row
 
-```Python df_col_updated_and_row_deleted = ( df .with_columns( pl.when(pl.col('letter')=='c') # update a column .then(pl.lit('d')) .otherwise(pl.col('letter')) .alias('letter') ) .filter(pl.col('key') != 1) # delete a row ) df_with_changes = ( pl.concat( [ df_col_updated_and_row_deleted, pl.DataFrame({'key': 4, 'letter': 'd', 'value': 400}) # a new row ], how='vertical' ) ) print(df_with_changes) ''' shape: (3, 3) ┌─────┬────────┬───────┐ │ key ┆ letter ┆ value │ │ --- ┆ --- ┆ --- │ │ i64 ┆ str ┆ i64 │ ╞═════╪════════╪═══════╡ │ 2 ┆ b ┆ 200 │ │ 3 ┆ d ┆ 300 │ │ 4 ┆ d ┆ 400 │ └─────┴────────┴───────┘ ''' ``` 
+```python
+
+df_col_updated_and_row_deleted = (
+    df
+    .with_columns(
+        pl.when(pl.col('letter')=='c')  # update a column 
+        .then(pl.lit('d'))
+        .otherwise(pl.col('letter'))  
+        .alias('letter')
+    )
+    .filter(pl.col('key') != 1)  # delete a row 
+)
+
+df_with_changes = (
+    pl.concat(
+        [
+            df_col_updated_and_row_deleted,
+            pl.DataFrame({'key': 4, 'letter': 'd', 'value': 400})  # a new row
+        ],
+        how='vertical'
+    )
+)
+print(df_with_changes)
+'''
+shape: (3, 3)
+┌─────┬────────┬───────┐
+│ key ┆ letter ┆ value │
+│ --- ┆ ---    ┆ ---   │
+│ i64 ┆ str    ┆ i64   │
+╞═════╪════════╪═══════╡
+│ 2   ┆ b      ┆ 200   │
+│ 3   ┆ d      ┆ 300   │
+│ 4   ┆ d      ┆ 400   │
+└─────┴────────┴───────┘
+'''
+``` 
 
 Finally, we apply a merge operation into the target delta lake table. Polars utilizes [TableMerger methods](https://delta-io.github.io/delta-rs/api/delta_table/delta_table_merger/) for implement various merge commends. 
 
-```Python ( df_with_changes .write_delta( output_table_path, mode='merge', delta_merge_options={ 'predicate': 'source.key = target.key', 'source_alias': 'source', 'target_alias': 'target', }, ) .when_matched_update_all() .when_not_matched_insert_all() .when_not_matched_by_source_delete() .execute() ) ''' {'num_source_rows': 3, 'num_target_rows_inserted': 1, 'num_target_rows_updated': 2, 'num_target_rows_deleted': 1, 'num_target_rows_copied': 0, 'num_output_rows': 3, 'num_target_files_added': 2, 'num_target_files_removed': 1, 'execution_time_ms': 24, 'scan_time_ms': 0, 'rewrite_time_ms': 2} ''' ``` 
+```python
+
+(
+    df_with_changes
+    .write_delta(
+        output_table_path,
+        mode='merge',
+        delta_merge_options={
+            'predicate': 'source.key = target.key',
+            'source_alias': 'source',
+            'target_alias': 'target',
+        },
+    )
+    .when_matched_update_all()
+    .when_not_matched_insert_all()
+    .when_not_matched_by_source_delete()
+    .execute()
+)  
+'''
+{'num_source_rows': 3,
+ 'num_target_rows_inserted': 1,
+ 'num_target_rows_updated': 2,
+ 'num_target_rows_deleted': 1,
+ 'num_target_rows_copied': 0,
+ 'num_output_rows': 3,
+ 'num_target_files_added': 2,
+ 'num_target_files_removed': 1,
+ 'execution_time_ms': 24,
+ 'scan_time_ms': 0,
+ 'rewrite_time_ms': 2}
+'''
+``` 
 
 Print out the table to check the merge operation was done as expected. I expect the resulting delta lake table contains all the changes I made. 
 
-```Python print('Delta lake table output:\n', pl.read_delta(output_table_path)) ''' Delta lake table output: shape: (3, 3) ┌─────┬────────┬───────┐ │ key ┆ letter ┆ value │ │ --- ┆ --- ┆ --- │ │ i64 ┆ str ┆ i64 │ ╞═════╪════════╪═══════╡ │ 4 ┆ d ┆ 400 │ │ 3 ┆ d ┆ 300 │ │ 2 ┆ b ┆ 200 │ └─────┴────────┴───────┘ ''' ``` 
+```python
+
+print('Delta lake table output:\n', pl.read_delta(output_table_path))
+'''
+Delta lake table output:
+ shape: (3, 3)
+┌─────┬────────┬───────┐
+│ key ┆ letter ┆ value │
+│ --- ┆ ---    ┆ ---   │
+│ i64 ┆ str    ┆ i64   │
+╞═════╪════════╪═══════╡
+│ 4   ┆ d      ┆ 400   │
+│ 3   ┆ d      ┆ 300   │
+│ 2   ┆ b      ┆ 200   │
+└─────┴────────┴───────┘
+'''
+``` 
 
 As you can see, all the insert, update, and deletion were successful. 
 

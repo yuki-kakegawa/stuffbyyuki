@@ -23,7 +23,14 @@ I’m using the sample financial dataset, and if you wanna follow along, you can
 
 Here’s the DAX code I created:
 
-``` Color for Current Bar = var _lastDate = CALCULATE( LASTDATE( financials[Date] ), ALL( financials ) ) var _lastDateInContext = LASTDATE( financials[Date] ) var _res = IF( _lastDate = _lastDateInContext , "#118DFF", "#E5E5E5") RETURN _res ``` 
+```
+Color for Current Bar = 
+var _lastDate = CALCULATE( LASTDATE( financials[Date] ), ALL( financials ) )
+var _lastDateInContext = LASTDATE( financials[Date] )
+var _res = IF( _lastDate = _lastDateInContext , "#118DFF", "#E5E5E5")
+RETURN
+_res
+``` 
 
 This code should be easy to understand if you understand the filter context, but if you don’t, it may not as easy as it looks. What’s written is that you just get both the last dates; one that’s shown in the visual within the date values (year, month, etc) as well as the overall last date of your entire table (date table). And you check if the last date in the context matches that of the entire date table. 
 

@@ -40,9 +40,21 @@ After you downloaded the visual, the only things you need to do are to:
 
 For measures, I created “Total Population Moving” and “Rank”. 
 
-```Bash Total Population Moving = SUM( 'State Migration'[Population Moving] ) ``` 
+```bash
 
-```Bash Rank = RANKX( ALLEXCEPT('State Migration', 'State Migration'[State To]), [Total Population Moving], , DESC ) ``` 
+Total Population Moving = SUM( 'State Migration'[Population Moving] )
+``` 
+
+```bash
+
+Rank = 
+RANKX( 
+    ALLEXCEPT('State Migration', 'State Migration'[State To]),
+    [Total Population Moving],
+    ,
+    DESC
+)
+``` 
 
 The second measure might look a little complicated if you’re not used to useing RANK() or ALLEXCEPT(). 
 

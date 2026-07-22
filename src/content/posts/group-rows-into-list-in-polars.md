@@ -18,18 +18,66 @@ The code I use for this post is found here: [GitHub repo](https://github.com/Stu
 
 Let’s say you have a dataset like this. Each letter has multiple values. And we want to these values per letter. 
 
-```Python import polars as pl lf = pl.LazyFrame( { 'Letter': ['A', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'D'], 'Value': [1, 2, 3, 4, 5, 6, 7, 8, 9] } ) ``` 
+```python
+import polars as pl
+
+lf = pl.LazyFrame(
+    {
+        'Letter': ['A', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'D'],
+        'Value': [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    }
+)
+``` 
 
 All you have to do is to:
 
 * Use groupby() to group by letters
 * Use agg() to group multiple values or rows into a Python list per letter
 
-```Python lf = ( lf .groupby('Letter') .agg(pl.col('Value')) .sort('Letter') ) ``` 
+```python
+lf = (
+    lf
+    .groupby('Letter')
+    .agg(pl.col('Value'))
+    .sort('Letter')
+)
+``` 
 
 The whole code looks like this:
 
-```Python import polars as pl lf = pl.LazyFrame( { 'Letter': ['A', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'D'], 'Value': [1, 2, 3, 4, 5, 6, 7, 8, 9] } ) lf = ( lf .groupby('Letter') .agg(pl.col('Value')) .sort('Letter') ) print(lf.fetch()) ''' output: shape: (4, 2) ┌────────┬───────────┐ │ Letter ┆ Value │ │ --- ┆ --- │ │ str ┆ list[i64] │ ╞════════╪═══════════╡ │ A ┆ [1, 2, 3] │ │ B ┆ [4, 5, 6] │ │ C ┆ [7, 8] │ │ D ┆ [9] │ └────────┴───────────┘ ''' ``` 
+```python
+import polars as pl
+
+lf = pl.LazyFrame(
+    {
+        'Letter': ['A', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'D'],
+        'Value': [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    }
+)
+
+lf = (
+    lf
+    .groupby('Letter')
+    .agg(pl.col('Value'))
+    .sort('Letter')
+)
+
+print(lf.fetch())
+'''
+output:
+shape: (4, 2)
+┌────────┬───────────┐
+│ Letter ┆ Value     │
+│ ---    ┆ ---       │
+│ str    ┆ list[i64] │
+╞════════╪═══════════╡
+│ A      ┆ [1, 2, 3] │
+│ B      ┆ [4, 5, 6] │
+│ C      ┆ [7, 8]    │
+│ D      ┆ [9]       │
+└────────┴───────────┘
+'''
+``` 
 
 ## References
 

@@ -20,9 +20,34 @@ I used a shape map as the main visual as it tells the audience effectively about
   2. Dynamic visual titles
   3. A button that navigates to a website
 
-And here are a few DAX measures I created: 
+And here are a few DAX measures I created:
 
-``` Visual Title = var _selectedValue = SELECTEDVALUE( 'Measures Dropdown'[Measures] ) var _checkScope = SWITCH( TRUE(), ISFILTERED( Summary[School] ), "School - Top 5", "State" ) RETURN _selectedValue & " by " & _checkScope ``` ``` Selected Measure = var _selectedValue = SELECTEDVALUE( 'Measures Dropdown'[Measures] ) var valueLoansOriginated = SUM( Summary[Value of Loans Originated] ) var loansPerRec = [Loans Originated Per Recipient] var numLoansOriginated = SUM( Summary[Number of Loans Originated] ) RETURN SWITCH( TRUE(), _selectedValue = "Value of Loans Originated", valueLoansOriginated, _selectedValue = "Loans Originated Per Recipient", loansPerRec, _selectedValue = "Number of Loans Originated", numLoansOriginated ) ``` 
+```
+Visual Title = 
+var _selectedValue = SELECTEDVALUE( 'Measures Dropdown'[Measures] )
+var _checkScope = 
+SWITCH( TRUE(),
+        ISFILTERED( Summary[School] ), "School - Top 5",
+        "State"
+)
+RETURN
+_selectedValue & " by " & _checkScope
+```
+
+```
+Selected Measure = 
+var _selectedValue = SELECTEDVALUE( 'Measures Dropdown'[Measures] )  
+var valueLoansOriginated = SUM( Summary[Value of Loans Originated] )
+var loansPerRec = [Loans Originated Per Recipient]
+var numLoansOriginated = SUM( Summary[Number of Loans Originated] )
+RETURN
+SWITCH( TRUE(),
+    _selectedValue = "Value of Loans Originated", valueLoansOriginated,
+    _selectedValue = "Loans Originated Per Recipient", loansPerRec,
+    _selectedValue = "Number of Loans Originated", numLoansOriginated
+)
+```
+ 
 
 The mechanics of how these work is for another post 😀
 

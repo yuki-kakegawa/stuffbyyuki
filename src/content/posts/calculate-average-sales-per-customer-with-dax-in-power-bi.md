@@ -19,7 +19,13 @@ In this blog post, I’ll go through the creation of a DAX measure to calculate 
 
 The key functions to make this DAX measure possible are [VALUES](https://docs.microsoft.com/en-us/dax/values-function-dax) and [AVERAGEX](https://docs.microsoft.com/en-us/dax/averagex-function-dax). Jumping to the point, here’s the DAX code that accomplishes what we want: 
 
-```Bash Avg Sales Per Customer = AVERAGEX( VALUES( Customer[CustomerKey] ), [Sales] ) ``` 
+```bash
+Avg Sales Per Customer = 
+AVERAGEX( 
+    VALUES( Customer[CustomerKey] ),
+    [Sales]
+)
+``` 
 
 VALUES function is getting you unique/distinct customers. AVERAGEX function is different from typical AVERAGE function in that AVERAGEX works by iterating (“Iterating” means going through a table row by row) the table specified in the 1st argument, which is one-column table you just created with VALUES function. It applies the logic to each row utilizing context transition in this case. 
 

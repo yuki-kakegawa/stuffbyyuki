@@ -25,11 +25,22 @@ A prerequisite for this is that you have installed gcloud on your local machine.
 
 Here’s the snippets you can copy and paste: 
 
-```python def gcloud_test_function(request): return 'This is my test function!' ``` 
+```python
+def gcloud_test_function(request):
+    return 'This is my test function!'
+``` 
 
 * And you’ll type the following in the command line / terminal to deploy your cloud function. Please note that you configure each parameter differently depending on your needs. Go to [this documentation](https://cloud.google.com/functions/docs/deploy#gcloud_1) for more information on that!
 
-```plain gcloud functions deploy my-test-function \ \--gen2 \ \--region=us-central1 \ \--runtime=python39 \ \--entry-point=gcloud_test_function \ \--trigger-http ``` 
+```plain
+
+gcloud functions deploy my-test-function \
+--gen2 \
+--region=us-central1 \
+--runtime=python39 \
+--entry-point=gcloud_test_function \
+--trigger-http
+``` 
 
 * You might asked to enable the API if you’ve never created a cloud function before (you might’ve enabled already in GCP). After enabling that and run the above command, your function will be deployed! This is what I see in the command line / terminal: 
 

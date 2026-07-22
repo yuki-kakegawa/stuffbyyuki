@@ -18,7 +18,24 @@ The structure of the script is the following:
   2. Read html in pandas.
   3. Output the result to a csv file. 
 
-``` import requests import pandas as pd URL = 'https://www.baseball-almanac.com/hitting/hihr5.shtml' def get_table(html, table): df = pd.read_html(html, attrs={'class': 'boxed'}, header=1)[0] return df def main(): html = requests.get(URL).text df = get_table(html, {'class': 'boxed'}) df.to_csv('HR Year-by-Year Leaders.csv', index=None) if __name__ == '__main__': main() ``` 
+```
+import requests
+import pandas as pd
+
+URL = 'https://www.baseball-almanac.com/hitting/hihr5.shtml'
+
+def get_table(html, table):
+	df = pd.read_html(html, attrs={'class': 'boxed'}, header=1)[0]
+	return df
+
+def main():
+	html = requests.get(URL).text
+	df = get_table(html, {'class': 'boxed'})
+	df.to_csv('HR Year-by-Year Leaders.csv', index=None)
+
+if __name__ == '__main__':
+	main()
+``` 
 
 Hope this is helpful in some way for those who are learning / using Python.
 

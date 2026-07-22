@@ -37,19 +37,60 @@ You can use the piece of code from Polars’ documentation, which utilizes .[fro
 
 **Parquet**
 
-```Python import polars as pl import pyarrow.dataset as ds import s3fs from config import BUCKET_NAME # set up fs = s3fs.S3FileSystem(profile='s3_full_access') # read parquet dataset = ds.dataset(f"s3://{BUCKET_NAME}/order_extract.parquet", filesystem=fs, format='parquet') df_parquet = pl.scan_pyarrow_dataset(dataset) print(df_parquet.collect().head()) ``` 
+```python
+import polars as pl
+import pyarrow.dataset as ds
+import s3fs
+from config import BUCKET_NAME
+
+# set up 
+fs = s3fs.S3FileSystem(profile='s3_full_access')
+
+# read parquet
+dataset = ds.dataset(f"s3://{BUCKET_NAME}/order_extract.parquet", filesystem=fs, format='parquet')
+df_parquet = pl.scan_pyarrow_dataset(dataset)
+print(df_parquet.collect().head())
+``` 
 
 For reading a csv file, you just change **format=’parquet’** to **format=’csv’**.
 
 Another way is rather simpler. You’re just reading a file in binary from a filesystem. 
 
-```Python import polars as pl import s3fs from config import BUCKET_NAME # set up fs = s3fs.S3FileSystem(profile='s3_full_access') # read parquet 2 with fs.open(f'{BUCKET_NAME}/order_extract.parquet', mode='rb') as f: print(pl.read_parquet(f).head()) ``` 
+```python
+import polars as pl
+import s3fs
+from config import BUCKET_NAME
+
+# set up 
+fs = s3fs.S3FileSystem(profile='s3_full_access')
+
+# read parquet 2 
+with fs.open(f'{BUCKET_NAME}/order_extract.parquet', mode='rb') as f:
+    print(pl.read_parquet(f).head())
+``` 
 
 ## Write to S3 in Polars
 
 For writing to S3, you’re basically taking the second approach explained above. So the only dependency you need is s3fs library. 
 
-```Python import polars as pl import s3fs from config import BUCKET_NAME # prep df df = pl.DataFrame({ 'ID': [1,2,3,4], 'Direction': ['up', 'down', 'right', 'left'] }) # set up fs = s3fs.S3FileSystem(profile='s3_full_access') # write parquet with fs.open(f'{BUCKET_NAME}/direction.parquet', mode='wb') as f: df.write_parquet(f) ``` 
+```python
+import polars as pl
+import s3fs
+from config import BUCKET_NAME
+
+# prep df
+df = pl.DataFrame({
+    'ID': [1,2,3,4],
+    'Direction': ['up', 'down', 'right', 'left']
+})
+
+# set up 
+fs = s3fs.S3FileSystem(profile='s3_full_access')
+
+# write parquet
+with fs.open(f'{BUCKET_NAME}/direction.parquet', mode='wb') as f:
+    df.write_parquet(f)
+``` 
 
 ## Summary
 

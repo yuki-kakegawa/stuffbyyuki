@@ -16,6 +16,13 @@ My viz choice was a bullet chart and a bar chart. It’s pretty easy to create a
 
 I didn’t use much of complicated measures or anything, but here’s some code I used to change the color depending on some value:
 
-``` Conditional Color = var _diff = [Male - Female] RETURN IF( _diff < 0, "#f9b208", // else "#4aa96c") ``` 
+```
+Conditional Color = 
+var _diff = [Male - Female]
+RETURN
+IF( _diff < 0, "#f9b208",
+    // else
+    "#4aa96c")
+``` 
 
 [Data Source](https://data.world/makeovermonday/2021w20) | [Source Code](https://github.com/StuffbyYuki/PowerBI-MakeoverMonday/tree/master/2021/week20)

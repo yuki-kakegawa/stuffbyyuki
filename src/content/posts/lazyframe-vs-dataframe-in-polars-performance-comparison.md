@@ -50,15 +50,62 @@ It contains 30,904,072 rows and 18 columns. The size of the dataset is 3GB. Not 
 
 I created 4 functions for transformations to test, and a few other utility functions. You can find the full code in [my GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/lazyframe_vs_dataframe).
 
-```Python def select_n_filter_columns(df): return ( df .select(pl.col('VendorID', 'tpep_pickup_datetime', 'total_amount', 'tolls_amount', 'payment_type', 'tip_amount', 'fare_amount', 'PULocationID')) .filter(pl.col('total_amount') > 100) ) ``` 
+```python
+def select_n_filter_columns(df):
+    return (
+        df
+        .select(pl.col('VendorID', 'tpep_pickup_datetime', 'total_amount', 'tolls_amount', 'payment_type', 'tip_amount', 'fare_amount', 'PULocationID'))
+        .filter(pl.col('total_amount') > 100)
+    )
+``` 
 
-```Python def some_groupby_agg(df): return ( df .groupby('VendorID', 'payment_type', 'PULocationID') .agg( pl.col('tip_amount').mean().alias('avg_tip_amount') ) ) ``` 
+```python
+def some_groupby_agg(df):
+    return (
+        df
+        .groupby('VendorID', 'payment_type', 'PULocationID')
+        .agg(
+            pl.col('tip_amount').mean().alias('avg_tip_amount')
+        )
+    )
+``` 
 
-```Python def some_window_func(df): return ( df .select( pl.col('VendorID'), pl.col('payment_type'), pl.col('tpep_pickup_datetime'), pl.col('PULocationID'), pl.col('tip_amount'), pl.col('fare_amount').mean().over('payment_type').alias('mean_fare_amt_per_payment_type'), ) .with_columns( pl.col('mean_fare_amt_per_payment_type').rank('dense', descending=True).over('VendorID').alias('dense_rank') ) ) ``` 
+```python
+def some_window_func(df):
+    return (
+        df
+        .select(
+            pl.col('VendorID'),
+            pl.col('payment_type'),
+            pl.col('tpep_pickup_datetime'),
+            pl.col('PULocationID'),
+            pl.col('tip_amount'),
+            pl.col('fare_amount').mean().over('payment_type').alias('mean_fare_amt_per_payment_type'),
+        )
+        .with_columns(
+            pl.col('mean_fare_amt_per_payment_type').rank('dense', descending=True).over('VendorID').alias('dense_rank')
+        )
+    )
+``` 
 
-```Python def join_on_a_few_column(df): unique_vendor_id_df = df.select('VendorID', 'payment_type', 'PULocationID').unique() return ( df .join(unique_vendor_id_df, on=['VendorID', 'payment_type', 'PULocationID'], how='left') ) ``` 
+```python
+def join_on_a_few_column(df):
+    unique_vendor_id_df = df.select('VendorID', 'payment_type', 'PULocationID').unique()
+    return (
+        df
+        .join(unique_vendor_id_df, on=['VendorID', 'payment_type', 'PULocationID'], how='left')
+    )
+``` 
 
-```Python def write_to_csv(df): output_file_name = 'output.csv' if type(df) == pl.LazyFrame: df.collect().write_csv(output_file_name) return return df.write_csv(output_file_name) ``` 
+```python
+def write_to_csv(df):
+    output_file_name = 'output.csv'
+    if type(df) == pl.LazyFrame:
+        df.collect().write_csv(output_file_name)
+        return
+    
+    return df.write_csv(output_file_name)
+``` 
 
 ### Result
 

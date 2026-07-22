@@ -16,11 +16,24 @@ I thought about the design and story I wanted to tell the audience, so I customi
 
 Here’s a Year-over-year calculation in DAX:
 
-``` Connecticut Median Sale Price YoY = VAR _samePeriodLastYear = CALCULATE ( [Connecticut Median Sale Price], SAMEPERIODLASTYEAR ( DateDim[Date] ) ) VAR _diff = [Connecticut Median Sale Price] - _samePeriodLastYear RETURN DIVIDE ( _diff, _samePeriodLastYear ) ``` 
+```
+Connecticut Median Sale Price YoY =
+VAR _samePeriodLastYear =
+    CALCULATE (
+        [Connecticut Median Sale Price],
+        SAMEPERIODLASTYEAR ( DateDim[Date] )
+    )
+VAR _diff = [Connecticut Median Sale Price] - _samePeriodLastYear
+RETURN
+    DIVIDE ( _diff, _samePeriodLastYear )
+``` 
 
 And I also created a measure that changes color conditionally:
 
-``` Color for % Diff = IF ( [% Difference from National Median Sale Price] < 0, "#E6E6E6", "#08519C" ) ``` 
+```
+Color for % Diff =
+IF ( [% Difference from National Median Sale Price] < 0, "#E6E6E6", "#08519C" )
+``` 
 
 Designing visuals and creating DAX measures are the funnest part of the job 😎
 

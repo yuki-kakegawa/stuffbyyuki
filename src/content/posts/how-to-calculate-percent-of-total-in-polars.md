@@ -17,15 +17,94 @@ In this example, my code calculates the percent of total count per particular gr
 
 Let’s say you have a dataframe like the following:
 
-```Python import polars as pl df = pl.LazyFrame( { 'Letter': ['A','A','A','B','B','C','D','D','D','D','D','E','F','G'], 'Value': [1,2,3,4,5,6,7,8,9,10,11,12,13,14] } ) ``` 
+```python
+import polars as pl
+
+df = pl.LazyFrame(
+    {
+        'Letter': ['A','A','A','B','B','C','D','D','D','D','D','E','F','G'],
+        'Value': [1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+     }
+)
+``` 
 
 One way to get the percent of total count, is to calculate the row count for each value of a column first, and then add a column calculating the total count. And finally do the division using those count columns. 
 
-```Python df1 = ( df .groupby('Letter') .agg( pl.count().alias('Cnt Per Letter') ) .with_columns( ( (pl.col('Cnt Per Letter') / pl.col('Cnt Per Letter').sum()).round(2) * 100 ) .cast(pl.UInt64).alias('Percent of Total') ) .sort('Letter') ) print(df1.collect()) ''' output: shape: (7, 3) ┌────────┬────────────────┬──────────────────┐ │ Letter ┆ Cnt Per Letter ┆ Percent of Total │ │ --- ┆ --- ┆ --- │ │ str ┆ u32 ┆ u64 │ ╞════════╪════════════════╪══════════════════╡ │ A ┆ 3 ┆ 21 │ │ B ┆ 2 ┆ 14 │ │ C ┆ 1 ┆ 7 │ │ D ┆ 5 ┆ 36 │ │ E ┆ 1 ┆ 7 │ │ F ┆ 1 ┆ 7 │ │ G ┆ 1 ┆ 7 │ └────────┴────────────────┴──────────────────┘ ''' ``` 
+```python
+df1 = (
+    df
+    .groupby('Letter')
+    .agg(
+        pl.count().alias('Cnt Per Letter')
+    )
+    .with_columns(
+        (
+            (pl.col('Cnt Per Letter') / pl.col('Cnt Per Letter').sum()).round(2) * 100
+        )
+        .cast(pl.UInt64).alias('Percent of Total')
+    )
+    .sort('Letter')
+)
+
+print(df1.collect())
+'''
+output:
+shape: (7, 3)
+┌────────┬────────────────┬──────────────────┐
+│ Letter ┆ Cnt Per Letter ┆ Percent of Total │
+│ ---    ┆ ---            ┆ ---              │
+│ str    ┆ u32            ┆ u64              │
+╞════════╪════════════════╪══════════════════╡
+│ A      ┆ 3              ┆ 21               │
+│ B      ┆ 2              ┆ 14               │
+│ C      ┆ 1              ┆ 7                │
+│ D      ┆ 5              ┆ 36               │
+│ E      ┆ 1              ┆ 7                │
+│ F      ┆ 1              ┆ 7                │
+│ G      ┆ 1              ┆ 7                │
+└────────┴────────────────┴──────────────────┘
+'''
+``` 
 
 Another way I came up with is to use a window function to do the same.
 
-```Python df2 = ( df .with_columns( pl.col('Value').count().over('Letter').alias('Cnt Per Letter'), pl.count().alias('Total Cnt') ) .with_columns( ( (pl.col('Cnt Per Letter') / pl.col('Total Cnt')).round(2) * 100 ) .cast(pl.UInt64).alias('Percent of Total') ) .unique('Letter') .select(['Letter', 'Cnt Per Letter', 'Percent of Total']) .sort('Letter') ) print(df2.collect()) ''' output: shape: (7, 3) ┌────────┬────────────────┬──────────────────┐ │ Letter ┆ Cnt Per Letter ┆ Percent of Total │ │ --- ┆ --- ┆ --- │ │ str ┆ u32 ┆ u64 │ ╞════════╪════════════════╪══════════════════╡ │ A ┆ 3 ┆ 21 │ │ B ┆ 2 ┆ 14 │ │ C ┆ 1 ┆ 7 │ │ D ┆ 5 ┆ 36 │ │ E ┆ 1 ┆ 7 │ │ F ┆ 1 ┆ 7 │ │ G ┆ 1 ┆ 7 │ └────────┴────────────────┴──────────────────┘ ''' ``` 
+```python
+df2 = (
+    df
+    .with_columns(
+        pl.col('Value').count().over('Letter').alias('Cnt Per Letter'),
+        pl.count().alias('Total Cnt')
+    )
+    .with_columns(
+        (
+            (pl.col('Cnt Per Letter') / pl.col('Total Cnt')).round(2) * 100
+        )
+        .cast(pl.UInt64).alias('Percent of Total')
+    )
+    .unique('Letter')
+    .select(['Letter', 'Cnt Per Letter', 'Percent of Total'])
+    .sort('Letter')
+)
+
+print(df2.collect())
+'''
+output:
+shape: (7, 3)
+┌────────┬────────────────┬──────────────────┐
+│ Letter ┆ Cnt Per Letter ┆ Percent of Total │
+│ ---    ┆ ---            ┆ ---              │
+│ str    ┆ u32            ┆ u64              │
+╞════════╪════════════════╪══════════════════╡
+│ A      ┆ 3              ┆ 21               │
+│ B      ┆ 2              ┆ 14               │
+│ C      ┆ 1              ┆ 7                │
+│ D      ┆ 5              ┆ 36               │
+│ E      ┆ 1              ┆ 7                │
+│ F      ┆ 1              ┆ 7                │
+│ G      ┆ 1              ┆ 7                │
+└────────┴────────────────┴──────────────────┘
+'''
+``` 
 
 ## Summary
 

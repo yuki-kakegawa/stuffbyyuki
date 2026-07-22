@@ -20,6 +20,20 @@ DAX makes it possible to implement what seems impossible at first!
 
 The following DAX code is the only thing I needed to create for this game to work:
 
-``` Status = var score = SUM( catorcroissantdata[iscat] ) var minValue = MIN( catorcroissantdata[iscat] ) var maxValue = MAX( catorcroissantdata[iscat] ) RETURN SWITCH( TRUE(), score = 4, "You Win!", minValue = -1 && ISFILTERED( catorcroissantdata[image] ), "You Lose...", //else "Keep Going!" ) ``` 
+```
+Status = 
+var score = SUM( catorcroissantdata[iscat] )
+var minValue = MIN( catorcroissantdata[iscat] )
+var maxValue = MAX( catorcroissantdata[iscat] )
+
+RETURN 
+
+SWITCH( TRUE(),
+    score = 4, "You Win!",
+    minValue = -1 && ISFILTERED( catorcroissantdata[image] ), "You Lose...",
+    //else
+    "Keep Going!"
+)
+``` 
 
 [Data Source](http://www.workout-wednesday.com/pbi-2021-w18/) | [Source Code](https://github.com/StuffbyYuki/PowerBI-Workout-Wednesday/tree/main/2021/week18)

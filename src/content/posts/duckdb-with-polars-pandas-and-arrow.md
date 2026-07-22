@@ -23,37 +23,136 @@ You can find the full code in my [GitHub repo](https://github.com/StuffbyYuki/Du
 
 You can simply run a sql query specifying the dataframe name. 
 
-```Python import polars as pl import duckdb data = {'ID': [1,2,3,4,5], 'Name': ['Microsoft', 'Apple', 'Netflix', 'Spotify', 'Intel']} # duckdb on polars dataframe pl_df = pl.DataFrame(data) rel = duckdb.sql('select * from pl_df') print('\nDuckDB relation from Polars df: \n', rel, type(rel)) """ DuckDB relation from Polars df: ┌───────┬───────────┐ │ ID │ Name │ │ int64 │ varchar │ ├───────┼───────────┤ │ 1 │ Microsoft │ │ 2 │ Apple │ │ 3 │ Netflix │ │ 4 │ Spotify │ │ 5 │ Intel │ └───────┴───────────┘ class 'duckdb.DuckDBPyRelation' """ ``` 
+```python
+import polars as pl
+import duckdb
+
+data = {'ID': [1,2,3,4,5], 'Name': ['Microsoft', 'Apple', 'Netflix', 'Spotify', 'Intel']}
+
+# duckdb on polars dataframe
+pl_df = pl.DataFrame(data)
+rel = duckdb.sql('select * from pl_df')
+print('\nDuckDB relation from Polars df: \n', rel, type(rel))
+"""
+DuckDB relation from Polars df: 
+ ┌───────┬───────────┐
+│  ID   │   Name    │
+│ int64 │  varchar  │
+├───────┼───────────┤
+│     1 │ Microsoft │
+│     2 │ Apple     │
+│     3 │ Netflix   │
+│     4 │ Spotify   │
+│     5 │ Intel     │
+└───────┴───────────┘
+class 'duckdb.DuckDBPyRelation'
+"""
+``` 
 
 ### DuckDB to Polars
 
 To convert from DuckDB relation object to Polars dataframe, you’d use **.pl()**. 
 
-```Python # duckdb to polars pl_df_from_duckdb = rel.pl() print('\nPolars df from DuckDB: \n', type(pl_df_from_duckdb)) """ Polars df from DuckDB: class 'polars.internals.dataframe.frame.DataFrame' """ ``` 
+```python
+# duckdb to polars
+pl_df_from_duckdb = rel.pl()
+print('\nPolars df from DuckDB: \n', type(pl_df_from_duckdb))
+"""
+Polars df from DuckDB: 
+class 'polars.internals.dataframe.frame.DataFrame'
+"""
+``` 
 
 ## DuckDB with Pandas
 
 ### Execute SQL on Pandas in DuckDB – Pandas to DuckDB
 
-```Python import pandas as pd import duckdb data = {'ID': [1,2,3,4,5], 'Name': ['Microsoft', 'Apple', 'Netflix', 'Spotify', 'Intel']} # duckdb on pandas dataframe - pandas to duckdb df = pd.DataFrame(data) rel = duckdb.sql('select * from df') print('\nDuckDB relation from Pandas df: \n', rel, type(rel)) """ DuckDB relation from Pandas df: ┌───────┬───────────┐ │ ID │ Name │ │ int64 │ varchar │ ├───────┼───────────┤ │ 1 │ Microsoft │ │ 2 │ Apple │ │ 3 │ Netflix │ │ 4 │ Spotify │ │ 5 │ Intel │ └───────┴───────────┘ class 'duckdb.DuckDBPyRelation' """ ``` 
+```python
+import pandas as pd
+import duckdb
+
+data = {'ID': [1,2,3,4,5], 'Name': ['Microsoft', 'Apple', 'Netflix', 'Spotify', 'Intel']}
+
+# duckdb on pandas dataframe - pandas to duckdb
+df = pd.DataFrame(data)
+rel = duckdb.sql('select * from df')
+print('\nDuckDB relation from Pandas df: \n', rel, type(rel))
+"""
+DuckDB relation from Pandas df: 
+ ┌───────┬───────────┐
+│  ID   │   Name    │
+│ int64 │  varchar  │
+├───────┼───────────┤
+│     1 │ Microsoft │
+│     2 │ Apple     │
+│     3 │ Netflix   │
+│     4 │ Spotify   │
+│     5 │ Intel     │
+└───────┴───────────┘
+class 'duckdb.DuckDBPyRelation'
+"""
+``` 
 
 ### DuckDB to Pandas
 
 For pandas, you use **.df()**.
 
-```Python # duckdb to polars df_from_duckdb = rel.df() print('\nPandas df from DuckDB: \n', type(df_from_duckdb)) """ Pandas df from DuckDB: class 'pandas.core.frame.DataFrame' """ ``` 
+```python
+# duckdb to polars
+df_from_duckdb = rel.df()
+print('\nPandas df from DuckDB: \n', type(df_from_duckdb))
+
+"""
+Pandas df from DuckDB: 
+class 'pandas.core.frame.DataFrame'
+"""
+``` 
 
 ## DuckDB with Arrow
 
 ### Execute SQL on Arrow in DuckDB – Arrow to DuckDB
 
-```Python import pyarrow as pa import duckdb data = {'ID': [1,2,3,4,5], 'Name': ['Microsoft', 'Apple', 'Netflix', 'Spotify', 'Intel']} # duckdb on arrow table - arrow to duckdb arrow = pa.Table.from_pydict(data) rel = duckdb.sql('select * from arrow') print('\nDuckDB relation from Arrow table: \n', rel, type(rel)) """ DuckDB relation from Arrow table: ┌───────┬───────────┐ │ ID │ Name │ │ int64 │ varchar │ ├───────┼───────────┤ │ 1 │ Microsoft │ │ 2 │ Apple │ │ 3 │ Netflix │ │ 4 │ Spotify │ │ 5 │ Intel │ └───────┴───────────┘ class 'duckdb.DuckDBPyRelation' """ ``` 
+```python
+import pyarrow as pa
+import duckdb
+
+data = {'ID': [1,2,3,4,5], 'Name': ['Microsoft', 'Apple', 'Netflix', 'Spotify', 'Intel']}
+
+# duckdb on arrow table - arrow to duckdb
+arrow = pa.Table.from_pydict(data)
+rel = duckdb.sql('select * from arrow')
+print('\nDuckDB relation from Arrow table: \n', rel, type(rel))
+
+
+"""
+DuckDB relation from Arrow table: 
+ ┌───────┬───────────┐
+│  ID   │   Name    │
+│ int64 │  varchar  │
+├───────┼───────────┤
+│     1 │ Microsoft │
+│     2 │ Apple     │
+│     3 │ Netflix   │
+│     4 │ Spotify   │
+│     5 │ Intel     │
+└───────┴───────────┘
+class 'duckdb.DuckDBPyRelation'
+"""
+``` 
 
 ### DuckDB to Arrow
 
 For pyarrow, you use **.arrow()**.
 
-```Python # duckdb to arrow arrow_from_duckdb = rel.arrow() print('\nArrow table from DuckDB: \n', type(arrow_from_duckdb)) """ Arrow table from DuckDB: class 'pyarrow.lib.Table' """ ``` 
+```python
+# duckdb to arrow
+arrow_from_duckdb = rel.arrow()
+print('\nArrow table from DuckDB: \n', type(arrow_from_duckdb))
+"""
+Arrow table from DuckDB: 
+class 'pyarrow.lib.Table'
+"""
+``` 
 
 ## Summary
 

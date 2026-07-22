@@ -31,27 +31,181 @@ With these methods, you’d need to specify the format the string date value rep
 
 Importing polars library and check data types before converting to date/datetime:
 
-```Python import polars as pl DATES_FILE_NAME = 'dates.csv' DATETIMES_FILE_NAME = 'datetimes.csv' dates_df = pl.read_csv(DATES_FILE_NAME) datetimes_df = pl.read_csv(DATETIMES_FILE_NAME) print(dates_df, '\n', datetimes_df) # check original data type, which is str """ shape: (100, 1) ┌────────────┐ │ date │ │ --- │ │ str │ ╞════════════╡ │ 2023-06-11 │ │ 2023-03-24 │ │ 2023-04-22 │ │ 2023-07-07 │ │ … │ │ 2023-06-30 │ │ 2023-03-04 │ │ 2023-02-02 │ │ 2023-03-30 │ └────────────┘ shape: (100, 1) ┌─────────────────────┐ │ datetime │ │ --- │ │ str │ ╞═════════════════════╡ │ 2023-06-11 20:55:57 │ │ 2023-03-24 23:48:28 │ │ 2023-04-22 16:16:38 │ │ 2023-07-07 00:08:36 │ │ … │ │ 2023-06-30 02:12:02 │ │ 2023-03-04 22:12:50 │ │ 2023-02-02 21:12:45 │ │ 2023-03-30 02:57:21 │ └─────────────────────┘ """ ``` 
+```python
+
+import polars as pl
+
+DATES_FILE_NAME = 'dates.csv'
+DATETIMES_FILE_NAME = 'datetimes.csv'
+
+dates_df = pl.read_csv(DATES_FILE_NAME)
+datetimes_df = pl.read_csv(DATETIMES_FILE_NAME)
+print(dates_df, '\n', datetimes_df)  # check original data type, which is str
+"""
+shape: (100, 1)
+┌────────────┐
+│ date       │
+│ ---        │
+│ str        │
+╞════════════╡
+│ 2023-06-11 │
+│ 2023-03-24 │
+│ 2023-04-22 │
+│ 2023-07-07 │
+│ …          │
+│ 2023-06-30 │
+│ 2023-03-04 │
+│ 2023-02-02 │
+│ 2023-03-30 │
+└────────────┘ 
+ shape: (100, 1)
+┌─────────────────────┐
+│ datetime            │
+│ ---                 │
+│ str                 │
+╞═════════════════════╡
+│ 2023-06-11 20:55:57 │
+│ 2023-03-24 23:48:28 │
+│ 2023-04-22 16:16:38 │
+│ 2023-07-07 00:08:36 │
+│ …                   │
+│ 2023-06-30 02:12:02 │
+│ 2023-03-04 22:12:50 │
+│ 2023-02-02 21:12:45 │
+│ 2023-03-30 02:57:21 │
+└─────────────────────┘
+"""
+``` 
 
 Converting string to date using “to_date” and “strptime”:
 
-```Python # convert string to date # 1. to_date and strptime a = ( pl.read_csv(DATES_FILE_NAME) .with_columns( pl.col('date').str.to_date(format='%Y-%m-%d').alias('to_date'), pl.col('date').str.strptime(pl.Date, format='%Y-%m-%d').alias('strptime'), ) ) print(a) # check data type """ shape: (100, 3) ┌────────────┬────────────┬────────────┐ │ date ┆ to_date ┆ strptime │ │ --- ┆ --- ┆ --- │ │ str ┆ date ┆ date │ ╞════════════╪════════════╪════════════╡ │ 2023-06-11 ┆ 2023-06-11 ┆ 2023-06-11 │ │ 2023-03-24 ┆ 2023-03-24 ┆ 2023-03-24 │ │ 2023-04-22 ┆ 2023-04-22 ┆ 2023-04-22 │ │ 2023-07-07 ┆ 2023-07-07 ┆ 2023-07-07 │ │ … ┆ … ┆ … │ │ 2023-06-30 ┆ 2023-06-30 ┆ 2023-06-30 │ │ 2023-03-04 ┆ 2023-03-04 ┆ 2023-03-04 │ │ 2023-02-02 ┆ 2023-02-02 ┆ 2023-02-02 │ │ 2023-03-30 ┆ 2023-03-30 ┆ 2023-03-30 │ └────────────┴────────────┴────────────┘ """ ``` 
+```python
+
+# convert string to date
+# 1. to_date and strptime
+a = (
+    pl.read_csv(DATES_FILE_NAME)
+    .with_columns(
+        pl.col('date').str.to_date(format='%Y-%m-%d').alias('to_date'),
+        pl.col('date').str.strptime(pl.Date, format='%Y-%m-%d').alias('strptime'),
+    )
+)
+print(a)  # check data type
+"""
+shape: (100, 3)
+┌────────────┬────────────┬────────────┐
+│ date       ┆ to_date    ┆ strptime   │
+│ ---        ┆ ---        ┆ ---        │
+│ str        ┆ date       ┆ date       │
+╞════════════╪════════════╪════════════╡
+│ 2023-06-11 ┆ 2023-06-11 ┆ 2023-06-11 │
+│ 2023-03-24 ┆ 2023-03-24 ┆ 2023-03-24 │
+│ 2023-04-22 ┆ 2023-04-22 ┆ 2023-04-22 │
+│ 2023-07-07 ┆ 2023-07-07 ┆ 2023-07-07 │
+│ …          ┆ …          ┆ …          │
+│ 2023-06-30 ┆ 2023-06-30 ┆ 2023-06-30 │
+│ 2023-03-04 ┆ 2023-03-04 ┆ 2023-03-04 │
+│ 2023-02-02 ┆ 2023-02-02 ┆ 2023-02-02 │
+│ 2023-03-30 ┆ 2023-03-30 ┆ 2023-03-30 │
+└────────────┴────────────┴────────────┘
+"""
+``` 
 
 Notice the output data type is “date” instead of “str”.
 
 Let’s see how we can do the same using “try_parse_dates”:
 
-```Python # 2. try_parse_dates when reading b = ( pl.read_csv(DATES_FILE_NAME, try_parse_dates=True) ) print(b) # check data type """ shape: (100, 1) ┌────────────┐ │ date │ │ --- │ │ date │ ╞════════════╡ │ 2023-06-11 │ │ 2023-03-24 │ │ 2023-04-22 │ │ 2023-07-07 │ │ … │ │ 2023-06-30 │ │ 2023-03-04 │ │ 2023-02-02 │ │ 2023-03-30 │ └────────────┘ """ ``` 
+```python
+
+# 2. try_parse_dates when reading
+b = (
+    pl.read_csv(DATES_FILE_NAME, try_parse_dates=True)
+)
+print(b)  # check data type
+"""
+shape: (100, 1)
+┌────────────┐
+│ date       │
+│ ---        │
+│ date       │
+╞════════════╡
+│ 2023-06-11 │
+│ 2023-03-24 │
+│ 2023-04-22 │
+│ 2023-07-07 │
+│ …          │
+│ 2023-06-30 │
+│ 2023-03-04 │
+│ 2023-02-02 │
+│ 2023-03-30 │
+└────────────┘
+"""
+``` 
 
 ## Convert string to datetime or time
 
 Using str.strptime(), you can also convert string to datetime or time:
 
-```Python # convert string to datetime / time # 1. strptime - datetime and time c = ( pl.read_csv(DATETIMES_FILE_NAME) .with_columns( pl.col('datetime').str.strptime(pl.Datetime, format='%Y-%m-%d %H:%M:%S').alias('strptime_datetime'), pl.col('datetime').str.strptime(pl.Datetime, format='%Y-%m-%d %H:%M:%S').alias('strptime_time'), ) ) print(c) """ shape: (100, 3) ┌─────────────────────┬─────────────────────┬─────────────────────┐ │ datetime ┆ strptime_datetime ┆ strptime_time │ │ --- ┆ --- ┆ --- │ │ str ┆ datetime[μs] ┆ datetime[μs] │ ╞═════════════════════╪═════════════════════╪═════════════════════╡ │ 2023-06-11 20:55:57 ┆ 2023-06-11 20:55:57 ┆ 2023-06-11 20:55:57 │ │ 2023-03-24 23:48:28 ┆ 2023-03-24 23:48:28 ┆ 2023-03-24 23:48:28 │ │ 2023-04-22 16:16:38 ┆ 2023-04-22 16:16:38 ┆ 2023-04-22 16:16:38 │ │ 2023-07-07 00:08:36 ┆ 2023-07-07 00:08:36 ┆ 2023-07-07 00:08:36 │ │ … ┆ … ┆ … │ │ 2023-06-30 02:12:02 ┆ 2023-06-30 02:12:02 ┆ 2023-06-30 02:12:02 │ │ 2023-03-04 22:12:50 ┆ 2023-03-04 22:12:50 ┆ 2023-03-04 22:12:50 │ │ 2023-02-02 21:12:45 ┆ 2023-02-02 21:12:45 ┆ 2023-02-02 21:12:45 │ │ 2023-03-30 02:57:21 ┆ 2023-03-30 02:57:21 ┆ 2023-03-30 02:57:21 │ └─────────────────────┴─────────────────────┴─────────────────────┘ """ ``` 
+```python
+
+# convert string to datetime / time
+# 1. strptime - datetime and time
+c = (
+    pl.read_csv(DATETIMES_FILE_NAME)
+    .with_columns(
+        pl.col('datetime').str.strptime(pl.Datetime, format='%Y-%m-%d %H:%M:%S').alias('strptime_datetime'),
+        pl.col('datetime').str.strptime(pl.Datetime, format='%Y-%m-%d %H:%M:%S').alias('strptime_time'),
+    )
+)
+print(c)
+"""
+shape: (100, 3)
+┌─────────────────────┬─────────────────────┬─────────────────────┐
+│ datetime            ┆ strptime_datetime   ┆ strptime_time       │
+│ ---                 ┆ ---                 ┆ ---                 │
+│ str                 ┆ datetime[μs]        ┆ datetime[μs]        │
+╞═════════════════════╪═════════════════════╪═════════════════════╡
+│ 2023-06-11 20:55:57 ┆ 2023-06-11 20:55:57 ┆ 2023-06-11 20:55:57 │
+│ 2023-03-24 23:48:28 ┆ 2023-03-24 23:48:28 ┆ 2023-03-24 23:48:28 │
+│ 2023-04-22 16:16:38 ┆ 2023-04-22 16:16:38 ┆ 2023-04-22 16:16:38 │
+│ 2023-07-07 00:08:36 ┆ 2023-07-07 00:08:36 ┆ 2023-07-07 00:08:36 │
+│ …                   ┆ …                   ┆ …                   │
+│ 2023-06-30 02:12:02 ┆ 2023-06-30 02:12:02 ┆ 2023-06-30 02:12:02 │
+│ 2023-03-04 22:12:50 ┆ 2023-03-04 22:12:50 ┆ 2023-03-04 22:12:50 │
+│ 2023-02-02 21:12:45 ┆ 2023-02-02 21:12:45 ┆ 2023-02-02 21:12:45 │
+│ 2023-03-30 02:57:21 ┆ 2023-03-30 02:57:21 ┆ 2023-03-30 02:57:21 │
+└─────────────────────┴─────────────────────┴─────────────────────┘
+"""
+``` 
 
 You can convert string to datetime with “try_parse_dates” parameter option only if the string value is in datetime format. You can’t convert date in string date type to datetime with “try_parse_dates”:
 
-```Python # 2. try_parse_dates d = ( pl.read_csv(DATETIMES_FILE_NAME, try_parse_dates=True) ) print(d) """ shape: (100, 1) ┌─────────────────────┐ │ datetime │ │ --- │ │ datetime[μs] │ ╞═════════════════════╡ │ 2023-06-11 20:55:57 │ │ 2023-03-24 23:48:28 │ │ 2023-04-22 16:16:38 │ │ 2023-07-07 00:08:36 │ │ … │ │ 2023-06-30 02:12:02 │ │ 2023-03-04 22:12:50 │ │ 2023-02-02 21:12:45 │ │ 2023-03-30 02:57:21 │ └─────────────────────┘ """ ``` 
+```python
+
+# 2. try_parse_dates
+d = (
+    pl.read_csv(DATETIMES_FILE_NAME, try_parse_dates=True)
+)
+print(d)
+"""
+shape: (100, 1)
+┌─────────────────────┐
+│ datetime            │
+│ ---                 │
+│ datetime[μs]        │
+╞═════════════════════╡
+│ 2023-06-11 20:55:57 │
+│ 2023-03-24 23:48:28 │
+│ 2023-04-22 16:16:38 │
+│ 2023-07-07 00:08:36 │
+│ …                   │
+│ 2023-06-30 02:12:02 │
+│ 2023-03-04 22:12:50 │
+│ 2023-02-02 21:12:45 │
+│ 2023-03-30 02:57:21 │
+└─────────────────────┘
+"""
+``` 
 
 ## Summary
 

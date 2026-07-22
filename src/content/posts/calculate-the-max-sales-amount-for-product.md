@@ -15,7 +15,13 @@ The data model looks like this:
 
 ## Code
 
-```Bash MAXX ( VALUES ( 'Product'[ProductKey] ), [Sales Amount] ) ``` 
+```bash
+
+MAXX ( 
+    VALUES ( 'Product'[ProductKey] ), 
+    [Sales Amount] 
+)
+``` 
 
 The result looks like this:
 
@@ -27,7 +33,19 @@ Validating the output:
 
 Here’s the full code I used in dax.do:
 
-```Bash DEFINE MEASURE Sales[Product Max Sales Amount] = MAXX ( VALUES ( 'Product'[ProductKey] ), [Sales Amount] ) EVALUATE ROW ( "Product Max Sales Amount", [Product Max Sales Amount] ) EVALUATE SUMMARIZECOLUMNS ( 'Product'[Product Name], "Sales", [Sales Amount] ) ORDER BY [Sales] DESC ``` 
+```bash
+
+DEFINE
+    MEASURE Sales[Product Max Sales Amount] =
+        MAXX ( VALUES ( 'Product'[ProductKey] ), [Sales Amount] )
+
+EVALUATE
+ROW ( "Product Max Sales Amount", [Product Max Sales Amount] )
+
+EVALUATE
+SUMMARIZECOLUMNS ( 'Product'[Product Name], "Sales", [Sales Amount] )
+ORDER BY [Sales] DESC
+``` 
 
 ## Explanation
 

@@ -17,11 +17,64 @@ As mentioned above, you use polars.when() to implement conditional logic or if-e
 
 Let’s say I have a dataframe that contains numbers from 1 to 5. 
 
-```Python import polars as pl df = pl.LazyFrame( {'Numbers': [1,2,3,4,5]} ) print(df.collect().head()) ''' output: shape: (5, 1) ┌─────────┐ │ Numbers │ │ --- │ │ i64 │ ╞═════════╡ │ 1 │ │ 2 │ │ 3 │ │ 4 │ │ 5 │ └─────────┘ ''' ``` 
+```python
+import polars as pl
+
+df = pl.LazyFrame(
+    {'Numbers': [1,2,3,4,5]}
+)
+
+print(df.collect().head())
+'''
+output:
+shape: (5, 1)
+┌─────────┐
+│ Numbers │
+│ ---     │
+│ i64     │
+╞═════════╡
+│ 1       │
+│ 2       │
+│ 3       │
+│ 4       │
+│ 5       │
+└─────────┘
+'''
+``` 
 
 Now I add the portion that adds a new column assigning values depending on the value of “Number” column. Use .when() to define your condition and use .otherwise() to assigning “else” values. 
 
-```Python df = ( df .with_columns( pl.when(pl.col('Numbers')==1) .then('Best') .when(pl.col('Numbers')==2) .then('Second Best') .otherwise('Not Good') .alias('Rank') ) ) print(df.collect().head()) ''' output: shape: (5, 2) ┌─────────┬─────────────┐ │ Numbers ┆ Rank │ │ --- ┆ --- │ │ i64 ┆ str │ ╞═════════╪═════════════╡ │ 1 ┆ Best │ │ 2 ┆ Second Best │ │ 3 ┆ Not Good │ │ 4 ┆ Not Good │ │ 5 ┆ Not Good │ └─────────┴─────────────┘ ''' ``` 
+```python
+df = (
+    df
+    .with_columns(
+        pl.when(pl.col('Numbers')==1)
+        .then('Best')
+        .when(pl.col('Numbers')==2)
+        .then('Second Best')
+        .otherwise('Not Good')
+        .alias('Rank')
+    )
+    
+)
+
+print(df.collect().head())
+'''
+output:
+shape: (5, 2)
+┌─────────┬─────────────┐
+│ Numbers ┆ Rank        │
+│ ---     ┆ ---         │
+│ i64     ┆ str         │
+╞═════════╪═════════════╡
+│ 1       ┆ Best        │
+│ 2       ┆ Second Best │
+│ 3       ┆ Not Good    │
+│ 4       ┆ Not Good    │
+│ 5       ┆ Not Good    │
+└─────────┴─────────────┘
+'''
+``` 
 
 ## Summary
 

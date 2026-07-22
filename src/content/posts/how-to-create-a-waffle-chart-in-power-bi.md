@@ -32,7 +32,21 @@ I used [this custom visual](https://appsource.microsoft.com/en-us/product/power-
 
 Here’s the definition of my DAX measure:
 
-```Bash % Sales Grand Total = VAR _Sales = [Total Sales] VAR _AllInTheCurrentVisual = CALCULATE ( [Total Sales], ALLSELECTED ( Orders[Segment] ) ) VAR GrandTotalPercent = ROUND ( DIVIDE( _Sales, _AllInTheCurrentVisual ) * 100, 0 ) RETURN GrandTotalPercent ``` 
+```bash
+% Sales Grand Total = 
+VAR _Sales = [Total Sales]
+VAR _AllInTheCurrentVisual =
+CALCULATE (
+    [Total Sales],
+    ALLSELECTED ( Orders[Segment] )
+)
+VAR GrandTotalPercent = 
+ROUND ( DIVIDE( _Sales, _AllInTheCurrentVisual ) * 100, 0 )
+
+RETURN
+
+GrandTotalPercent
+``` 
 
 That’s pretty much it! You can customize the figure used in the visual using [this website](https://kiewic.github.io/custom-shapes-in-the-power-bi-waffle-chart). That’s done by changing “Paths” parameter in the visual. 
 

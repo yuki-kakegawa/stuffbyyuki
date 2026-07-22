@@ -25,7 +25,23 @@ One important concept to understand is what API endpoints are and what they are 
 
 Here’s a Python script to pull data through star-wars API which is publicly available here in [this website](https://swapi.dev/). For working with APIs, Python has an awesome package that’s widely used called “requests”. It’s what I’m using in this example.
 
-```Python import requests url = 'https://swapi.dev/api/people/1' response = requests.get(url) response_json = response.json() name = response_json['name'] height = response_json['height'] gender = response_json['gender'] print(response_json) print() print(name) print(height) print(gender) ``` 
+```python
+import requests
+
+url = 'https://swapi.dev/api/people/1'
+response = requests.get(url)
+response_json = response.json()
+
+name = response_json['name']
+height = response_json['height']
+gender = response_json['gender']
+
+print(response_json)
+print()
+print(name)
+print(height)
+print(gender)
+``` 
 
 You use what’s called “GET” request because what we’re interested in is to pull data. You use “GET” operation when you want to pull data through an API. There is other operations like “POST”, “PUT”, etc, but that’s for another time.
 

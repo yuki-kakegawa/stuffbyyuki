@@ -20,11 +20,21 @@ DAX measures I created for this task are not as complicated as I thought they wo
 
 Here are a few of my measures I used:
 
-``` Min Val = CALCULATE( MINX( DateDim, [Sum of Sales] ), ALLSELECTED( DateDim ) ) ``` 
+```
+Min Val = CALCULATE( MINX( DateDim, [Sum of Sales] ), ALLSELECTED( DateDim ) )
+``` 
 
 For the measure above, you need to think about the filter context, thus I used ALLSELECTED() function. You can refer what it does to [the Microsoft documentation](https://docs.microsoft.com/en-us/dax/allselected-function-dax).
 
-``` Sales Min and Max = var minValue = [Min Val] var maxValue = [Max Val] RETURN IF( minValue = [Sum of Sales] || [Max Val] = [Sum of Sales], [Sum of Sales], //else BLANK() ) ``` 
+```
+Sales Min and Max = 
+var minValue = [Min Val]
+var maxValue = [Max Val]
+RETURN
+IF( minValue = [Sum of Sales] || [Max Val] = [Sum of Sales], [Sum of Sales], 
+    //else
+    BLANK() )
+``` 
 
 Since [Min Val] and [Max Val] are not taking into account of the filter context of Date, you can do the comparison like shown in the code. 
 
