@@ -4,9 +4,10 @@ The live WordPress site uses **Brevo** (formerly Sendinblue) for “Subscribe to
 
 ## How it works
 
-1. The Subscribe section is a compact email + button form (same look as before).
-2. Submissions `POST` to your Brevo form URL (`sibforms.com`) — the same list as WordPress.
-3. Brevo shows its confirmation / thank-you page and stores the subscriber.
+1. The Subscribe section is a compact email + button form.
+2. One click submits directly to your Brevo form URL (`sibforms.com`) via `fetch`.
+3. Success/error shows inline on the page — no second Brevo form to click.
+4. Subscribers land in the same Brevo list as WordPress.
 
 The form URL is set in `src/consts.ts` as `BREVO_FORM_URL` (copied from the WordPress sidebar widget). Override anytime with:
 

@@ -30,3 +30,6 @@ pnpm-debug.log*
 # python
 scripts/__pycache__/
 **/__pycache__/
+
+.env.local
+.env.*.local

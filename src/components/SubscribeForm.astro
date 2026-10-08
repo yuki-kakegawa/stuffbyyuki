@@ -7,6 +7,7 @@ interface Props {
 
 const { id = 'subscribe' } = Astro.props;
 const formId = `${id}-email`;
+const statusId = `${id}-status`;
 ---
 
 <section class="subscribe" id={id} aria-label="Subscribe">
@@ -14,21 +15,37 @@ const formId = `${id}-email`;
 	<p>Get new posts by email. Occasional notes — no spam.</p>
 	{
 		BREVO_FORM_URL ? (
-			<form class="form" action={BREVO_FORM_URL} method="post" target="_blank">
-				<label class="sr-only" for={formId}>Email</label>
-				<input
-					id={formId}
-					type="email"
-					name="EMAIL"
-					required
-					autocomplete="email"
-					placeholder="you@example.com"
-				/>
-				{/* Brevo honeypot — leave empty */}
-				<input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
-				<input type="hidden" name="locale" value="en" />
-				<button class="btn btn-primary" type="submit">Subscribe</button>
-			</form>
+			<>
+				<form class="form" data-brevo-form action={BREVO_FORM_URL} method="post">
+					<label class="sr-only" for={formId}>
+						Email
+					</label>
+					<input
+						id={formId}
+						type="email"
+						name="EMAIL"
+						required
+						autocomplete="email"
+						placeholder="you@example.com"
+					/>
+					{/* Brevo honeypot — leave empty */}
+					<input
+						type="text"
+						name="email_address_check"
+						value=""
+						tabindex="-1"
+						autocomplete="off"
+						class="hp"
+						aria-hidden="true"
+					/>
+					<input type="hidden" name="locale" value="en" />
+					<input type="hidden" name="html_type" value="simple" />
+					<button class="btn btn-primary" type="submit">
+						Subscribe
+					</button>
+				</form>
+				<p class="status" id={statusId} role="status" aria-live="polite" hidden></p>
+			</>
 		) : (
 			<p class="hint">
 				Email signup isn’t connected yet. Meanwhile,{' '}
@@ -37,6 +54,65 @@ const formId = `${id}-email`;
 		)
 	}
 </section>
+
+<script>
+	function wireBrevoForms() {
+		document.querySelectorAll('form[data-brevo-form]').forEach((form) => {
+			if (!(form instanceof HTMLFormElement) || form.dataset.wired === '1') return;
+			form.dataset.wired = '1';
+
+			form.addEventListener('submit', async (event) => {
+				event.preventDefault();
+
+				const section = form.closest('.subscribe');
+				const status = section?.querySelector('.status');
+				const button = form.querySelector('button[type="submit"]');
+				const action = form.getAttribute('action');
+				if (!action) return;
+
+				if (button instanceof HTMLButtonElement) {
+					button.disabled = true;
+				}
+				if (status instanceof HTMLElement) {
+					status.hidden = false;
+					status.className = 'status';
+					status.textContent = 'Subscribing…';
+				}
+
+				try {
+					const body = new FormData(form);
+					const response = await fetch(action, {
+						method: 'POST',
+						body,
+						headers: { Accept: 'application/json' },
+					});
+					const data = await response.json().catch(() => null);
+					const ok = response.ok && data?.success !== false;
+
+					if (status instanceof HTMLElement) {
+						status.className = ok ? 'status ok' : 'status err';
+						status.textContent = ok
+							? data?.message || 'You’re subscribed — thanks!'
+							: data?.message || 'Something went wrong. Please try again.';
+					}
+					if (ok) form.reset();
+				} catch {
+					if (status instanceof HTMLElement) {
+						status.className = 'status err';
+						status.textContent = 'Could not reach the signup service. Please try again.';
+					}
+				} finally {
+					if (button instanceof HTMLButtonElement) {
+						button.disabled = false;
+					}
+				}
+			});
+		});
+	}
+
+	wireBrevoForms();
+	document.addEventListener('astro:page-load', wireBrevoForms);
+</script>
 
 <style>
 	.subscribe {
@@ -84,8 +160,26 @@ const formId = `${id}-email`;
 		overflow: hidden;
 	}
 
+	.status {
+		margin: 0.85rem 0 0;
+		font-size: 0.95rem;
+	}
+
+	.status.ok {
+		color: var(--accent);
+	}
+
+	.status.err {
+		color: #a33;
+	}
+
 	.hint {
 		margin: 0;
 		font-size: 0.9rem;
+	}
+
+	button:disabled {
+		opacity: 0.65;
+		cursor: not-allowed;
 	}
 </style>
