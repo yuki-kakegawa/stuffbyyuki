@@ -4,6 +4,8 @@ import {
 	AUTHOR_NAME,
 	GITHUB_URL,
 	LINKEDIN_URL,
+	OREM_URL,
+	PERSONAL_URL,
 	SITE_TAGLINE,
 	SITE_TITLE,
 } from '../consts';
@@ -24,6 +26,10 @@ const year = new Date().getFullYear();
 			<a href={`mailto:${AUTHOR_EMAIL}`}>Email</a>
 			<a href="/contact/" target="_blank" rel="noopener noreferrer">Contact</a>
 		</div>
+		<div class="footer-links">
+			<a href={PERSONAL_URL} target="_blank" rel="noopener noreferrer">yukikakegawa.me</a>
+			<a href={OREM_URL} target="_blank" rel="noopener noreferrer">Orem Data</a>
+		</div>
 		<p class="copy">&copy; {year} {AUTHOR_NAME}</p>
 	</div>
 </footer>
@@ -42,9 +48,8 @@ const year = new Date().getFullYear();
 	}
 
 	.brand {
-		font-family: var(--font-display), Georgia, serif;
-		font-size: 1.25rem;
-		font-weight: 700;
+		font-size: 1.15rem;
+		font-weight: 600;
 		margin: 0 0 0.4rem;
 	}
 

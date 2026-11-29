@@ -23,13 +23,11 @@ If I put this simply, an exception is a flag that disrupts the typical flow of t
 There are cases where you want to raise your own exceptions for your particular case. And there is an easy way to do that in Python. You define a custom exception class that inherits the base Exception class. And you just use that in your code. Here’s an example:
 
 ```python
-
 class YourOwnException(Exception):
     pass
 ``` 
 
 ```python
-
 from custom_exceptions import YourOwnException
 
 try:

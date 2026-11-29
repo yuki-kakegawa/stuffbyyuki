@@ -16,7 +16,6 @@ The data model looks like this:
 ## Code
 
 ```bash
-
 MAXX ( 
     VALUES ( 'Product'[ProductKey] ), 
     [Sales Amount] 
@@ -34,7 +33,6 @@ Validating the output:
 Here’s the full code I used in dax.do:
 
 ```bash
-
 DEFINE
     MEASURE Sales[Product Max Sales Amount] =
         MAXX ( VALUES ( 'Product'[ProductKey] ), [Sales Amount] )

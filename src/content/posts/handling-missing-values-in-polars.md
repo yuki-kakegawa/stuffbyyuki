@@ -30,7 +30,6 @@ One important thing to remember is that “Null” and “NaN” values are trea
 Let’s say we have a dataframe that looks like this:
 
 ```python
-
 import polars as pl
 
 df = pl.DataFrame({
@@ -62,7 +61,6 @@ It contains both None values as well as a NaN value.
 One of the things you could use to check missing values is .[null_count()](https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.null_count.html#polars.DataFrame.null_count). This is available both for Polars dataframe and series. 
 
 ```python
-
 print(df.null_count())  # null_count on the whole dataframe
 print(df.select(pl.col('Value').null_count()))   # null_count on a column
 """
@@ -90,7 +88,6 @@ As you can see, .null_count() only counts null values, ignoring NaN values.
 There doesn’t exist a method like .null_count() for NaN values yet as of today, but there is one similar to .[is_null()](https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.Expr.is_null.html), which is .[is_nan()](https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.Expr.is_nan.html). You can use it to get the count of NaN values with the code like the followings:
 
 ```python
-
 print(
     df
     .filter(pl.col('Value').is_nan())
@@ -109,7 +106,6 @@ shape: (1, 1)
 ``` 
 
 ```python
-
 print(
     df
     .filter(pl.col('Value').is_nan())
@@ -137,7 +133,6 @@ There are 3 ways you can fill missing values:
 It pretty much explains itself. You specify a fixed value and Null values are replace with that value. 
 
 ```python
-
 print(
     df.select(pl.col('Value').fill_null(100))
 )
@@ -166,7 +161,6 @@ shape: (9, 1)
 If you’ve used pandas to fill missing values, you might be familiar with strategies such as backfill and forward fill. Similar options are available in Polars as well. The current list is this: ‘forward’, ‘backward’, ‘min’, ‘max’, ‘mean’, ‘zero’, ‘one’.
 
 ```python
-
 # with forward strategy
 print(
     df.select(pl.col('Value').fill_null(strategy='forward'))
@@ -192,7 +186,6 @@ shape: (9, 1)
 ``` 
 
 ```python
-
 # with backward strategy
 print(
     df.select(pl.col('Value').fill_null(strategy='backward'))
@@ -222,7 +215,6 @@ shape: (9, 1)
 This is where Polars shines. You can use your own expression to fill missing values. Your options won’t be limited to the list of fill strategies available. In this example, I’m calculating max and min of ‘Value’ column and multiple that by 10. You probably won’t do this in real world but this is to demonstrate a way to fill missing values using expressions
 
 ```python
-
 # with expressions
 print(
     df.select(pl.col('Value').fill_null(
@@ -258,7 +250,6 @@ Polars has this method only for both Null values as of today. The method .[drop_
 If you want to drop rows that contain NaN values then you’d need to fill NaN values with Null values first, and then apply .drop_nulls().
 
 ```python
-
 # drop nulls values
 print(df.drop_nulls())
 """
@@ -279,7 +270,6 @@ shape: (6, 2)
 ``` 
 
 ```python
-
 # drop nan values, after converting them to nulls
 print(df.fill_nan(None).drop_nulls())
 """

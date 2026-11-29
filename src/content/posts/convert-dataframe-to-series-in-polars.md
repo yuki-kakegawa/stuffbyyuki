@@ -16,7 +16,6 @@ There are basically 2 ways to do this.
 Some may think that **df.select(‘Your Column’)** alone would work but nope. It doesn’t return a series object, it returns a dataframe object instead. 
 
 ```python
-
 import polars as pl
 
 # creating dummy data

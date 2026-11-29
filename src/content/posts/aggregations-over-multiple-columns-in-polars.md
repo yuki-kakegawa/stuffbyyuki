@@ -175,7 +175,6 @@ shape: (10, 5)
 This is a clearer way of aggregating over columns than using df.sum(axis=1). This should be self-explanatory. You just specify columns you want to aggregate over. There is other variations like min, max, and even cumsom for horizontal aggregations. 
 
 ```python
-
 df = (
     df
     .with_columns(
@@ -215,7 +214,6 @@ There are 3 parameters, acc, function, and exprs. “acc” stands for accumulat
 “exprs” is the expressions to specify columns you aggregate over. You can even add a condition like pl.col(*) > 120 to filter out some data. 
 
 ```python
-
 df = (
     df
     .with_columns(

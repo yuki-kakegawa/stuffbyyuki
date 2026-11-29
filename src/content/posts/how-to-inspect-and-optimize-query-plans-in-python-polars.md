@@ -31,7 +31,6 @@ Here are the code examples for using those methods.
 ### The .explain() method
 
 ```python
-
 import polars as pl
 
 print(
@@ -55,7 +54,6 @@ FILTER [(col("HP")) > (300)] FROM
 It returns the optimized query plan by default. If you want to show a non-optimized query plan, you’ll need to set the optimized parameter to False:
 
 ```python
-
 print(
     pl.scan_csv('pokemon.csv')
     .filter(pl.col('Type 1')=='Grass')
@@ -84,7 +82,6 @@ As you can see, using a lazyframe benefits from optimizations that are not avail
 Let’s run the same queries using the _.show_graph()_ method. 
 
 ```python
-
 (
     pl.scan_csv('pokemon.csv')
     .filter(pl.col('Type 1')=='Grass')
@@ -104,7 +101,6 @@ We can see the same kinds of optimizations in the graph as we saw with the _.exp
 Now let’s run the non-optimized query:
 
 ```python
-
 (
     pl.scan_csv('pokemon.csv')
     .filter(pl.col('Type 1')=='Grass')
@@ -130,7 +126,6 @@ Polars tries its best to find inefficiencies in your query, however, sometimes y
 Now, what I’m going to show is a very simple thing, which is to move up this filtering logic earlier in the query:
 
 ```python
-
 (
     pl.scan_csv('pokemon.csv')
     .filter(pl.col('Type 1')=='Grass')
@@ -152,7 +147,6 @@ Boom! Now we see the filtering logic pushed to the scan level. We successfully o
 Aside from the two methods introduced above, there is the _.profile()_ method that shows a table containing the information on how long it took for Polars to execute each operation. This is useful when trying to identify the exact operation that might needs some tweaking.
 
 ```python
-
 (
     pl.scan_csv('pokemon.csv')
     .filter(pl.col('Type 1')=='Grass')

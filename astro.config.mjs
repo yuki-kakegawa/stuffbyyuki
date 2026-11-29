@@ -20,15 +20,6 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.fontsource(),
-			name: 'Source Serif 4',
-			cssVariable: '--font-display',
-			weights: [600, 700],
-			styles: ['normal'],
-			subsets: ['latin'],
-			fallbacks: ['Georgia', 'serif'],
-		},
-		{
-			provider: fontProviders.fontsource(),
 			name: 'IBM Plex Sans',
 			cssVariable: '--font-body',
 			weights: [400, 500, 600],

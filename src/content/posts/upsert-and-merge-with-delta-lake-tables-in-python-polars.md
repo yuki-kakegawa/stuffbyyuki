@@ -26,7 +26,6 @@ Python Polars utilizes the deltalake package for the merge operation. The Polars
 First, let’s create a dataframe for demonstration.
 
 ```python
-
 import polars as pl
 
 df = pl.DataFrame(
@@ -54,7 +53,6 @@ shape: (3, 3)
 And we write it to a delta lake table in a local machine. This delta lake table is the target table we want to merge our changes into. 
 
 ```python
-
 output_table_path = './my_delta_lake_table'
 
 df.write_delta(output_table_path, mode='overwrite')
@@ -81,7 +79,6 @@ Next, we make our changes to the source dataframe. The changes I made are insert
 * Added a new row
 
 ```python
-
 df_col_updated_and_row_deleted = (
     df
     .with_columns(
@@ -120,7 +117,6 @@ shape: (3, 3)
 Finally, we apply a merge operation into the target delta lake table. Polars utilizes [TableMerger methods](https://delta-io.github.io/delta-rs/api/delta_table/delta_table_merger/) for implement various merge commends. 
 
 ```python
-
 (
     df_with_changes
     .write_delta(
@@ -155,7 +151,6 @@ Finally, we apply a merge operation into the target delta lake table. Polars uti
 Print out the table to check the merge operation was done as expected. I expect the resulting delta lake table contains all the changes I made. 
 
 ```python
-
 print('Delta lake table output:\n', pl.read_delta(output_table_path))
 '''
 Delta lake table output:

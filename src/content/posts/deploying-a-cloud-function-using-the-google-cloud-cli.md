@@ -33,7 +33,6 @@ def gcloud_test_function(request):
 * And you’ll type the following in the command line / terminal to deploy your cloud function. Please note that you configure each parameter differently depending on your needs. Go to [this documentation](https://cloud.google.com/functions/docs/deploy#gcloud_1) for more information on that!
 
 ```plain
-
 gcloud functions deploy my-test-function \
 --gen2 \
 --region=us-central1 \

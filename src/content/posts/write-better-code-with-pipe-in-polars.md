@@ -24,7 +24,6 @@ Here’s a simple example (from [Polars documentation](https://pola-rs.github.io
 Instead of writing code like this:
 
 ```python
-
 import polars as pl
 
 df = pl.DataFrame({"a": [1, 2, 3, 4], "b": ["10", "20", "30", "40"]})
@@ -35,7 +34,6 @@ df.with_columns(pl.col("b").cast(pl.Int64))
 You can do the same with pipe() like this:
 
 ```python
-
 import polars as pl
 
 def cast_str_to_int(data, col_name):

@@ -32,7 +32,6 @@ With these methods, you’d need to specify the format the string date value rep
 Importing polars library and check data types before converting to date/datetime:
 
 ```python
-
 import polars as pl
 
 DATES_FILE_NAME = 'dates.csv'
@@ -80,7 +79,6 @@ shape: (100, 1)
 Converting string to date using “to_date” and “strptime”:
 
 ```python
-
 # convert string to date
 # 1. to_date and strptime
 a = (
@@ -116,7 +114,6 @@ Notice the output data type is “date” instead of “str”.
 Let’s see how we can do the same using “try_parse_dates”:
 
 ```python
-
 # 2. try_parse_dates when reading
 b = (
     pl.read_csv(DATES_FILE_NAME, try_parse_dates=True)
@@ -147,7 +144,6 @@ shape: (100, 1)
 Using str.strptime(), you can also convert string to datetime or time:
 
 ```python
-
 # convert string to datetime / time
 # 1. strptime - datetime and time
 c = (
@@ -181,7 +177,6 @@ shape: (100, 3)
 You can convert string to datetime with “try_parse_dates” parameter option only if the string value is in datetime format. You can’t convert date in string date type to datetime with “try_parse_dates”:
 
 ```python
-
 # 2. try_parse_dates
 d = (
     pl.read_csv(DATETIMES_FILE_NAME, try_parse_dates=True)

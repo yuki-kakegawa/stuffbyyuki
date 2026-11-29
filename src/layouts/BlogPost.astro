@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import Giscus from '../components/Giscus.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
+import { OREM_URL } from '../consts';
 import BaseLayout from './BaseLayout.astro';
 
 type Props = {
@@ -41,7 +42,7 @@ const categoryLabel =
 		<hr class="post-end" />
 		<p class="hire">
 			Need help with data and analytics?{' '}
-			<a href="/contact/" target="_blank" rel="noopener noreferrer">Get in touch for freelance work</a>.
+			<a href={OREM_URL} target="_blank" rel="noopener noreferrer">Work with me at Orem Data</a>.
 		</p>
 		<SubscribeForm />
 		<Giscus />
@@ -86,7 +87,7 @@ const categoryLabel =
 		margin: 0 0 0.5rem;
 		padding: 1rem 1.15rem;
 		background: var(--accent-soft);
-		border-radius: 12px;
+		border-left: 3px solid var(--accent);
 		font-size: 1rem;
 	}
 

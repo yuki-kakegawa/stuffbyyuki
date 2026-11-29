@@ -7,7 +7,8 @@ export const AUTHOR_NAME = 'Yuki Kakegawa';
 export const AUTHOR_EMAIL = 'yuki@oremdata.com';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/yukikakegawa/';
 export const GITHUB_URL = 'https://github.com/StuffbyYuki';
-export const OREM_URL = 'https://www.oremdata.com/';
+export const OREM_URL = 'https://oremdata.com/';
+export const PERSONAL_URL = 'https://yukikakegawa.me/';
 
 /** Homepage (and paginated archive) page size */
 export const POSTS_PER_PAGE = 12;

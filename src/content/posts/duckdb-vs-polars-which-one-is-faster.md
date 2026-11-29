@@ -49,7 +49,6 @@ The following is the source code for each query:
 * Reading a CSV file – DuckDB (read_csv_duckdb.py)
 
 ```python
-
 import duckdb
 
 def read_csv_duckdb(file_path):
@@ -65,7 +64,6 @@ if __name__ == '__main__':
 * Reading a CSV file – Polars (read_csv_polars.py)
 
 ```python
-
 import polars as pl
 
 def read_csv_polars(file_path):
@@ -79,7 +77,6 @@ if __name__ == '__main__':
 * Simple aggregations (sum, mean, min, max) – DuckDB (agg_duckdb.py)
 
 ```python
-
 import duckdb
 
 def agg_duckdb(file_path):
@@ -101,7 +98,6 @@ if __name__ == '__main__':
 * Simple aggregations (sum, mean, min, max) – Polars (agg_polars.py)
 
 ```python
-
 import polars as pl 
 
 def agg_polars(file_path):
@@ -124,7 +120,6 @@ if __name__ == '__main__':
 * Groupby aggregations – DuckDB (groupby_agg_duckdb.py)
 
 ```python
-
 import duckdb
 
 def groupby_agg_duckdb(file_path):
@@ -151,7 +146,6 @@ if __name__ == '__main__':
 * Groupby aggregations – Polars (grouopby_agg_polars.py)
 
 ```python
-
 import polars as pl 
 
 def groupby_agg_polars(file_path):
@@ -175,7 +169,6 @@ if __name__ == '__main__':
 * Window functions – DuckDB (window_func_duckdb.py)
 
 ```python
-
 import duckdb
 
 def window_func_duckdb(file_path):
@@ -195,7 +188,6 @@ if __name__ == '__main__':
 * Window functions – Polars (window_func_polars.py)
 
 ```python
-
 import polars as pl 
 
 def window_func_polars(file_path):
@@ -216,7 +208,6 @@ if __name__ == '__main__':
 * Joins – DuckDB (join_duckdb.py)
 
 ```python
-
 import duckdb
 
 def join_duckdb(file_path):
@@ -257,7 +248,6 @@ if __name__ == '__main__':
 * Joins – Polars (join_polars.py)
 
 ```python
-
 import polars as pl
 
 def join_polars(file_path):
@@ -315,7 +305,6 @@ Here are the step-by-step instructions for how to reproduce the benchmark on you
 3\. Make sure you’re in the virtual environment. 
 
 ```bash
-
 $ python -m venv env 
 $ source env/bin/activate
 ``` 
@@ -323,28 +312,24 @@ $ source env/bin/activate
 4\. Install dependencies.
 
 ```bash
-
 $ pip install -r requirements.txt
 ``` 
 
 Or
 
 ```bash
-
 $ pip install duckdb polars pyarrow pytest seaborn
 ``` 
 
 5\. Run the benchmark.
 
 ```bash
-
 $ python duckdb_vs_polars
 ``` 
 
 Optional: Run the following command in the terminal to run unit tests. 
 
 ```bash
-
 $ pytest
 ``` 
 

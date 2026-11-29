@@ -1,15 +1,14 @@
 :root {
-	--accent: #0f6e56;
-	--accent-hover: #0b5542;
-	--accent-soft: #d8f3e7;
-	--ink: #1a1f1c;
-	--ink-muted: #5c6b63;
-	--paper: #f7f4ef;
-	--paper-deep: #efe9df;
+	--accent: #0e7490;
+	--accent-hover: #0b5c73;
+	--accent-soft: #e6f2f5;
+	--ink: #161616;
+	--ink-muted: #666;
+	--paper: #fafaf8;
+	--paper-deep: #f1efea;
 	--surface: #ffffff;
-	--border: #ddd5c8;
-	--code-bg: #f0ebe3;
-	--shadow: 0 1px 2px rgba(26, 31, 28, 0.06), 0 12px 32px rgba(26, 31, 28, 0.06);
+	--border: #e3e1dc;
+	--code-bg: #f1efea;
 	--measure: 42rem;
 }
 
@@ -30,11 +29,7 @@ body {
 	font-size: 1.125rem;
 	line-height: 1.7;
 	color: var(--ink);
-	background:
-		radial-gradient(1200px 500px at 10% -10%, rgba(15, 110, 86, 0.08), transparent 60%),
-		radial-gradient(900px 400px at 100% 0%, rgba(196, 149, 90, 0.12), transparent 50%),
-		linear-gradient(180deg, var(--paper) 0%, #fbfaf7 40%, var(--paper-deep) 100%);
-	background-attachment: fixed;
+	background: var(--paper);
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	min-height: 100vh;
@@ -61,16 +56,17 @@ h3,
 h4,
 h5,
 h6 {
-	font-family: var(--font-display), Georgia, serif;
-	font-weight: 700;
-	line-height: 1.2;
+	font-family: var(--font-body), system-ui, sans-serif;
+	font-weight: 500;
+	line-height: 1.25;
 	color: var(--ink);
 	margin: 0 0 0.6rem;
 }
 
 h1 {
-	font-size: clamp(2.2rem, 5vw, 3.4rem);
-	letter-spacing: -0.02em;
+	font-size: clamp(2.2rem, 5vw, 3.2rem);
+	font-weight: 400;
+	letter-spacing: -0.015em;
 }
 
 h2 {
@@ -92,9 +88,8 @@ main {
 }
 
 .site-brand {
-	font-family: var(--font-display), Georgia, serif;
-	font-weight: 700;
-	letter-spacing: -0.02em;
+	font-family: var(--font-body), system-ui, sans-serif;
+	font-weight: 600;
 }
 
 code,
@@ -106,16 +101,16 @@ pre {
 code {
 	background: var(--code-bg);
 	padding: 0.15em 0.4em;
-	border-radius: 4px;
+	border-radius: 2px;
 }
 
 pre {
-	background: #1e2421;
-	color: #f4f1ea;
+	background: var(--surface);
+	color: var(--ink);
 	padding: 1.25rem 1.4rem;
-	border-radius: 10px;
+	border: 1px solid var(--border);
+	border-radius: 2px;
 	overflow-x: auto;
-	box-shadow: var(--shadow);
 	margin: 0 0 1.5rem;
 }
 
@@ -141,10 +136,8 @@ hr {
 }
 
 .prose img {
-	border-radius: 8px;
 	display: block;
 	margin: 1.5rem auto;
-	box-shadow: var(--shadow);
 }
 
 .prose p {
@@ -208,14 +201,14 @@ hr {
 	justify-content: center;
 	gap: 0.4rem;
 	padding: 0.7rem 1.2rem;
-	border-radius: 999px;
+	border-radius: 2px;
 	border: 1px solid transparent;
 	font-family: var(--font-body), system-ui, sans-serif;
 	font-weight: 600;
 	font-size: 0.95rem;
 	text-decoration: none;
 	cursor: pointer;
-	transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+	transition: background 0.2s ease, color 0.2s ease;
 }
 
 .btn-primary {
@@ -226,7 +219,6 @@ hr {
 .btn-primary:hover {
 	background: var(--accent-hover);
 	color: #fff;
-	transform: translateY(-1px);
 }
 
 .btn-ghost {
