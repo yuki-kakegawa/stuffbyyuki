@@ -18,7 +18,7 @@ Polars allows this type of aggregation just like other dataframe libraries.
 
 I’ll be demonstrating how to do this by using [a pokemon dataset](https://gist.githubusercontent.com/ritchie46/cac6b337ea52281aa23c049250a4ff03/raw/89a957ff3919d90e6ef2d34235e6bf22304f3366/pokemon.csv). This dataset is also used in Polars documentation. 
 
-You can find the full code in my [GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/agg_over_cols). 
+You can find the full code in my [GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/agg_over_cols). 
 
 ## Aggregate Over Multiple Columns in Polars
 

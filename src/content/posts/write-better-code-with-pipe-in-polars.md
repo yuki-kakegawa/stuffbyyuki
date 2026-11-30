@@ -11,7 +11,7 @@ Have you encountered situations where you’re applying so many transformation o
 
 In this post, I’ll introduce a Polars functionality, pipe(), that helps make your code concise or less cluttered. 
 
-I’m using [this dataset](https://drive.google.com/file/d/1e_1Y9t-33kaSek8qWUpByP2XE9TyDMbr/view) from [prepping data](https://preppindata.blogspot.com/2023/05/2023-week-18-nut-house-revenue-analysis.html). My code is available in my [GitHub repo](https://github.com/StuffbyYuki/Prepping-Data/tree/main/2023/w18).
+I’m using [this dataset](https://drive.google.com/file/d/1e_1Y9t-33kaSek8qWUpByP2XE9TyDMbr/view) from [prepping data](https://preppindata.blogspot.com/2023/05/2023-week-18-nut-house-revenue-analysis.html). My code is available in my [GitHub repo](https://github.com/yuki-kakegawa/Prepping-Data/tree/main/2023/w18).
 
 ## What is Pipe() in Polars
 

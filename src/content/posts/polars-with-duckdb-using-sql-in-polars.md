@@ -24,7 +24,7 @@ In fact, there is a method [read_sql()](https://pola-rs.github.io/polars/py-pola
 
 I researched ways to use SQL in Polars and I found that you can use DuckDB to use SQL and convert back and force between Polars dataframe and Apache Arrow format, with which you can write a query in DuckDB. It’s already introduced in [this DuckDB documentation](https://duckdb.org/docs/guides/python/polars.html), but I’ll reiterate how it can be done in this post. **_EDIT: That DuckDB documentation has been updated and now it explains how to use SQL with DuckDB directly on Polars dataframe. Go to the section called “Use SQL with DuckDB Directly on Polars DataFrame” towards the end of this post._**
 
-If you’re following along, you can get the data and source code from [this github repo.](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/blob/main/polars_with_duckdb/sql_in_polars.py) Please make sure you install duckdb and polars Python libraries before you move on. 
+If you’re following along, you can get the data and source code from [this github repo.](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/blob/main/polars_with_duckdb/sql_in_polars.py) Please make sure you install duckdb and polars Python libraries before you move on. 
 
 First you need to read in your data. Check out [another blog post](/read-csv-files-with-polars-in-python/) on how to read csv files in Polars if you’d like. After doing so, you need to convert it to Apache Arrow format. This is done by using .to_arrow() method available in Polars. 
 
@@ -252,4 +252,4 @@ What you need to do is basically
 
 I hope you can see how DuckDB and Polars work together. It’s fairly easy to go back and forth between the two. Both of these technologies are useful in themselves, and they become even more powerful when you know how to use them together. 
 
-Source code: [Github repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/blob/main/polars_with_duckdb/sql_in_polars.py)
+Source code: [Github repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/blob/main/polars_with_duckdb/sql_in_polars.py)

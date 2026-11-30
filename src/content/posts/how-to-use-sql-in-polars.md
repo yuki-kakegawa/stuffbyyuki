@@ -16,7 +16,7 @@ I’ll be demonstrating the latter in this blog post. Please refer to [this post
 
 I myself didn’t know you could run SQL directly in Polars without relying on other libraries until one of my fellow LinkedIn connections, Luca introduced it in [his post](https://www.linkedin.com/posts/lucazanna_data-python-sql-activity-7033560005182148611-5pKp/?utm_source=share&utm_medium=member_desktop).
 
-If you follow along, here’s [the link to my Github repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/sql_in_polars).
+If you follow along, here’s [the link to my Github repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/sql_in_polars).
 
 ## Use SQL in Polars
 
@@ -64,7 +64,7 @@ shape: (1, 4)
 
 Using SQL directly in Polars is pretty simple in that you just need to know a few lines of specific Polars code. Many people working in data are familiar with SQL. The ability to use SQL in Polars helps unlock the performance of Polars to those who otherwise cannot. 
 
-[Github repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/sql_in_polars)
+[Github repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/sql_in_polars)
 
 ## References
 

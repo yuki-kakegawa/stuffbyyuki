@@ -169,7 +169,7 @@ Delta lake table output:
 
 As you can see, all the insert, update, and deletion were successful. 
 
-See the code in [my GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/merge_delta_lake_tables). 
+See the code in [my GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/merge_delta_lake_tables). 
 
 ## Limitation
 

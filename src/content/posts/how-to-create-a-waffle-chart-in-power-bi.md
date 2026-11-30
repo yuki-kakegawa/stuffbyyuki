@@ -56,7 +56,7 @@ But other than that, no further modifications are needed!
 
 Here’s the final version of my visualization:
 
-Power BI file you can download: [my github repo](https://github.com/StuffbyYuki/PowerBI-Workout-Wednesday/tree/main/2021/week48)
+Power BI file you can download: [my github repo](https://github.com/yuki-kakegawa/PowerBI-Workout-Wednesday/tree/main/2021/week48)
 
 ## Conclusion
 

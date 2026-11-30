@@ -95,4 +95,4 @@ And Pyvis even allows us to move each node around! This is something NetworkX pa
 
 I very much enjoyed exploring and playing around these network visualization packages in Python. Although I pretty much picked up example code from their documentation pages and adjusted some parts for my needs, it took me a few hours putting everything together. But it definitely was worth the time! I look forward to building more interesting projects on network analysis/visualization and graph theory 🙂
 
-[Source code on Github](https://github.com/StuffbyYuki/Python-DataViz/tree/main/network-graph)
+[Source code on Github](https://github.com/yuki-kakegawa/Python-DataViz/tree/main/network-graph)

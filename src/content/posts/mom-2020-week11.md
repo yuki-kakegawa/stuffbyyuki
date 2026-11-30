@@ -37,4 +37,4 @@ DAX Table 2 = SUMMARIZE (
 
 DAX is really flexible in that you can adjust it depending on how you need to show your data. The more you work with DAX, the better you understand how it works in each case!
 
-[Data Source](https://data.world/jbaucke/super-store-data-model) | [Source Code](https://github.com/StuffbyYuki/PowerBI-Workout-Wednesday/tree/main/2021/week20)
+[Data Source](https://data.world/jbaucke/super-store-data-model) | [Source Code](https://github.com/yuki-kakegawa/PowerBI-Workout-Wednesday/tree/main/2021/week20)

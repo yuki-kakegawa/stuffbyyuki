@@ -9,7 +9,7 @@ draft: false
 ---
 Have you ever need to calculate the percent of total for your data? I bet you’ve encountered situations like that many times. It’s a common analysis, that if you know how to do, would benefit you as a data professional. 
 
-In this blog post, I’ll demonstrate how to do that in Polars. Here’s the link to the [GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/percent_of_total). 
+In this blog post, I’ll demonstrate how to do that in Polars. Here’s the link to the [GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/percent_of_total). 
 
 ## Calculate Percent of Total in Polars
 
@@ -110,7 +110,7 @@ shape: (7, 3)
 
 There are ways to calculate percent of total in Polars as well as in other tools. I hope this post gives an idea of how you can do that and apply it in other analytics use cases using Polars. 
 
-[GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/percent_of_total)
+[GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/percent_of_total)
 
 ## References
 

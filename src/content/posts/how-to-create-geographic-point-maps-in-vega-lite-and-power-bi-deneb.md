@@ -269,4 +269,4 @@ And here’s the Deneb template which you can just import into your deneb visual
 
 Hope this post helps you get started on map visualizations in Vega-Lite and/or Deneb in Power BI!
 
-You can find the resources in [this github repo](https://github.com/StuffbyYuki/30Day-Map-Challenge-Vega-Lite/tree/main/Geo%20Point%20Map).
+You can find the resources in [this github repo](https://github.com/yuki-kakegawa/30Day-Map-Challenge-Vega-Lite/tree/main/Geo%20Point%20Map).

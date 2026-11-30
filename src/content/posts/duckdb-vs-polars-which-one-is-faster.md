@@ -24,7 +24,7 @@ At least several benchmarks are already done comparing DuckDB and Polars, but if
 
 If there are other benchmarks out there, what’s unique about this benchmark? This benchmark uses a dataset that’s not too crazy and probably about the size you may work with in your day-to-day work. And I came up with simple and not too complex of queries. More importantly, I’m doing this benchmarking for my own sake!
 
-You can find the source code used for the benchmark in [this GitHub repo](https://github.com/StuffbyYuki/DuckDB-vs-Polars). 
+You can find the source code used for the benchmark in [this GitHub repo](https://github.com/yuki-kakegawa/DuckDB-vs-Polars). 
 
 ## Setup
 

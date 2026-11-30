@@ -37,4 +37,4 @@ IF ( [% Difference from National Median Sale Price] < 0, "#E6E6E6", "#08519C" )
 
 Designing visuals and creating DAX measures are the funnest part of the job 😎
 
-[Data Source](http://www.workout-wednesday.com/pbi-2021-w21/) | [Source Code](https://github.com/StuffbyYuki/PowerBI-Workout-Wednesday/tree/main/2021/week21)
+[Data Source](http://www.workout-wednesday.com/pbi-2021-w21/) | [Source Code](https://github.com/yuki-kakegawa/PowerBI-Workout-Wednesday/tree/main/2021/week21)

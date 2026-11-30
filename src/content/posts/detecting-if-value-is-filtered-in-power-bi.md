@@ -36,4 +36,4 @@ SWITCH( TRUE(),
 )
 ``` 
 
-[Data Source](http://www.workout-wednesday.com/pbi-2021-w18/) | [Source Code](https://github.com/StuffbyYuki/PowerBI-Workout-Wednesday/tree/main/2021/week18)
+[Data Source](http://www.workout-wednesday.com/pbi-2021-w18/) | [Source Code](https://github.com/yuki-kakegawa/PowerBI-Workout-Wednesday/tree/main/2021/week18)

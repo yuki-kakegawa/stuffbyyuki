@@ -43,4 +43,4 @@ This is your own custom exception!
 """
 ``` 
 
-That’s it! Now you learned how to create a custom exception in Python. You can copy code from this [github repo](https://github.com/StuffbyYuki/Python-Tips/tree/main/custom_exceptions).
+That’s it! Now you learned how to create a custom exception in Python. You can copy code from this [github repo](https://github.com/yuki-kakegawa/Python-Tips/tree/main/custom_exceptions).

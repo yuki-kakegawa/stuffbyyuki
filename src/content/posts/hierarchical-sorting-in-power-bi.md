@@ -32,4 +32,4 @@ And you get…
 
 We got it sorted as we wanted! Hope this post will help somebody in some way 😀
 
-Download file here: [Link](https://github.com/StuffbyYuki/Yuki-s-Tech-Blog-Resources/tree/master/Hierarchical%20Sorting)
+Download file here: [Link](https://github.com/yuki-kakegawa/Yuki-s-Tech-Blog-Resources/tree/master/Hierarchical%20Sorting)

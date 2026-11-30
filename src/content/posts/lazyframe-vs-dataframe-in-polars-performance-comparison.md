@@ -48,7 +48,7 @@ It contains 30,904,072 rows and 18 columns. The size of the dataset is 3GB. Not 
 
 ### Code
 
-I created 4 functions for transformations to test, and a few other utility functions. You can find the full code in [my GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/lazyframe_vs_dataframe).
+I created 4 functions for transformations to test, and a few other utility functions. You can find the full code in [my GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/lazyframe_vs_dataframe).
 
 ```python
 def select_n_filter_columns(df):
@@ -139,4 +139,4 @@ Lastly, I didn’t check anything for the load on memory & CPU. There may or may
 
 Hope this blog post gives you an idea of what LazyFrame is in Polars and its performance gain compared to DataFrame. Polars is already fast without LazyFrame, but it’s faster when you use LazyFrame. Maybe I try using a bigger dataset next time to see what difference we can observe. 
 
-[GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/lazyframe_vs_dataframe)
+[GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/lazyframe_vs_dataframe)

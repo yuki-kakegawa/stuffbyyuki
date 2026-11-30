@@ -22,4 +22,4 @@ I’d probably prefer using .apply() in most cases since it covers both Series a
 
 Anyways, this was just a little introduction to .apply(), .applymap(), and .map() 🙂 Hope this helps! 
 
-[Source code in my Github repo](https://github.com/StuffbyYuki/Prepping-Data/tree/main/2021/1)
+[Source code in my Github repo](https://github.com/yuki-kakegawa/Prepping-Data/tree/main/2021/1)

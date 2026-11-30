@@ -40,4 +40,4 @@ Since [Min Val] and [Max Val] are not taking into account of the filter context 
 
 You might’ve assumed you’d create and use only one measure for highlighting purposes, but the solution I came up with was to use 2 measures for a line chart; one showing a normal trend, the other gets turned on only when the value is minimum or maximum. There may be other ways to accomplish the same, so please let me know if you find a better way! 
 
-[Data Source](http://www.workout-wednesday.com/pbi-2021-w17-2/) | [Source Code](https://github.com/StuffbyYuki/PowerBI-Workout-Wednesday/tree/main/2021/week19)
+[Data Source](http://www.workout-wednesday.com/pbi-2021-w17-2/) | [Source Code](https://github.com/yuki-kakegawa/PowerBI-Workout-Wednesday/tree/main/2021/week19)

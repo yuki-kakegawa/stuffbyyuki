@@ -9,7 +9,7 @@ draft: false
 ---
 One of the most common patterns in data is the need for conditional logic or if-else statements. You may want to assign a specific value when a certain condition is met. This is easily done in Pandas, using [numpy.where()](https://numpy.org/doc/stable/reference/generated/numpy.where.html) or [pandas.where()](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.where.html). But how about Polars? The short answer is yes, you can do the same in Polars. You’d use [polars.when()](https://pola-rs.github.io/polars/py-polars/html/reference/expressions/api/polars.when.html).
 
-You can find my Python script used in this post in my [GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/conditional_logic).
+You can find my Python script used in this post in my [GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/conditional_logic).
 
 ## Implement Conditional Logic in Polars
 
@@ -80,7 +80,7 @@ shape: (5, 2)
 
 Your code can be a little lengthy when using polars.when(), but it’s much more readable than pandas.where() in my opinion as polars.when() is more descriptive and easy to read the coder’s intention. 
 
-[GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/conditional_logic)
+[GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/conditional_logic)
 
 ## Reference
 

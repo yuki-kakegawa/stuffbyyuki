@@ -15,7 +15,7 @@ One of the features in DuckDB is its integration with other data libraries such 
 
 In this post, I’ll walk you through how to work with pandas, polars, and pyarrow in DuckDB.
 
-You can find the full code in my [GitHub repo](https://github.com/StuffbyYuki/DuckDB-Tips-and-Tricks/tree/main/duckdb_on_df_pl_arrow). 
+You can find the full code in my [GitHub repo](https://github.com/yuki-kakegawa/DuckDB-Tips-and-Tricks/tree/main/duckdb_on_df_pl_arrow). 
 
 ## DuckDB with Polars
 

@@ -55,4 +55,4 @@ With this public API, the process of pulling data is very straight forward, but 
 
 ## Conclusion
 
-That’s all I had for this post. Hope this helps you get started in working with APIs! [Link to the code in Github](https://github.com/StuffbyYuki/Python-Tips/blob/main/pull_data_from_api/get_request.py)
+That’s all I had for this post. Hope this helps you get started in working with APIs! [Link to the code in Github](https://github.com/yuki-kakegawa/Python-Tips/blob/main/pull_data_from_api/get_request.py)

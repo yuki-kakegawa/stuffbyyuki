@@ -118,4 +118,4 @@ naive plan: (run LazyFrame.describe_optimized_plan() to see the optimized plan)
 '''
 ``` 
 
-Source code: [Github repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/read_csv)
+Source code: [Github repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/read_csv)

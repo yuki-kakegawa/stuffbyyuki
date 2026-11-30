@@ -50,4 +50,4 @@ Now that the date column is expanded vertically, you can change its date type fr
 
 Done! You can go ahead and remove other columns as needed. We’ve successfully filled dates between StartDate and EndDate. M language comes in handy for data transformation and manipulation.
 
-Feel free to download files here: [Fill Dates Between Dates](https://github.com/StuffbyYuki/Yuki-s-Tech-Blog-Resources/tree/master/Fill%20Dates%20Between%20Dates%20in%20MDX)
+Feel free to download files here: [Fill Dates Between Dates](https://github.com/yuki-kakegawa/Yuki-s-Tech-Blog-Resources/tree/master/Fill%20Dates%20Between%20Dates%20in%20MDX)

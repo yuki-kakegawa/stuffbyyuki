@@ -15,7 +15,7 @@ Checking and filling missing values is an important piece in data science and an
 
 Polars has built-in methods and expressions to work with missing values as well. This post covers ways to check missing values as well as ways how you can fill missing values.
 
-All of my code is available in my [GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/missing_values).
+All of my code is available in my [GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/missing_values).
 
 ## Null vs NaN
 
@@ -292,7 +292,7 @@ shape: (5, 2)
 
 I hope this blog post helps you learn how to work with and fill missing values in Polars. Knowing how to handle missing values is beneficial as a data analytics/science professional. 
 
-[GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/missing_values)
+[GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/missing_values)
 
 ## References
 

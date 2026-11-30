@@ -15,7 +15,7 @@ You’ll need to use a custom visual to create a hex map as there is no default 
 
 ## Creating a Hex Map with Synoptic Panel Custom Visual
 
-The Power BI report I created is for [Workout-Wednesday 2022 Week4](https://www.workout-wednesday.com/pbi-2022-w04/). The dataset is [this one](https://data.world/nerdywithdata/2019-census-state-to-state-migration) found on data.world. There is some data transformations required, so if you’d like to do this from scratch, please refer the link I mentioned explaining the solution. Otherwise, you can download my Power BI report [here](https://github.com/StuffbyYuki/PowerBI-Workout-Wednesday/tree/main/2022/week4) with the data already transformed. You can create a new report page to follow along. 
+The Power BI report I created is for [Workout-Wednesday 2022 Week4](https://www.workout-wednesday.com/pbi-2022-w04/). The dataset is [this one](https://data.world/nerdywithdata/2019-census-state-to-state-migration) found on data.world. There is some data transformations required, so if you’d like to do this from scratch, please refer the link I mentioned explaining the solution. Otherwise, you can download my Power BI report [here](https://github.com/yuki-kakegawa/PowerBI-Workout-Wednesday/tree/main/2022/week4) with the data already transformed. You can create a new report page to follow along. 
 
 ### Download Synoptic Panel Visual
 
@@ -66,4 +66,4 @@ The conditional formatting looks like this:
 
 And that’s it. Now you should have a hex map visual like in the following report:
 
-[Github repo](https://github.com/StuffbyYuki/PowerBI-Workout-Wednesday/tree/main/2022/week4)
+[Github repo](https://github.com/yuki-kakegawa/PowerBI-Workout-Wednesday/tree/main/2022/week4)

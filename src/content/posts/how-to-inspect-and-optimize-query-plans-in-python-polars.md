@@ -15,7 +15,7 @@ Photo by [Joanna](https://unsplash.com/@joannakosinska) on Unsplash
 
 One advantage Polars brings is its ability to evaluate queries lazily (lazy mode) instead of executing code immediately (eager mode). This allows the Polars engine to apply optimizations to your query. Polars uses dataframes for eager evaluation and lazyframes for lazy evaluation.
 
-In this post, we’ll cover how to inspect and optimize query plans in Python Polars. You can find the code in [this GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/inspect_query_plans). 
+In this post, we’ll cover how to inspect and optimize query plans in Python Polars. You can find the code in [this GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/inspect_query_plans). 
 
 ## Inspect Query Plans
 

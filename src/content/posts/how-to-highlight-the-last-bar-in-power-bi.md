@@ -19,7 +19,7 @@ I personally like that approach, but thought that maybe other people don’t kno
 
 The first approach that many developers think of is to assign color for each bar in a bar chart. But that’s very tedious and not fun! My approach is to create a DAX code and assign that measure in to the color for the bar chart, so that it’s dynamic. So there won’t be any need to assign the color one by one!
 
-I’m using the sample financial dataset, and if you wanna follow along, you can download the Power BI file here: [Github](https://github.com/StuffbyYuki/Stuff-by-Yuki-Blog-Resources/tree/master/Highlight%20Last%20Bar)
+I’m using the sample financial dataset, and if you wanna follow along, you can download the Power BI file here: [Github](https://github.com/yuki-kakegawa/Stuff-by-Yuki-Blog-Resources/tree/master/Highlight%20Last%20Bar)
 
 Here’s the DAX code I created:
 

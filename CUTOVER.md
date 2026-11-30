@@ -25,18 +25,17 @@ the nameservers point to Cloudflare.
 
 ## 1. Put the code on GitHub
 
-The name `StuffbyYuki/stuffbyyuki` is taken by your GitHub profile repo, so the blog uses
-`StuffbyYuki/stuffbyyuki.com`. It must be **public** for comments (Giscus) to work.
+The repo is `yuki-kakegawa/stuffbyyuki`. It must be **public** for comments (Giscus) to work.
 
 ```bash
 cd ~/stuffbyyuki
 git checkout main && git merge restyle
-gh repo create StuffbyYuki/stuffbyyuki.com --public --source . --push
+gh repo create yuki-kakegawa/stuffbyyuki --public --source . --push
 ```
 
 ## 2. Create the Worker
 
-1. Cloudflare → **Workers & Pages** → **Create** → **Import a repository** → pick `stuffbyyuki.com`.
+1. Cloudflare → **Workers & Pages** → **Create** → **Import a repository** → pick `stuffbyyuki`.
 2. Project name: `stuffbyyuki`. Build command: `npm run build`. Keep the suggested deploy command.
 3. Under build variables, add `NODE_VERSION` = `22`.
 4. Deploy, then open `https://stuffbyyuki.yuki-e90.workers.dev` and click around: home, a post,
@@ -90,7 +89,7 @@ If your browser still shows WordPress, it's a stale DNS cache:
 - **Google Search Console**: submit `https://stuffbyyuki.com/sitemap-index.xml`, then check for
   404s over the next week. Add any old URLs that should redirect to `public/_redirects`.
 - **Comments**: repo Settings → General → Features → turn on **Discussions**. At
-  https://giscus.app, enter `StuffbyYuki/stuffbyyuki.com`, pick the **Announcements** category,
+  https://giscus.app, enter `yuki-kakegawa/stuffbyyuki`, pick the **Announcements** category,
   and copy `data-repo-id` and `data-category-id`. In the Worker's build variables, add
   `PUBLIC_GISCUS_REPO_ID` and `PUBLIC_GISCUS_CATEGORY_ID`, then redeploy.
 - **Retire WordPress** after a week or two of everything working: take a final export

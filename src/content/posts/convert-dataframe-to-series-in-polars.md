@@ -40,4 +40,4 @@ this_is_df = df.select('ID')
 print(type(this_is_df))
 ``` 
 
-Source code: [Github repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/convert_df_to_s)
+Source code: [Github repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/convert_df_to_s)

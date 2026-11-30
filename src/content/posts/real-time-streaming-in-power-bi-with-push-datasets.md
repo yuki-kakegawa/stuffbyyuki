@@ -44,7 +44,7 @@ To do real-time streaming with a push dataset, you’d first need to set it up i
 
 ![](/images/posts/real-time-streaming-in-power-bi-with-push-datasets/image-4.png)
 
-6\. Now we’re ready to set up a Python script in your machine. Git clone or just copy over these resources off of this [github repo](https://github.com/StuffbyYuki/Push-Dataset-in-Power-BI). It’s a script that gets CPU/RAM information every second and send it to your push dataset until you kill/stop the program. 
+6\. Now we’re ready to set up a Python script in your machine. Git clone or just copy over these resources off of this [github repo](https://github.com/yuki-kakegawa/Push-Dataset-in-Power-BI). It’s a script that gets CPU/RAM information every second and send it to your push dataset until you kill/stop the program. 
 
 7\. After you make sure the script is working, switch over to Power BI service again. Now you click on “Dashboard” after clicking on “+ New” button. 
 
@@ -78,7 +78,7 @@ _*****I changed the time window to 1 min*****_
 
 ![](/images/posts/real-time-streaming-in-power-bi-with-push-datasets/image-12.png) ![](/images/posts/real-time-streaming-in-power-bi-with-push-datasets/image-13.png)
 
-14\. Now we got everything set up for a streaming dashboard, we’ll go ahead and run the [Python script](https://github.com/StuffbyYuki/Push-Dataset-in-Power-BI/blob/main/script.py). You make sure your script is running, switch back over to your dashboard you just created. 
+14\. Now we got everything set up for a streaming dashboard, we’ll go ahead and run the [Python script](https://github.com/yuki-kakegawa/Push-Dataset-in-Power-BI/blob/main/script.py). You make sure your script is running, switch back over to your dashboard you just created. 
 
 ![](/images/posts/real-time-streaming-in-power-bi-with-push-datasets/image-15.png)
 

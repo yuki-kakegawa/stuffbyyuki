@@ -51,6 +51,6 @@ SWITCH( TRUE(),
 
 The mechanics of how these work is for another post 😀
 
-Files used for the project: [Github](https://github.com/StuffbyYuki/PowerBI-MakeoverMonday/tree/master/2021/week24)
+Files used for the project: [Github](https://github.com/yuki-kakegawa/PowerBI-MakeoverMonday/tree/master/2021/week24)
 
 Here is an interactive version of the dashboard:

@@ -15,7 +15,7 @@ How do you work with Amazon S3 in Polars? Amazon S3 bucket is one of the most co
 
 In this post, I’ll walk you through reading from and writing to S3 bucket in Polars, specifically csv and parquet files. 
 
-You can see my full code in my [GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/s3).
+You can see my full code in my [GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/s3).
 
 ## Read from S3 in Polars
 
@@ -96,7 +96,7 @@ with fs.open(f'{BUCKET_NAME}/direction.parquet', mode='wb') as f:
 
 I hope this post gives you an idea of how you can work with files in S3 bucket. Please reach out if you know better ways or more efficient ways to read from and write to S3 in Polars! 
 
-[GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/s3)
+[GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/s3)
 
 ## References
 

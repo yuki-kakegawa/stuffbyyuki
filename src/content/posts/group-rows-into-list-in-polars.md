@@ -12,7 +12,7 @@ I recently encountered a situation where I wanted to consolidate or group rows p
 
 There are probably multiple ways you can do it in Polars as well. One way I found is using [groupby()](https://pola-rs.github.io/polars/py-polars/html/reference/dataframe/api/polars.DataFrame.groupby.html). It’s easy and simple to implement. 
 
-The code I use for this post is found here: [GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/merge_rows_into_list)
+The code I use for this post is found here: [GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/merge_rows_into_list)
 
 ## How to Do it
 

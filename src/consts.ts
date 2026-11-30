@@ -6,7 +6,7 @@ export const SITE_URL = 'https://stuffbyyuki.com';
 export const AUTHOR_NAME = 'Yuki Kakegawa';
 export const AUTHOR_EMAIL = 'yuki@oremdata.com';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/yukikakegawa/';
-export const GITHUB_URL = 'https://github.com/StuffbyYuki';
+export const GITHUB_URL = 'https://github.com/yuki-kakegawa';
 export const OREM_URL = 'https://oremdata.com/';
 export const PERSONAL_URL = 'https://yukikakegawa.me/';
 export const BOOK_URL =
@@ -28,7 +28,7 @@ export const BREVO_FORM_URL =
  * Get values from https://giscus.app
  */
 export const GISCUS = {
-	repo: import.meta.env.PUBLIC_GISCUS_REPO ?? 'StuffbyYuki/stuffbyyuki.com',
+	repo: import.meta.env.PUBLIC_GISCUS_REPO ?? 'yuki-kakegawa/stuffbyyuki',
 	repoId: import.meta.env.PUBLIC_GISCUS_REPO_ID ?? '',
 	category: import.meta.env.PUBLIC_GISCUS_CATEGORY ?? 'Announcements',
 	categoryId: import.meta.env.PUBLIC_GISCUS_CATEGORY_ID ?? '',

@@ -105,4 +105,4 @@ And the output would be the following. “Avg Salary – Wrong” measure is jus
 
 Iterator functions such as SUMX() and AVERAGEX() are very useful. Once you understand how they work in conjunction with context transition, you’ll be able to do a lot more in DAX. And that’s one way to aggregate semi-additive measures. 
 
-The Power BI file I used is found in this [github repo](https://github.com/StuffbyYuki/Stuff-by-Yuki-Blog-Resources/tree/master/Semi-Additive%20Measures).
+The Power BI file I used is found in this [github repo](https://github.com/yuki-kakegawa/Stuff-by-Yuki-Blog-Resources/tree/master/Semi-Additive%20Measures).

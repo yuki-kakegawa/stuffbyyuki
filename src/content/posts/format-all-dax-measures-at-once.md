@@ -45,6 +45,6 @@ These alternatives essentially batch all the FormatDAX() function calls into one
 
 With C# scripting in Tabular Editor, you can easily format all your DAX measures at once. You can do a lot more stuff with C# scripting, and that can definitely something can separate you from other Power BI developers. 
 
-[Github repo](https://github.com/StuffbyYuki/TabularEditorScripts/tree/main/Format%20DAX)
+[Github repo](https://github.com/yuki-kakegawa/TabularEditorScripts/tree/main/Format%20DAX)
 
 [Tabular Editor documentatio](https://docs.tabulareditor.com/te2/FormatDax.html)[n](https://docs.tabulareditor.com/te2/FormatDax.html)

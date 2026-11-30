@@ -13,7 +13,7 @@ But did you know there is a way to add your own custom functionality/method to P
 
 You can basically “register” your custom functionality to Polars’ namespace ([expression](https://pola-rs.github.io/polars/py-polars/html/reference/api/polars.api.register_expr_namespace.html#polars.api.register_expr_namespace), [dataframe](https://pola-rs.github.io/polars/py-polars/html/reference/api/polars.api.register_dataframe_namespace.html#polars.api.register_dataframe_namespace), [lazyframe](https://pola-rs.github.io/polars/py-polars/html/reference/api/polars.api.register_lazyframe_namespace.html#polars.api.register_lazyframe_namespace), and [series](https://pola-rs.github.io/polars/py-polars/html/reference/api/polars.api.register_series_namespace.html#polars.api.register_series_namespace)). 
 
-If you want to follow along, here’s the link to the [Github repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/add_custom_functionality).
+If you want to follow along, here’s the link to the [Github repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/add_custom_functionality).
 
 ## 2 Ways to Extend the Polars API
 
@@ -125,7 +125,7 @@ You’re adding a custom method directly to the base class. The first approach i
 
 Being able to add your own custom functionality enriches Polars’ potential even more. Polars is trying to catch up to a framework like pandas in terms of the number operations or things you can do. Until then, we just create what we need if that doesn’t yet exist in Polars 🙂
 
-[Github repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/add_custom_functionality)
+[Github repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/add_custom_functionality)
 
 ## References
 

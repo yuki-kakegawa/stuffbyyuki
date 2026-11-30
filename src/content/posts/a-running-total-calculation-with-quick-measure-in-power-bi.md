@@ -46,4 +46,4 @@ Quick Measure is a great functionality that enables to create complex calculatio
 
 Here are some resources I used for the project:
 
-[Data Source](http://www.workout-wednesday.com/pbi-2021-w23/) | [Source Code](https://github.com/StuffbyYuki/PowerBI-Workout-Wednesday/tree/main/2021/week23)
+[Data Source](http://www.workout-wednesday.com/pbi-2021-w23/) | [Source Code](https://github.com/yuki-kakegawa/PowerBI-Workout-Wednesday/tree/main/2021/week23)

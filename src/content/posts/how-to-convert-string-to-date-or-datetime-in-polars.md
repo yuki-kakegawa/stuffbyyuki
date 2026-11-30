@@ -21,7 +21,7 @@ There are a few ways to convert string to date or datetime in Polars (precisely 
 
 I’m not going to cover “use_pyarrow” parameter option as it does the same thing as “try_parse_dates”. 
 
-All my code is available in my [GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/convert_str_to_date).
+All my code is available in my [GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/convert_str_to_date).
 
 ## Convert string to date
 
@@ -206,7 +206,7 @@ shape: (100, 1)
 
 Dealing with date or datetime values stored as string is a common problem we encounter. The good thing is that there are multiple ways to convert string to date or datetime in Polars. And that gives you enough flexibility to choose what to use depending on your specific case. 
 
-[GitHub repo](https://github.com/StuffbyYuki/Python-Polars-Tips-and-Tricks/tree/main/convert_str_to_date)
+[GitHub repo](https://github.com/yuki-kakegawa/Python-Polars-Tips-and-Tricks/tree/main/convert_str_to_date)
 
 ## References
 

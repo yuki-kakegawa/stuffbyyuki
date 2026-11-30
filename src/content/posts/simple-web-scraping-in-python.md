@@ -39,4 +39,4 @@ if __name__ == '__main__':
 
 Hope this is helpful in some way for those who are learning / using Python.
 
-[Source code in my Github repo](https://github.com/StuffbyYuki/Pandas-is-Awesome/blob/main/scrape_page.py)
+[Source code in my Github repo](https://github.com/yuki-kakegawa/Pandas-is-Awesome/blob/main/scrape_page.py)
