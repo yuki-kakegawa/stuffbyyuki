@@ -13,6 +13,8 @@ In this post, I’ll introduce two easy ways to create views in BigQuery directl
 
 1\. Create a query for your view & run the query
 
+![](/images/posts/how-to-create-views-in-bigquery/image.png)
+
 2\. Just click save as view
 
 ![](/images/posts/how-to-create-views-in-bigquery/image-1.png)

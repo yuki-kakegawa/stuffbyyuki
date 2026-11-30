@@ -13,6 +13,8 @@ Yes, you can do that for a report page! Though there isn’t a formal way of doi
 
 You first go to the report page that you want to copy and paste. 
 
+![](/images/posts/how-to-copy-and-paste-report-page-in-power-bi/image.png)
+
 Type Ctrl+A and then Ctrl+C to select and copy all the visuals built in the report. Make sure all the elements are selected.
 
 ![](/images/posts/how-to-copy-and-paste-report-page-in-power-bi/image-1.png)

@@ -11,6 +11,8 @@ draft: false
 
 There is a great example in [this Vega-Lite documentation page](https://vega.github.io/vega-lite/docs/point.html). In this web page, if you scroll down enough, you’ll see an example for a map visualization using latitude and longitude: 
 
+![](/images/posts/how-to-create-geographic-point-maps-in-vega-lite-and-power-bi-deneb/image.png)
+
 Click on “Open in Vega Editor”. It’ll open an editor with the code already built for you: 
 
 ![](/images/posts/how-to-create-geographic-point-maps-in-vega-lite-and-power-bi-deneb/image-1.png)

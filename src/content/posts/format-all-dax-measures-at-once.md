@@ -15,6 +15,8 @@ If you haven’t done any C# scripting in Tabular Editor, this can be a good int
 
 1\. You switch to another tab called “C# Script”:
 
+![](/images/posts/format-all-dax-measures-at-once/image.png)
+
 2\. Copy and paste the following C# code:
 
 ```clike

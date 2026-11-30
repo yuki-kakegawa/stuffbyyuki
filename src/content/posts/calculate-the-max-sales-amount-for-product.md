@@ -13,6 +13,8 @@ I use the Contoso data model. You can access it [dax.do](https://dax.do/) or [do
 
 The data model looks like this:
 
+![](/images/posts/calculate-the-max-sales-amount-for-product/image-2.png)
+
 ## Code
 
 ```bash
