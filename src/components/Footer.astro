@@ -6,7 +6,6 @@ import {
 	LINKEDIN_URL,
 	OREM_URL,
 	PERSONAL_URL,
-	SITE_TAGLINE,
 	SITE_TITLE,
 } from '../consts';
 
@@ -16,9 +15,6 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
 	<div class="inner">
 		<p class="brand">{SITE_TITLE}</p>
-		<p class="blurb">
-			{SITE_TAGLINE}
-		</p>
 		<div class="footer-links">
 			<a href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a>
 			<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -50,13 +46,7 @@ const year = new Date().getFullYear();
 	.brand {
 		font-size: 1.15rem;
 		font-weight: 600;
-		margin: 0 0 0.4rem;
-	}
-
-	.blurb {
-		color: var(--ink-muted);
 		margin: 0 0 1rem;
-		font-size: 0.95rem;
 	}
 
 	.footer-links {
