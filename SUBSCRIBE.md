@@ -15,7 +15,7 @@ The form URL is set in `src/consts.ts` as `BREVO_FORM_URL` (copied from the Word
 PUBLIC_BREVO_FORM_URL=https://fe6a5519.sibforms.com/serve/...
 ```
 
-On Cloudflare Pages, add the same env var if you use the override.
+On Cloudflare, add the same build variable if you use the override.
 
 ## Notes
 

@@ -28,7 +28,7 @@ export const BREVO_FORM_URL =
  * Get values from https://giscus.app
  */
 export const GISCUS = {
-	repo: import.meta.env.PUBLIC_GISCUS_REPO ?? 'StuffbyYuki/stuffbyyuki',
+	repo: import.meta.env.PUBLIC_GISCUS_REPO ?? 'StuffbyYuki/stuffbyyuki.com',
 	repoId: import.meta.env.PUBLIC_GISCUS_REPO_ID ?? '',
 	category: import.meta.env.PUBLIC_GISCUS_CATEGORY ?? 'Announcements',
 	categoryId: import.meta.env.PUBLIC_GISCUS_CATEGORY_ID ?? '',

@@ -1,62 +1,98 @@
-# Deployment / DNS cutover checklist for stuffbyyuki.com
-#
-# The site is ready to deploy. DNS cutover is manual (you control the domain registrar
-# and WordPress host). Follow these steps when you are ready to go live.
+# Moving stuffbyyuki.com to Cloudflare
 
-## 1. Push to GitHub
+Same setup as yukikakegawa.me and oremdata.com: the site runs as a Cloudflare **Worker**
+built from GitHub, DNS moves to Cloudflare, and the domain stays registered at Namecheap.
+
+What's different this time: stuffbyyuki.com has **live email records** (Zoho Mail and Brevo).
+They must be in Cloudflare before the nameservers switch, or email breaks.
+
+Current records at Namecheap (checked Nov 29, 2026):
+
+| Type  | Name               | Value                                            | Keep? |
+| ----- | ------------------ | ------------------------------------------------ | ----- |
+| A     | @                  | 63.250.43.134 and 63.250.43.135 (WordPress host) | Until step 6 |
+| CNAME | www                | stuffbyyuki.com                                  | Replaced in step 6 |
+| MX    | @                  | mx.zoho.com (10), mx2.zoho.com (20), mx3.zoho.com (10) | Yes |
+| TXT   | @                  | `v=spf1 include:zohomail.com ~all`               | Yes |
+| TXT   | @                  | `brevo-code:bd069c63d45e1650715198a8efd338b6`    | Yes |
+| TXT   | zmail._domainkey   | Zoho DKIM key (`v=DKIM1; k=rsa; p=…`)           | Yes |
+| TXT   | mail._domainkey    | Brevo DKIM key (`k=rsa;p=…`)                    | Yes |
+| TXT   | _dmarc             | `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com` | Yes |
+
+**Do not delete anything at Namecheap.** Last time, deleting records there before the
+nameserver switch took the site offline. Namecheap's records stop mattering on their own once
+the nameservers point to Cloudflare.
+
+## 1. Put the code on GitHub
+
+The name `StuffbyYuki/stuffbyyuki` is taken by your GitHub profile repo, so the blog uses
+`StuffbyYuki/stuffbyyuki.com`. It must be **public** for comments (Giscus) to work.
 
 ```bash
 cd ~/stuffbyyuki
-git remote add origin git@github.com:StuffbyYuki/stuffbyyuki.git   # create repo first
-git push -u origin main
+git checkout main && git merge restyle
+gh repo create StuffbyYuki/stuffbyyuki.com --public --source . --push
 ```
 
-Enable **Discussions** on the repo (Settings → General → Features → Discussions).
-Then open https://giscus.app, select the repo + Discussions category, and copy
-`repoId` / `categoryId` into Cloudflare Pages environment variables (or `.env`).
+## 2. Create the Worker
 
-## 2. Deploy on Cloudflare Pages (free)
+1. Cloudflare → **Workers & Pages** → **Create** → **Import a repository** → pick `stuffbyyuki.com`.
+2. Project name: `stuffbyyuki`. Build command: `npm run build`. Keep the suggested deploy command.
+3. Under build variables, add `NODE_VERSION` = `22`.
+4. Deploy, then open `https://stuffbyyuki.yuki-e90.workers.dev` and click around: home, a post,
+   Archive, About, Contact, and a subscribe test with your own email.
 
-1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git
-2. Select `StuffbyYuki/stuffbyyuki`
-3. Build settings:
-   - Framework preset: Astro
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Node version: `22` (or set env `NODE_VERSION=22`)
-4. Add environment variables (optional until accounts are ready):
-   - `PUBLIC_BREVO_FORM_URL` (optional — default already matches the live WP form)
-   - `PUBLIC_GISCUS_REPO` / `PUBLIC_GISCUS_REPO_ID` / `PUBLIC_GISCUS_CATEGORY` / `PUBLIC_GISCUS_CATEGORY_ID`
-5. Deploy and confirm the `*.pages.dev` preview URL looks correct
+## 3. Add the domain to Cloudflare
 
-## 3. Point stuffbyyuki.com at Cloudflare
+1. Cloudflare → **Add a domain** → `stuffbyyuki.com` → **Free** plan → let it scan records.
+2. Compare the scanned list against the table above. Add anything missing (most likely the
+   `_domainkey` TXT records). Copy full values from Namecheap → Advanced DNS.
+3. Set the two **A** records and **www** to **DNS only** (grey cloud) for now, so WordPress keeps
+   serving during the switch.
 
-1. In Cloudflare Pages → Custom domains → add `stuffbyyuki.com` and `www.stuffbyyuki.com`
-2. Either:
-   - Move DNS to Cloudflare nameservers (recommended), or
-   - At your current registrar, set CNAME/ALIAS records as Cloudflare instructs
-3. Wait for HTTPS to become Active
-4. Spot-check key URLs:
-   - https://stuffbyyuki.com/
-   - https://stuffbyyuki.com/duckdb-vs-polars-which-one-is-faster/
-   - https://stuffbyyuki.com/perspectives/
-   - https://stuffbyyuki.com/contact/
-   - https://stuffbyyuki.com/rss.xml
+## 4. Switch nameservers
 
-## 4. SEO after cutover
+Namecheap → Domain List → stuffbyyuki.com → **Nameservers** → **Custom DNS** → enter the two
+nameservers Cloudflare shows (probably `camilo.ns.cloudflare.com` and `sonia.ns.cloudflare.com`,
+same as your other domains). Wait for Cloudflare to say the domain is **Active**. That usually
+takes minutes, occasionally a few hours.
 
-1. Google Search Console → submit `https://stuffbyyuki.com/sitemap-index.xml`
-2. Monitor Coverage / 404s for a week (`public/_redirects` covers common WP paths)
+## 5. Check email before touching the website
 
-## 5. Retire WordPress (only after verifying)
+Send an email to your stuffbyyuki.com address from another account, and reply from Zoho.
+If either fails, compare Cloudflare's MX/TXT records with the table above.
 
-1. Keep a final Tools → Export (WXR) backup + media zip offline
-2. Cancel the WordPress hosting plan
-3. Keep the domain registration active (only ongoing cost)
+## 6. Swap WordPress for the new site
 
-## Local preview
+Do these back to back (the site is unreachable for about a minute in between):
 
-```bash
-npm install
-npm run dev
-```
+1. Cloudflare → stuffbyyuki.com → **DNS** → delete the two **A** records and the **www** CNAME.
+2. Workers & Pages → `stuffbyyuki` → **Settings** → **Domains & Routes** → **Add** →
+   **Custom domain** → `stuffbyyuki.com`.
+3. DNS → add **CNAME** `www` → `stuffbyyuki.com`, **Proxied** (orange cloud).
+4. **Rules** → **Redirect Rules** → template **Redirect from WWW to root** → deploy as is.
+5. **SSL/TLS** → **Edge Certificates** → turn on **Always Use HTTPS**.
+
+## 7. Verify
+
+- https://stuffbyyuki.com/ and a post, e.g. https://stuffbyyuki.com/duckdb-vs-polars-which-one-is-faster/
+- http://www.stuffbyyuki.com/ should land on https://stuffbyyuki.com/
+- Old WordPress links: https://stuffbyyuki.com/category/python/ → Data Engineering,
+  https://stuffbyyuki.com/feed/ → RSS
+- yukikakegawa.me's Writing section still shows blog posts after its next daily rebuild
+  (its feed URL `/feed/` now redirects to `/rss.xml`)
+
+If your browser still shows WordPress, it's a stale DNS cache:
+`sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`
+
+## 8. After launch
+
+- **Google Search Console**: submit `https://stuffbyyuki.com/sitemap-index.xml`, then check for
+  404s over the next week. Add any old URLs that should redirect to `public/_redirects`.
+- **Comments**: repo Settings → General → Features → turn on **Discussions**. At
+  https://giscus.app, enter `StuffbyYuki/stuffbyyuki.com`, pick the **Announcements** category,
+  and copy `data-repo-id` and `data-category-id`. In the Worker's build variables, add
+  `PUBLIC_GISCUS_REPO_ID` and `PUBLIC_GISCUS_CATEGORY_ID`, then redeploy.
+- **Retire WordPress** after a week or two of everything working: take a final export
+  (Tools → Export) and a media backup, then cancel the Namecheap **hosting** plan only. Keep the
+  domain registration, and keep Zoho Mail (it's separate from the hosting).
