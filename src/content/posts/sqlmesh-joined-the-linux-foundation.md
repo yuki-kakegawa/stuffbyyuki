@@ -1,6 +1,6 @@
 ---
 title: "SQLMesh Joined the Linux Foundation"
-description: "On March 25th, 2026, it was announced that Linux Foundation welcomed SQLMesh. This may have come as a surprise to many people, including me. As an active user of the OSS SQLMesh, this was surely great news. What does..."
+description: "On March 25th, 2026, it was announced that Linux Foundation welcomed SQLMesh. This may have come as a surprise to many people, including me. As an active user of the OSS SQLMesh, this was surely great news."
 pubDate: 2026-03-31
 category: "perspectives"
 tags: ["perspectives"]

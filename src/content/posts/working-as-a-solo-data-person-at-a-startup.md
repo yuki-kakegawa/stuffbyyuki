@@ -1,6 +1,6 @@
 ---
 title: "Working as a Solo Data Person at a Startup"
-description: "It’s been a few months since I started working at an early/growth stage SaaS startup as their first data hire. My title is Staff Data Engineer, but I’m also a data analyst, data wrangler, data strategist, etc. I’m wor..."
+description: "It’s been a few months since I started working at an early/growth stage SaaS startup as their first data hire. My title is Staff Data Engineer, but I’m also a data analyst, data wrangler, data strategist, etc."
 pubDate: 2026-02-16
 category: "perspectives"
 tags: ["perspectives"]
@@ -9,7 +9,7 @@ draft: false
 ---
 ![](/images/posts/working-as-a-solo-data-person-at-a-startup/tim-mossholder-MNuPX3WXLEk-unsplash.jpg)
 
-[Image source/credit](https://unsplash.com/@timmossholder)
+Photo on [Unsplash](https://unsplash.com/@timmossholder)
 
 It’s been a few months since I started working at an early/growth stage SaaS startup as their first data hire. My title is Staff Data Engineer, but I’m also a data analyst, data wrangler, data strategist, etc. I’m working on various data projects across departments in the company. I can probably say I’m a De Facto head of data, given what I actually do day-to-day. 
 

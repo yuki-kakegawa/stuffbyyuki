@@ -1,6 +1,6 @@
 ---
 title: "A Complete Guide to Git Integration in Power BI"
-description: "A game changing feature came out this year. It’s the native Git integration in Power BI. It’s the feature that so many Power BI professionals have been waiting for. Previously, we still had a solution for implementing..."
+description: "A game changing feature came out this year. It’s the native Git integration in Power BI. It’s the feature that so many Power BI professionals have been waiting for."
 pubDate: 2023-10-24
 category: "analytics"
 tags: ["power-bi"]

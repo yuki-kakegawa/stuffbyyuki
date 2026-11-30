@@ -1,6 +1,6 @@
 ---
 title: "How To Create Views in BigQuery"
-description: "In this post, I’ll introduce two easy ways to create views in BigQuery directly in Google Cloud console. Option 1 – Create and run your query. Then save it as view. 1. Create a query for your view & run the query 2. J..."
+description: "Two easy ways to create views in BigQuery, directly in the Google Cloud console."
 pubDate: 2023-05-06
 category: "data-engineering"
 tags: ["cloud-computing", "gcp"]

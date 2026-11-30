@@ -1,6 +1,6 @@
 ---
 title: "Format All DAX Measures at Once"
-description: "There are tools that help you format your DAX code such as Tabular Editor and daxformatter.com. They can only format your DAX one by one. Have you ever found yourself doing that before? Then this blog post is for you...."
+description: "There are tools that help you format your DAX code such as Tabular Editor and daxformatter.com. They can only format your DAX one by one. Have you ever found yourself doing that before?"
 pubDate: 2023-04-07
 category: "analytics"
 tags: ["power-bi"]

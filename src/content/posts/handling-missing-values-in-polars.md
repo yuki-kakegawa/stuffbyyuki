@@ -1,6 +1,6 @@
 ---
 title: "Handling Missing Values in Polars"
-description: "Checking and filling missing values is an important piece in data science and analytics projects. A popular dataframe library, pandas, provides a method like fillna(), for example. Polars has built-in methods and expr..."
+description: "Checking and filling missing values is an important piece in data science and analytics projects. A popular dataframe library, pandas, provides a method like fillna(), for example."
 pubDate: 2023-06-16
 category: "data-engineering"
 tags: ["python"]

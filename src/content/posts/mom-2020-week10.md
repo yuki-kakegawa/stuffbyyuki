@@ -1,6 +1,6 @@
 ---
 title: "Bar Chart with Simple Use of Color"
-description: "MoM 2020 Week10 – Tableau It’s very interesting that the analysis tells you that if women don’t have education then violence against them are not likely to be justified (certain countries, see the data viz below). Dat..."
+description: "It’s very interesting that the analysis tells you that if women don’t have education then violence against them are not likely to be justified (certain countries, see the data viz below)."
 pubDate: 2021-05-19
 category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]

@@ -3,7 +3,7 @@
 Personal blog of Yuki Kakegawa — data tools, engineering notes, and perspectives.
 
 **Live domain:** [stuffbyyuki.com](https://stuffbyyuki.com)  
-**Stack:** Astro → Cloudflare Pages (free) · Markdown posts · Giscus · Brevo · Web3Forms
+**Stack:** Astro → Cloudflare Pages (free) · Markdown posts · Giscus · Brevo
 
 ## Quick start
 

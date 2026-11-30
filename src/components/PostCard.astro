@@ -1,5 +1,7 @@
 ---
+import { existsSync } from 'node:fs';
 import type { CollectionEntry } from 'astro:content';
+import { categoryLabel } from '../lib/posts';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
@@ -8,22 +10,18 @@ interface Props {
 
 const { post } = Astro.props;
 const href = `/${post.id}/`;
-const categoryLabel =
-	post.data.category === 'perspectives'
-		? 'Perspectives'
-		: post.data.category === 'analytics'
-			? 'Analytics'
-			: 'Data Engineering';
-const hero = post.data.heroImage;
+const label = categoryLabel(post.data.category);
+const thumbPath = `/images/thumbs/${post.id}.webp`;
+const hero = existsSync(`public${thumbPath}`) ? thumbPath : post.data.heroImage;
 ---
 
 <article class="post-card">
 	<a class="thumb" href={href} tabindex="-1" aria-hidden="true">
-		{hero ? <img src={hero} alt="" loading="lazy" /> : null}
+		{hero ? <img src={hero} alt="" loading="lazy" decoding="async" /> : null}
 	</a>
 	<div class="body">
 		<p class="meta">
-			<a class="cat" href={`/${post.data.category}/`}>{categoryLabel}</a>
+			<a class="cat" href={`/${post.data.category}/`}>{label}</a>
 			<span aria-hidden="true">·</span>
 			<FormattedDate date={post.data.pubDate} />
 		</p>

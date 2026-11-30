@@ -1,6 +1,6 @@
 ---
 title: "Simple Web Scraping in Python"
-description: "A web scraping python script with pandas and requests packages I created a python script where it accesses to a website from which I extracted some baseball data. Pandas has a function called “read_html”, so you don’t..."
+description: "I created a python script where it accesses to a website from which I extracted some baseball data."
 pubDate: 2021-05-13
 category: "data-engineering"
 tags: ["python"]

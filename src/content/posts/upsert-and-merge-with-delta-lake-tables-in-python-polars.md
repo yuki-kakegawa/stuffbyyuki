@@ -9,7 +9,7 @@ draft: false
 ---
 ![](/images/posts/upsert-and-merge-with-delta-lake-tables-in-python-polars/hero-denys-nevozhai-7nrsVjvALnA-unsplash-scaled.jpg)
 
-[Unsplash](https://unsplash.com/@dnevozhai)
+Photo on [Unsplash](https://unsplash.com/@dnevozhai)
 
 In this blog post, I’ll go over how to implement the merge operation in Python Polars. I explain what upsert and merge operations are in the first section since they might be a bit confusing to differentiate the two. So, if you want to learn about the actual implementation, skip to the second section of this post. 
 

@@ -1,6 +1,6 @@
 ---
 title: "How to Calculate Percent of Total in Polars"
-description: "Have you ever need to calculate the percent of total for your data? I bet you’ve encountered situations like that many times. It’s a common analysis, that if you know how to do, would benefit you as a data professiona..."
+description: "Have you ever need to calculate the percent of total for your data? I bet you’ve encountered situations like that many times."
 pubDate: 2023-05-25
 category: "data-engineering"
 tags: ["python"]

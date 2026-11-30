@@ -1,6 +1,6 @@
 ---
 title: "Amazon is Investing in the Future…"
-description: "MoM 2020 Week25 – Tableau A simple line chart showing a distinct pattern of Amazon’s revenues over time. Their profit started to increase around 2016! Interactive visualization"
+description: "A simple line chart showing a distinct pattern of Amazon’s revenues over time. Their profit started to increase around 2016! Interactive visualization"
 pubDate: 2021-05-27
 category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]

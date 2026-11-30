@@ -1,6 +1,6 @@
 ---
 title: "Polars with DuckDB – Using SQL in Polars"
-description: "Polars and DuckDB We see that Polars and DuckDB seem to be the same kind of tools, where we can use them for data analytics, data science, and data engineering tasks, with great performance. I’m not going into which o..."
+description: "We see that Polars and DuckDB seem to be the same kind of tools, where we can use them for data analytics, data science, and data engineering tasks, with great performance."
 pubDate: 2023-02-13
 updatedDate: 2023-05-15
 category: "data-engineering"

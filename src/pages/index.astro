@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Pagination from '../components/Pagination.astro';
 import PostCard from '../components/PostCard.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
-import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
+import { AUTHOR_NAME, PERSONAL_URL, SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { paginatePosts, sortPosts, totalPagesFor } from '../lib/posts';
 
@@ -14,12 +14,17 @@ const posts = paginatePosts(allPosts, 1);
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
 	<section class="hero">
-		<h1>Yuki’s Blog</h1>
-		<p class="lede">{SITE_TAGLINE}</p>
+		<h1>{SITE_TITLE}</h1>
+		<p class="lede">
+			{SITE_TAGLINE} Written by <a href={PERSONAL_URL}>{AUTHOR_NAME}</a>.
+		</p>
 	</section>
 
 	<section id="latest" class="latest">
-		<h2>Latest writing</h2>
+		<div class="latest-head">
+			<h2>Latest writing</h2>
+			<a href="/archive/">All {allPosts.length} posts →</a>
+		</div>
 		{posts.map((post) => <PostCard post={post} />)}
 		<Pagination currentPage={1} totalPages={totalPages} />
 	</section>
@@ -39,7 +44,22 @@ const posts = paginatePosts(allPosts, 1);
 		margin: 0.6rem 0 0;
 	}
 
-	.latest h2 {
+	.latest-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
 		margin-bottom: 1rem;
+	}
+
+	.latest-head h2 {
+		margin: 0;
+	}
+
+	.latest-head a {
+		font-size: 0.95rem;
+		font-weight: 500;
+		text-decoration: none;
 	}
 </style>

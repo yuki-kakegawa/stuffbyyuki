@@ -1,6 +1,6 @@
 ---
 title: "Developing the Habit of Writing"
-description: "I started writing in public some years ago. I was an active lurker on LinkedIn, scrolling through posts endlessly finding anything interesting or useful. I’ve actually found many posts or content that taught me useful..."
+description: "I started writing in public some years ago. I was an active lurker on LinkedIn, scrolling through posts endlessly finding anything interesting or useful."
 pubDate: 2025-02-26
 updatedDate: 2025-02-28
 category: "perspectives"
@@ -10,7 +10,7 @@ draft: false
 ---
 ![](/images/posts/developing-the-habit-of-writing/aaron-burden-y02jEX_B0O0-unsplash.jpg)
 
-[Image credit](https://unsplash.com/@aaronburden)
+Photo on [Unsplash](https://unsplash.com/@aaronburden)
 
 I started writing in public some years ago. I was an active lurker on LinkedIn, scrolling through posts endlessly finding anything interesting or useful. I’ve actually found many posts or content that taught me useful things. I did that for a while until I’d come to a realization that my experience and knowledge could be useful to some people, too. Just like I benefited from the posts of others. That’s when I started writing on public, particularly on LinkedIn. Not to be cliche, but I wanted to give some back to the community. 
 

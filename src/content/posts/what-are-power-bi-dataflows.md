@@ -1,6 +1,6 @@
 ---
 title: "What are Power BI Dataflows?"
-description: "The Simplest Guide for Power BI Dataflows There are resources out there explaining what dataflows are in Power BI. But they often include some jargon and are not straight to the point. I simplified as much as I can so..."
+description: "There are resources out there explaining what dataflows are in Power BI. But they often include some jargon and are not straight to the point."
 pubDate: 2023-03-02
 updatedDate: 2023-03-03
 category: "analytics"

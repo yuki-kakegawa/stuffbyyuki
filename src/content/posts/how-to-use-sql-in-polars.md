@@ -1,6 +1,6 @@
 ---
 title: "How to Use SQL in Polars"
-description: "Introduction There are a few ways you can use SQL in Polars. One option is to use other libraries such as DuckDB and pandas. And another option is to actually run SQL without using other libraries. I’ll be demonstrati..."
+description: "There are a few ways you can use SQL in Polars. One option is to use other libraries such as DuckDB and pandas. And another option is to actually run SQL without using other libraries."
 pubDate: 2023-05-15
 updatedDate: 2024-09-06
 category: "data-engineering"

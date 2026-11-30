@@ -1,6 +1,6 @@
 ---
 title: "Fivetran’s Acquisition of Tobiko Data: What It Means for the Future of Data Tooling"
-description: "Fivetran’s acquisition of Tobiko Data was both surprising and even a little shocking to me. It made me wonder: are acquisitions in the data tooling space really a good thing? This post is a bit of a thought-dump, wher..."
+description: "Fivetran’s acquisition of Tobiko Data was both surprising and even a little shocking to me. It made me wonder: are acquisitions in the data tooling space really a good thing?"
 pubDate: 2025-09-13
 category: "perspectives"
 tags: ["perspectives"]

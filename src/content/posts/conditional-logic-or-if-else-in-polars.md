@@ -1,6 +1,6 @@
 ---
 title: "Conditional Logic or If-Else in Polars"
-description: "One of the most common patterns in data is the need for conditional logic or if-else statements. You may want to assign a specific value when a certain condition is met. This is easily done in Pandas, using numpy.wher..."
+description: "One of the most common patterns in data is the need for conditional logic or if-else statements. You may want to assign a specific value when a certain condition is met."
 pubDate: 2023-05-23
 category: "data-engineering"
 tags: ["python"]

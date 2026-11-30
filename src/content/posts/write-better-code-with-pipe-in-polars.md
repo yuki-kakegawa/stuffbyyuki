@@ -1,6 +1,6 @@
 ---
 title: "Write Better Code with Pipe in Polars"
-description: "Have you encountered situations where you’re applying so many transformation on a Polars dataframe that your code is hard to follow? It’s a double edged sword where you can do a lot in Polars, but it could also create..."
+description: "Have you encountered situations where you’re applying so many transformation on a Polars dataframe that your code is hard to follow?"
 pubDate: 2023-05-19
 category: "data-engineering"
 tags: ["python"]

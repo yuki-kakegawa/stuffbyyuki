@@ -28,8 +28,8 @@ const { posts, currentPage, totalPages } = Astro.props as Props;
 >
 	<section class="latest">
 		<header class="page-head">
-			<h1>Yuki’s Blog</h1>
-			<p>Page {currentPage} of {totalPages}</p>
+			<h1>{SITE_TITLE}</h1>
+			<p>Page {currentPage} of {totalPages} · <a href="/archive/">See all posts</a></p>
 		</header>
 		{posts.map((post) => <PostCard post={post} />)}
 		<Pagination currentPage={currentPage} totalPages={totalPages} />

@@ -3,6 +3,7 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import rehypeImages from './src/plugins/rehype-images.mjs';
 import rehypeLinksBlank from './src/plugins/rehype-links-blank.mjs';
 
 // https://astro.build/config
@@ -15,7 +16,7 @@ export default defineConfig({
 			theme: 'github-light',
 			wrap: true,
 		},
-		rehypePlugins: [rehypeLinksBlank],
+		rehypePlugins: [rehypeLinksBlank, rehypeImages],
 	},
 	fonts: [
 		{

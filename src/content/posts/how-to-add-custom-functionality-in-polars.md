@@ -1,6 +1,6 @@
 ---
 title: "How to Add Custom Functionality in Polars"
-description: "Polars being one of the best Python libraries to work with data, it’s still new and it lacks some functionalities you may find in pandas, for example. But did you know there is a way to add your own custom functionali..."
+description: "Polars being one of the best Python libraries to work with data, it’s still new and it lacks some functionalities you may find in pandas, for example."
 pubDate: 2023-05-19
 category: "data-engineering"
 tags: ["python"]

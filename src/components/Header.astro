@@ -10,6 +10,7 @@ import HeaderLink from './HeaderLink.astro';
 			<HeaderLink href="/perspectives/">Perspectives</HeaderLink>
 			<HeaderLink href="/data-engineering/">Data Engineering</HeaderLink>
 			<HeaderLink href="/analytics/">Analytics</HeaderLink>
+			<HeaderLink href="/archive/">Archive</HeaderLink>
 			<HeaderLink href="/about/">About</HeaderLink>
 			<HeaderLink href="/contact/">Contact</HeaderLink>
 		</div>
@@ -65,15 +66,22 @@ import HeaderLink from './HeaderLink.astro';
 		color: var(--accent);
 	}
 
-	@media (max-width: 640px) {
+	@media (max-width: 720px) {
+		.site-header {
+			position: static;
+		}
+
 		nav {
 			flex-direction: column;
 			align-items: flex-start;
-			gap: 0.5rem;
+			gap: 0.35rem;
+			padding: 0.75rem 0 0.4rem;
 		}
 
 		.links {
 			justify-content: flex-start;
+			gap: 0 0.1rem;
+			margin-left: -0.55rem;
 		}
 	}
 </style>

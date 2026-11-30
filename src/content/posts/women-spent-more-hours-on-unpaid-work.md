@@ -1,6 +1,6 @@
 ---
 title: "Women Spent More Hours on Unpaid Work"
-description: "MoM 2020 Week14 – Tableau I chose a simple bar chart to show difference in the unpaid hours of work spent between women and men. Women spend more than twice the amount of time on unpaid work than men, which is surpris..."
+description: "I chose a simple bar chart to show difference in the unpaid hours of work spent between women and men."
 pubDate: 2021-05-22
 category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]

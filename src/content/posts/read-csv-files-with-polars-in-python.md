@@ -1,6 +1,6 @@
 ---
 title: "Read CSV Files with Polars in Python"
-description: "Read a CSV file Using read_csv() If you know some pandas syntax already, then this will look very familiar to you. Polars has the same syntax to read csv files. You can look at the Polars documentation for read_csv()..."
+description: "If you know some pandas syntax already, then this will look very familiar to you. Polars has the same syntax to read csv files."
 pubDate: 2023-02-11
 category: "data-engineering"
 tags: ["python"]

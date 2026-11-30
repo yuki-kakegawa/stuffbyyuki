@@ -1,6 +1,6 @@
 ---
 title: "Messi vs Ronald – Which Player is Better?"
-description: "MoM 2020 Week15 – Tableau Messi and Ronald, they are both great soccer players, but which one is actually better? The answer to that questions is shown in this visualization. Tableau allows us to show each data point..."
+description: "Messi and Ronald, they are both great soccer players, but which one is actually better? The answer to that questions is shown in this visualization."
 pubDate: 2021-05-22
 category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]

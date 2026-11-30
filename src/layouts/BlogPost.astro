@@ -4,23 +4,24 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Giscus from '../components/Giscus.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
 import { OREM_URL } from '../consts';
+import { categoryLabel } from '../lib/posts';
 import BaseLayout from './BaseLayout.astro';
 
 type Props = {
 	post: CollectionEntry<'posts'>;
+	related: CollectionEntry<'posts'>[];
 };
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { title, description, pubDate, updatedDate, category, heroImage } = post.data;
-const categoryLabel =
-	category === 'perspectives' ? 'Perspectives' : category === 'analytics' ? 'Analytics' : 'Data Engineering';
+const label = categoryLabel(category);
 ---
 
 <BaseLayout title={title} description={description} image={heroImage}>
 	<article class="post">
 		<header class="post-header">
 			<p class="meta">
-				<a href={`/${category}/`}>{categoryLabel}</a>
+				<a href={`/${category}/`}>{label}</a>
 				<span aria-hidden="true">·</span>
 				<FormattedDate date={pubDate} />
 				{
@@ -44,12 +45,64 @@ const categoryLabel =
 			Need help with data and analytics?{' '}
 			<a href={OREM_URL} target="_blank" rel="noopener noreferrer">Work with me at Orem Data</a>.
 		</p>
+		{
+			related.length > 0 && (
+				<nav class="related" aria-label={`More in ${label}`}>
+					<h2>
+						More in <a href={`/${category}/`}>{label}</a>
+					</h2>
+					<ul>
+						{related.map((other) => (
+							<li>
+								<a href={`/${other.id}/`}>{other.data.title}</a>
+								<FormattedDate date={other.data.pubDate} />
+							</li>
+						))}
+					</ul>
+				</nav>
+			)
+		}
 		<SubscribeForm />
 		<Giscus />
 	</article>
 </BaseLayout>
 
+<script>
+	for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'copy-code';
+		button.textContent = 'Copy';
+		button.addEventListener('click', async () => {
+			const text = pre.querySelector('code')?.innerText ?? pre.innerText;
+			try {
+				await navigator.clipboard.writeText(text);
+			} catch {
+				const area = document.createElement('textarea');
+				area.value = text;
+				area.style.position = 'fixed';
+				area.style.opacity = '0';
+				document.body.append(area);
+				area.select();
+				document.execCommand('copy');
+				area.remove();
+			}
+			button.textContent = 'Copied';
+			setTimeout(() => (button.textContent = 'Copy'), 1500);
+		});
+		const wrap = document.createElement('div');
+		wrap.className = 'code-wrap';
+		pre.replaceWith(wrap);
+		wrap.append(pre, button);
+	}
+</script>
+
 <style>
+	.post {
+		max-width: var(--measure);
+		margin: 0 auto;
+	}
+
 	.post-header {
 		margin-bottom: 2rem;
 	}
@@ -77,6 +130,52 @@ const categoryLabel =
 		margin-bottom: 0;
 	}
 
+	.prose :global(.credit) {
+		margin: -0.75rem 0 2rem;
+		font-size: 0.85rem;
+		color: var(--ink-muted);
+		text-align: center;
+	}
+
+	.prose :global(.credit a) {
+		color: inherit;
+	}
+
+	.prose :global(.code-wrap) {
+		position: relative;
+	}
+
+	.prose :global(.copy-code) {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.5rem;
+		padding: 0.2rem 0.55rem;
+		font: 500 0.75rem var(--font-body), system-ui, sans-serif;
+		color: var(--ink-muted);
+		background: var(--paper);
+		border: 1px solid var(--border);
+		border-radius: 2px;
+		cursor: pointer;
+		opacity: 0;
+		transition: opacity 0.15s ease;
+	}
+
+	.prose :global(.code-wrap:hover .copy-code),
+	.prose :global(.copy-code:focus-visible) {
+		opacity: 1;
+	}
+
+	.prose :global(.copy-code:hover) {
+		color: var(--accent);
+		border-color: var(--accent);
+	}
+
+	@media (hover: none) {
+		.prose :global(.copy-code) {
+			opacity: 1;
+		}
+	}
+
 	.post-end {
 		border: none;
 		border-top: 1px solid var(--border);
@@ -93,5 +192,52 @@ const categoryLabel =
 
 	.hire a {
 		font-weight: 600;
+	}
+
+	.related {
+		margin: 2.5rem 0 0;
+	}
+
+	.related h2 {
+		font-size: 1.2rem;
+		margin: 0 0 0.9rem;
+	}
+
+	.related h2 a {
+		text-decoration: none;
+	}
+
+	.related ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.related li {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.15rem 1rem;
+		padding: 0.75rem 0;
+		border-bottom: 1px solid var(--border);
+		font-size: 1rem;
+	}
+
+	.related li a {
+		color: var(--ink);
+		text-decoration: none;
+		font-weight: 500;
+	}
+
+	.related li a:hover {
+		color: var(--accent);
+	}
+
+	.related li :global(time) {
+		color: var(--ink-muted);
+		font-size: 0.85rem;
+		white-space: nowrap;
 	}
 </style>

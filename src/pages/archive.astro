@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categoryLabel, sortPosts } from '../lib/posts';
+
+const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
+const years = [...new Set(posts.map((post) => post.data.pubDate.getUTCFullYear()))];
+---
+
+<BaseLayout title="Archive" description="Every post on Stuff by Yuki, newest first.">
+	<header class="page-head">
+		<h1>Archive</h1>
+		<p>All {posts.length} posts, newest first.</p>
+	</header>
+
+	{
+		years.map((year) => (
+			<section class="year">
+				<h2>{year}</h2>
+				<ul>
+					{posts
+						.filter((post) => post.data.pubDate.getUTCFullYear() === year)
+						.map((post) => (
+							<li>
+								<a href={`/${post.id}/`}>{post.data.title}</a>
+								<span class="meta">
+									{categoryLabel(post.data.category)} · <FormattedDate date={post.data.pubDate} />
+								</span>
+							</li>
+						))}
+				</ul>
+			</section>
+		))
+	}
+</BaseLayout>
+
+<style>
+	.page-head {
+		margin-bottom: 1.5rem;
+	}
+
+	.page-head p {
+		color: var(--ink-muted);
+	}
+
+	.year {
+		display: grid;
+		grid-template-columns: 5rem 1fr;
+		gap: 1rem;
+		padding: 1.25rem 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.year h2 {
+		font-size: 1.1rem;
+		font-weight: 600;
+		color: var(--ink-muted);
+		margin: 0.1rem 0 0;
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.9rem;
+	}
+
+	li a {
+		display: block;
+		color: var(--ink);
+		text-decoration: none;
+		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	li a:hover {
+		color: var(--accent);
+	}
+
+	.meta {
+		font-size: 0.85rem;
+	}
+
+	@media (max-width: 640px) {
+		.year {
+			grid-template-columns: 1fr;
+			gap: 0.5rem;
+		}
+	}
+</style>

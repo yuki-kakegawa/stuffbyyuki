@@ -1,48 +1,49 @@
 ---
-import ContactForm from '../components/ContactForm.astro';
-import { AUTHOR_EMAIL, AUTHOR_NAME, LINKEDIN_URL, OREM_URL } from '../consts';
+import { AUTHOR_EMAIL, AUTHOR_NAME, BOOK_URL, LINKEDIN_URL, OREM_URL, PERSONAL_URL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
 	title="About"
-	description={`${AUTHOR_NAME} — independent data consultant and author of Stuff by Yuki.`}
+	description={`${AUTHOR_NAME}: data engineer, founder of Orem Data, and author of Polars Cookbook.`}
 >
-	<header class="page-head">
-		<h1>About</h1>
-	</header>
+	<div class="about">
+		<header class="page-head">
+			<h1>About</h1>
+		</header>
 
-	<div class="about prose">
-		<p>
-			{AUTHOR_NAME} is an independent data consultant with a background in computer science. He is
-			the Founder and Principal Consultant at{' '}
-			<a href={OREM_URL} target="_blank" rel="noopener noreferrer">Orem Data</a>, a data analytics
-			consultancy that helps companies improve their data and analytics infrastructure. He is
-			passionate about data technologies and their impact on businesses.
-		</p>
-		<p>Aside from work, he enjoys playing baseball and softball with his wife and friends.</p>
-		<p>
-			You can reach him on{' '}
-			<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-			{' '}or at{' '}
-			<a href={`mailto:${AUTHOR_EMAIL}`}>{AUTHOR_EMAIL}</a>.
-		</p>
-		<p>
-			<img
-				src="/images/about.jpg"
-				alt={`${AUTHOR_NAME}`}
-				width="700"
-				loading="lazy"
-			/>
-		</p>
-		<p>
-			<a href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-		</p>
+		<div class="prose">
+			<p>
+				I’m {AUTHOR_NAME}, a data engineer. This blog is where I write about the work: data
+				engineering, analytics, the tools I use, and what the job is actually like.
+			</p>
+			<p>
+				I run <a href={OREM_URL}>Orem Data</a>, a small consultancy that helps companies build
+				their data infrastructure and reporting. I also wrote <a href={BOOK_URL}>Polars Cookbook</a>,
+				a hands-on guide to the Python Polars library.
+			</p>
+			<p>Outside of work, I play baseball and softball with my wife and friends.</p>
+			<p>
+				There’s more about me at <a href={PERSONAL_URL}>yukikakegawa.me</a>. You can reach me on{' '}
+				<a href={LINKEDIN_URL}>LinkedIn</a> or at <a href={`mailto:${AUTHOR_EMAIL}`}>{AUTHOR_EMAIL}</a>.
+			</p>
+			<img src="/images/about.jpg" alt={AUTHOR_NAME} width="700" loading="lazy" />
+			<p class="small"><a href="/privacy-policy/">Privacy Policy</a></p>
+		</div>
 	</div>
 </BaseLayout>
 
 <style>
+	.about {
+		max-width: var(--measure);
+		margin: 0 auto;
+	}
+
 	.page-head {
 		margin-bottom: 1rem;
+	}
+
+	.small {
+		font-size: 0.9rem;
 	}
 </style>

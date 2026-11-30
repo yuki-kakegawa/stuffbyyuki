@@ -1,6 +1,6 @@
 ---
 title: "Majority Support Black James Bond"
-description: "MoM 2020 Week4 – Tableau This time, I was to create a visualization to show how people were supportive of black James Bond. I remember struggling creating this particular visual where a label in the middle and bars on..."
+description: "This time, I was to create a visualization to show how people were supportive of black James Bond."
 pubDate: 2021-05-13
 category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]

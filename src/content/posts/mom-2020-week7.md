@@ -1,6 +1,6 @@
 ---
 title: "Which Country is the Richest?"
-description: "MoM 2020 Week7 – Tableau I created more of a dashboard than a visualization for MoM2020 Week7. I always emphasize the part or data that should get the attention the most by making it colored or bigger in size. I follo..."
+description: "I created more of a dashboard than a visualization for MoM2020 Week7. I always emphasize the part or data that should get the attention the most by making it colored or bigger in size."
 pubDate: 2021-05-13
 category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]

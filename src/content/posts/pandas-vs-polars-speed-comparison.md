@@ -1,6 +1,6 @@
 ---
 title: "Pandas vs Polars – Speed Comparison"
-description: "Pandas and Polars Pandas is probably the most popular library for data manipulation and analysis. If you work in data, I’m sure you have heard about it or you may use it on a daily basis. Pandas is very useful and ver..."
+description: "Pandas is probably the most popular library for data manipulation and analysis. If you work in data, I’m sure you have heard about it or you may use it on a daily basis."
 pubDate: 2023-02-20
 updatedDate: 2023-06-08
 category: "data-engineering"

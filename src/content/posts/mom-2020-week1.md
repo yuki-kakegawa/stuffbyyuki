@@ -1,6 +1,6 @@
 ---
 title: "What’s the America’s Most Popular Sport?"
-description: "MoM 2020 Week1 – Tableau This is a visualization I created on a dataset of the sports popularity in the US. I think this is the very first tableau visualization I’ve created! Here is the link to the data source. Link..."
+description: "This is a visualization I created on a dataset of the sports popularity in the US. I think this is the very first tableau visualization I’ve created! Here is the link to the data source."
 pubDate: 2021-05-12
 category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]

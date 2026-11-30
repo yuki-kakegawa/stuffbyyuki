@@ -1,30 +1,60 @@
 ---
-import ContactForm from '../components/ContactForm.astro';
+import { AUTHOR_EMAIL, LINKEDIN_URL, OREM_URL } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout
-	title="Contact"
-	description="Say hi — freelance data work, dashboards, and analytics help."
->
-	<header class="page-head">
-		<h1>Contact</h1>
-		<p>
-			Got a data mess to untangle, a report that needs automation, or just want to bounce an idea
-			around? I’d love to hear from you — drop a note anytime.
-		</p>
-	</header>
-	<ContactForm />
+<BaseLayout title="Contact" description="How to reach Yuki Kakegawa.">
+	<div class="contact">
+		<header class="page-head">
+			<h1>Contact</h1>
+			<p>I’d love to hear from you, whether it’s about a post, a project, or just an idea.</p>
+		</header>
+
+		<section class="option">
+			<h2>Working on a data project?</h2>
+			<p>
+				For help with data infrastructure, reporting, or analytics, start at Orem Data, my
+				consultancy.
+			</p>
+			<a class="btn btn-primary" href={OREM_URL}>Work with me at Orem Data</a>
+		</section>
+
+		<section class="option">
+			<h2>Anything else</h2>
+			<p>
+				Questions about a post, feedback, or just saying hi: email{' '}
+				<a href={`mailto:${AUTHOR_EMAIL}`}>{AUTHOR_EMAIL}</a> or message me on{' '}
+				<a href={LINKEDIN_URL}>LinkedIn</a>.
+			</p>
+		</section>
+	</div>
 </BaseLayout>
 
 <style>
+	.contact {
+		max-width: var(--measure);
+		margin: 0 auto;
+	}
+
 	.page-head {
 		margin-bottom: 1.5rem;
 	}
 
 	.page-head p {
 		color: var(--ink-muted);
-		max-width: 36rem;
 		font-size: 1.1rem;
+	}
+
+	.option {
+		padding: 1.5rem 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.option h2 {
+		font-size: 1.25rem;
+	}
+
+	.option p {
+		margin-bottom: 1rem;
 	}
 </style>

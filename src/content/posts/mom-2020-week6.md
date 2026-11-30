@@ -1,6 +1,6 @@
 ---
 title: "Area Chart Showing Percentage Life at War"
-description: "MoM 2020 Week6- Tableau My first time that I added a caption in a data viz. A caption makes it easy to tell the audience a specific message or analysis. Looking back, think this is where I kinda started understanding..."
+description: "My first time that I added a caption in a data viz. A caption makes it easy to tell the audience a specific message or analysis."
 pubDate: 2021-05-17
 category: "analytics"
 tags: ["community", "makeover-monday", "tableau"]

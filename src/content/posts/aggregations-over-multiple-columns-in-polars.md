@@ -1,6 +1,6 @@
 ---
 title: "Aggregations Over Multiple Columns in Polars"
-description: "Aggregations such as sum and mean are frequently used in data science and analysis. There are cases where you might want to aggregate values over columns instead of rows. Meaning that if you have two columns A and B,..."
+description: "Aggregations such as sum and mean are frequently used in data science and analysis. There are cases where you might want to aggregate values over columns instead of rows."
 pubDate: 2023-06-30
 updatedDate: 2023-07-22
 category: "data-engineering"
@@ -10,7 +10,7 @@ draft: false
 ---
 ![](/images/posts/aggregations-over-multiple-columns-in-polars/pablo-hermoso-FDgLKYrhT9w-unsplash.jpg)
 
-[Pablo Hermoso](https://unsplash.com/@pabels)
+Photo by [Pablo Hermoso](https://unsplash.com/@pabels) on Unsplash
 
 Aggregations such as sum and mean are frequently used in data science and analysis. There are cases where you might want to aggregate values over columns instead of rows. Meaning that if you have two columns A and B, you want to aggregate values on horizontally (columns), not vertically (rows). 
 

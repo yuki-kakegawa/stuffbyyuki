@@ -1,6 +1,6 @@
 ---
 title: "Group Rows into List in Polars"
-description: "I recently encountered a situation where I wanted to consolidate or group rows per group value into a Python list. There seems to be various solutions in pandas (a few resources at the bottom), but how can you do this..."
+description: "I recently encountered a situation where I wanted to consolidate or group rows per group value into a Python list."
 pubDate: 2023-06-02
 updatedDate: 2023-11-05
 category: "data-engineering"

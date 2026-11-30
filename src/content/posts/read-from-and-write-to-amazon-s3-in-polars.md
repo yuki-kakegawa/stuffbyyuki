@@ -1,6 +1,6 @@
 ---
 title: "Read from and Write to Amazon S3 in Polars"
-description: "How do you work with Amazon S3 in Polars? Amazon S3 bucket is one of the most common object stores for data projects. Polars being a fairly new technology, there is not a ton of resources that explain how to work with..."
+description: "How do you work with Amazon S3 in Polars? Amazon S3 bucket is one of the most common object stores for data projects."
 pubDate: 2023-06-17
 category: "data-engineering"
 tags: ["aws", "python"]
@@ -9,7 +9,7 @@ draft: false
 ---
 ![](/images/posts/read-from-and-write-to-amazon-s3-in-polars/sixteen-miles-out-lthWC8oevDg-unsplash.jpg)
 
-[Sixteen Miles Out](https://unsplash.com/@sixteenmilesout)
+Photo by [Sixteen Miles Out](https://unsplash.com/@sixteenmilesout) on Unsplash
 
 How do you work with Amazon S3 in Polars? Amazon S3 bucket is one of the most common object stores for data projects. Polars being a fairly new technology, there is not a ton of resources that explain how to work with S3. 
 

@@ -9,7 +9,7 @@ draft: false
 ---
 ![](/images/posts/how-to-inspect-and-optimize-query-plans-in-python-polars/joanna-kosinska-mVdzV_HTyH4-unsplash.jpg)
 
-[Joanna](https://unsplash.com/@joannakosinska)
+Photo by [Joanna](https://unsplash.com/@joannakosinska) on Unsplash
 
 ## Introduction
 

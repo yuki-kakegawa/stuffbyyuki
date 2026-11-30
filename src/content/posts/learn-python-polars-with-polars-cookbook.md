@@ -1,6 +1,6 @@
 ---
 title: "Learn Python Polars with Polars Cookbook"
-description: "Polars has been gaining popularity more and more since its birth. You may have already used it or you may be considering giving it a try. This blog post will cover what Polars Cookbook is, who it is for as well as wha..."
+description: "Polars has been gaining popularity more and more since its birth. You may have already used it or you may be considering giving it a try."
 pubDate: 2024-08-07
 category: "data-engineering"
 tags: ["python"]

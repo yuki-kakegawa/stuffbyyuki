@@ -1,6 +1,6 @@
 ---
 title: "The Difference Between LASTNONBLANK and LASTNONBLANKVALUE in DAX"
-description: "There are so many useful functions in DAX, however, there are also some functions that are not too intuitive to understand. I’ll cover such functions particularly LASTNONBLANK() and LASTNONBLANKVALUE() in the blog pos..."
+description: "There are so many useful functions in DAX, however, there are also some functions that are not too intuitive to understand."
 pubDate: 2023-05-12
 category: "analytics"
 tags: ["power-bi"]

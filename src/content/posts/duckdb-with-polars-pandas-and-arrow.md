@@ -1,6 +1,6 @@
 ---
 title: "DuckDB with Polars, Pandas, and Arrow"
-description: "One of the features in DuckDB is its integration with other data libraries such as pandas. DuckDB makes it seamless when we convert to and from other dataframes and table formats. This flexibility gives the users the..."
+description: "One of the features in DuckDB is its integration with other data libraries such as pandas. DuckDB makes it seamless when we convert to and from other dataframes and table formats."
 pubDate: 2023-06-26
 category: "data-engineering"
 tags: ["python"]

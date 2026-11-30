@@ -1,6 +1,6 @@
 ---
 title: "How to Convert String to Date or Datetime in Polars"
-description: "We’ve all been there. You get your data and start analyzing it then you realize a date column is actually set to string data type. Whether that’s because the issue in the data source or your program didn’t read it rig..."
+description: "We’ve all been there. You get your data and start analyzing it then you realize a date column is actually set to string data type."
 pubDate: 2023-09-08
 category: "data-engineering"
 tags: ["python"]
@@ -9,7 +9,7 @@ draft: false
 ---
 ![](/images/posts/how-to-convert-string-to-date-or-datetime-in-polars/hero-chris-lawton-5IHz5WhosQE-unsplash-scaled.jpg)
 
-[Chris Lawton](https://unsplash.com/@chrislawton)
+Photo by [Chris Lawton](https://unsplash.com/@chrislawton) on Unsplash
 
 We’ve all been there. You get your data and start analyzing it then you realize a date column is actually set to string data type. Whether that’s because the issue in the data source or your program didn’t read it right, it’s beneficial to know how to convert string to date or datetime. I’ll be covering how to do that in Python Polars in this blog post!
 

@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "images": "node scripts/optimize-images.mjs && node scripts/make-thumbs.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.3",

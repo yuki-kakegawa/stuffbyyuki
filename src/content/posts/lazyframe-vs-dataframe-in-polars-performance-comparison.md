@@ -1,6 +1,6 @@
 ---
 title: "LazyFrame vs DataFrame in Polars – Performance Comparison"
-description: "One of the features in Polars is LazyFrame. Polars is fast as is, and LazyFrame gives you even more optimizations. But you may wonder, “How is it different from the typical DataFrame or EagerFrame?” or “What is LazyFr..."
+description: "One of the features in Polars is LazyFrame. Polars is fast as is, and LazyFrame gives you even more optimizations."
 pubDate: 2023-06-07
 updatedDate: 2023-06-23
 category: "data-engineering"
