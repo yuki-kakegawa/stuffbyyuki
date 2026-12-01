@@ -95,3 +95,29 @@ If your browser still shows WordPress, it's a stale DNS cache:
 - **Retire WordPress** after a week or two of everything working: take a final export
   (Tools → Export) and a media backup, then cancel the Namecheap **hosting** plan only. Keep the
   domain registration, and keep Zoho Mail (it's separate from the hosting).
+
+
+## If Git builds stop working (e.g. after a GitHub username change)
+
+Cloudflare’s GitHub App may still point at the old username. Fix both sides:
+
+1. GitHub → **Settings** → **Applications** → **Installed GitHub Apps** → **Cloudflare Workers and Pages** → **Configure**
+2. Under Repository access, include `yuki-kakegawa/stuffbyyuki` (and your other site repos).
+3. Cloudflare → Workers & Pages → `stuffbyyuki` → **Settings** → **Build** → disconnect/reconnect the repo as `yuki-kakegawa/stuffbyyuki`.
+4. Add build variables:
+   - `NODE_VERSION` = `22`
+   - `PUBLIC_GISCUS_REPO` = `yuki-kakegawa/stuffbyyuki`
+   - `PUBLIC_GISCUS_REPO_ID` = `R_kgDOWBifcw`
+   - `PUBLIC_GISCUS_CATEGORY` = `Announcements`
+   - `PUBLIC_GISCUS_CATEGORY_ID` = `DIC_kwDOWBifc84DMXsc`
+5. Trigger a new build from `main` (or push a commit).
+
+### Deploy from your laptop (works even when Git builds are broken)
+
+```bash
+cd ~/stuffbyyuki
+cp .env.example .env   # once; already has the Giscus IDs
+npm install
+npx wrangler login     # once
+npm run deploy
+```
