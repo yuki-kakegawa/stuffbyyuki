@@ -28,7 +28,7 @@ const { posts, currentPage, totalPages } = Astro.props as Props;
 >
 	<section class="latest">
 		<header class="page-head">
-			<h1>{SITE_TITLE}</h1>
+			<h1>Latest writing</h1>
 			<p>Page {currentPage} of {totalPages} · <a href="/archive/">See all posts</a></p>
 		</header>
 		{posts.map((post) => <PostCard post={post} />)}
@@ -37,14 +37,3 @@ const { posts, currentPage, totalPages } = Astro.props as Props;
 
 	<SubscribeForm id="subscribe" />
 </BaseLayout>
-
-<style>
-	.page-head {
-		margin-bottom: 1rem;
-	}
-
-	.page-head p {
-		margin: 0;
-		color: var(--ink-muted);
-	}
-</style>

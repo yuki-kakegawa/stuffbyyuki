@@ -34,14 +34,3 @@ const { posts, currentPage, totalPages } = Astro.props as Props;
 	{posts.map((post) => <PostCard post={post} />)}
 	<Pagination currentPage={currentPage} totalPages={totalPages} baseUrl="/perspectives" />
 </BaseLayout>
-
-<style>
-	.page-head {
-		margin-bottom: 1.5rem;
-	}
-
-	.page-head p {
-		color: var(--ink-muted);
-		max-width: 36rem;
-	}
-</style>

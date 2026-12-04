@@ -13,18 +13,17 @@ const posts = paginatePosts(allPosts, 1);
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<section class="hero">
-		<h1>{SITE_TITLE}</h1>
-		<p class="lede">
-			{SITE_TAGLINE} Written by <a href={PERSONAL_URL}>{AUTHOR_NAME}</a>.
-		</p>
-	</section>
-
-	<section id="latest" class="latest">
-		<div class="latest-head">
-			<h2>Latest writing</h2>
+	<header class="page-head">
+		<div class="page-head-row">
+			<h1>Latest writing</h1>
 			<a href="/archive/">All {allPosts.length} posts →</a>
 		</div>
+		<p>
+			{SITE_TAGLINE} Written by <a href={PERSONAL_URL}>{AUTHOR_NAME}</a>.
+		</p>
+	</header>
+
+	<section id="latest" class="latest">
 		{posts.map((post) => <PostCard post={post} />)}
 		<Pagination currentPage={1} totalPages={totalPages} />
 	</section>
@@ -33,31 +32,15 @@ const posts = paginatePosts(allPosts, 1);
 </BaseLayout>
 
 <style>
-	.hero {
-		padding: 1.5rem 0 2rem;
-	}
-
-	.lede {
-		max-width: 36rem;
-		font-size: 1.2rem;
-		color: var(--ink-muted);
-		margin: 0.6rem 0 0;
-	}
-
-	.latest-head {
+	.page-head-row {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 0.25rem 1rem;
-		margin-bottom: 1rem;
 	}
 
-	.latest-head h2 {
-		margin: 0;
-	}
-
-	.latest-head a {
+	.page-head-row a {
 		font-size: 0.95rem;
 		font-weight: 500;
 		text-decoration: none;

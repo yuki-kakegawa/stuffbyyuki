@@ -23,14 +23,3 @@ const posts = paginatePosts(allPosts, 1);
 	{posts.map((post) => <PostCard post={post} />)}
 	<Pagination currentPage={1} totalPages={totalPages} baseUrl="/analytics" />
 </BaseLayout>
-
-<style>
-	.page-head {
-		margin-bottom: 1.5rem;
-	}
-
-	.page-head p {
-		color: var(--ink-muted);
-		max-width: 36rem;
-	}
-</style>
